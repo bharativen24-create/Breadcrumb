@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UPRIO · Bharati Venkatesan</title>
+  <meta name="description" content="UPRIO case study. An exam revision app grounded in behavioural science, Gold for Best User Experience in an App at the MADDYS 2026.">
+  <meta name="theme-color" content="#F5F4F0">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23E05A2B'/%3E%3Ctext x='16' y='21' font-family='Helvetica,Arial' font-size='13' font-weight='700' text-anchor='middle' fill='white'%3EBV%3C/text%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try { var t = localStorage.getItem('bv-theme'); if (t === 'night' || t === 'day') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-case">
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="monogram" href="index.html" aria-label="Bharati Venkatesan, home">BV</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html#work">Work</a>
+        <a href="index.html#about">About</a>
+        <a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <button class="audio-toggle" id="audioToggle" type="button" aria-pressed="false" aria-label="Play ambient lo-fi sound">
+          <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <button class="theme-toggle" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="Switch to night mode">
+    <span class="tt-icon tt-sun" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><g stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>
+    </span>
+    <span class="tt-icon tt-moon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z"/></svg>
+    </span>
+    <span class="tt-knob" aria-hidden="true"></span>
+  </button>
+
+  <main id="main">
+    <header class="cs-hero">
+      <a class="cs-back" href="index.html#work">&larr; All work</a>
+      <h1 class="cs-title" data-reveal>UPRIO</h1>
+      <p class="cs-summary" data-reveal>Improving learning outcomes in students by turning exam revision into a guided journey grounded in behavioural science and learning psychology.</p>
+      <dl class="cs-meta">
+        <div><dt>Role</dt><dd>Product Designer<br>Bombay Design Centre</dd></div>
+        <div><dt>Timeline</dt><dd>2025 to 2026<br>Shipped</dd></div>
+        <div><dt>Team</dt><dd>Design Lead, Product Strategist, Associate Director of Product</dd></div>
+        <div><dt>Recognition</dt><dd>Gold, MADDYS 2026<br>Best UX in an App</dd></div>
+      </dl>
+    </header>
+
+    <div class="cs-cover">
+      <div class="thumb thumb-uprio">
+            <!-- Swap this mockup for a real screenshot: <img src="assets/work/uprio.png" alt=""> -->
+            <div class="phone">
+              <div class="phone-top dark"><span class="ph-notch"></span><span class="ph-title">Science Revision Plan</span><span class="ph-illo"></span></div>
+              <div class="phone-body">
+                <p class="ph-h">Matter in Our Surroundings</p>
+                <div class="ph-row"><i class="dot play"></i><span class="ph-line w60"></span><span class="ph-prog" style="--p:100%"></span></div>
+                <div class="ph-row"><i class="dot"></i><span class="ph-line w70"></span><span class="ph-prog" style="--p:62%"></span></div>
+                <div class="ph-row"><i class="dot"></i><span class="ph-line w50"></span><span class="ph-prog" style="--p:30%"></span></div>
+                <div class="ph-row"><i class="dot y"></i><span class="ph-line w40"></span></div>
+              </div>
+            </div>
+          </div>
+    </div>
+
+    <div class="cs-body">
+      <nav class="toc" aria-label="On this page">
+        <div class="toc-inner">
+          <p class="toc-label">On this page</p>
+          <ol>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#problem">The problem</a></li>
+          <li><a href="#students">Understanding students</a></li>
+          <li><a href="#iterations">Three versions</a></li>
+          <li><a href="#solution">The guided journey</a></li>
+          <li><a href="#impact">Impact</a></li>
+          <li><a href="#learnings">What I learned</a></li>
+          </ol>
+        </div>
+      </nav>
+      <article class="cs-content" id="content">
+        <section class="cs-section" id="overview" aria-labelledby="overview-h">
+          <h2 id="overview-h" data-reveal>Overview</h2>
+          <p class="lead" data-reveal>UPRIO is a behavioural science based revision app built on bite sized learning. It helps students from grades 6 to 10 recall and retain what they study, so the days before an exam feel less anxious.</p>
+          <p data-reveal>I was the dedicated product designer on UPRIO for more than a year. I worked alongside a design lead, a product strategist with a background in behavioural science, and the associate director of product. My work covered understanding the product strategy and business KPIs, mapping how students and their parents think about studying online, shaping the UX strategy with my lead, and designing the experience end to end.</p>
+        </section>
+
+        <section class="cs-section" id="problem" aria-labelledby="problem-h">
+          <h2 id="problem-h" data-reveal>The problem</h2>
+          <p data-reveal>The first version of UPRIO was positioned as a daily study companion. Its edge was that every piece of content matched the student’s exact school syllabus, unlike the generic quiz apps out there. There was plenty to study with, but very little structure to guide a student through it.</p>
+          <div class="stats">
+            <div class="stat"><b>~1.5 min</b><span>average session length before the redesign</span></div>
+            <div class="stat"><b>Grades 6 to 10</b><span>students aligned to their own school syllabus</span></div>
+          </div>
+          <p data-reveal>Students were treating UPRIO as one more chore in an already packed day, and they were leaving almost as soon as they arrived.</p>
+        </section>
+
+        <section class="cs-section" id="students" aria-labelledby="students-h">
+          <h2 id="students-h" data-reveal>Understanding students</h2>
+          <p data-reveal>Our users were Gen Alpha, a generation that grew up in the era of scrolling. Their days were already full with school, tuition classes, hobby classes like singing, drawing and sports, and some time with family. A daily study habit was a lot to ask for.</p>
+          <p data-reveal>I did my own secondary research alongside conversations with the strategist and my lead. With the team I mapped what actually fills a student’s day, and we turned the client’s goal into numbers we could track. In their free time many students watched YouTube or played social games like Roblox with friends, which told us a lot about the kind of attention we were competing for.</p>
+          <ul class="cs-list">
+            <li>Short attention spans, so every step had to earn its place</li>
+            <li>Tight schedules, so students wanted quicker ways to prepare, not more to do</li>
+            <li>Exam anxiety peaks in the last few days, which is exactly when the app had to help</li>
+          </ul>
+        </section>
+
+        <section class="cs-section" id="iterations" aria-labelledby="iterations-h">
+          <h2 id="iterations-h" data-reveal>Three versions</h2>
+          <p data-reveal>UPRIO did not get to its final shape in one go. Each version taught us something about how students actually behave.</p>
+          <div class="versions">
+            <div class="version"><span>Version 1</span><div><h4>A daily study companion</h4><p>Lots of syllabus aligned material, but no clear path through it. Sessions lasted barely a minute and a half.</p></div></div>
+            <div class="version"><span>Version 2</span><div><h4>A structured chapter view</h4><p>Students still struggled to navigate a chapter. Having to choose between learning, practising and revising caused decision fatigue. The data also showed the app was used most only a few days before exams, and I traced part of the problem back to my own design.</p></div></div>
+            <div class="version"><span>Version 3</span><div><h4>A guided revision companion</h4><p>UPRIO was repositioned for the moment anxiety peaks. Students no longer had to decide what to do next. They were guided, one topic at a time.</p></div></div>
+          </div>
+        </section>
+
+        <section class="cs-section" id="solution" aria-labelledby="solution-h">
+          <h2 id="solution-h" data-reveal>The guided journey</h2>
+          <p data-reveal>In the final version, revising a chapter means moving through it topic by topic. Each topic follows the same calm rhythm, and I designed how that journey felt so every step only asks for what a student can manage.</p>
+          <ul class="cs-list">
+            <li>A short note to review the topic</li>
+            <li>A few multiple choice questions to test understanding, with instant feedback so mistakes get corrected on the go</li>
+            <li>Flashcards that ask students to recall the answer aloud, which builds active recall</li>
+            <li>Full length topic videos kept at the end of each topic, so depth is never lost</li>
+          </ul>
+          <blockquote class="pullquote" data-reveal>Something as simple as replacing long form content with multiple choice questions and flashcards made revision feel effortless.</blockquote>
+          <p data-reveal>Pairing that structure with light gamification acted as extrinsic motivation and kept students coming back. Repositioning traded away some in depth study, which is why the videos stayed one tap away.</p>
+        </section>
+
+        <section class="cs-section" id="impact" aria-labelledby="impact-h">
+          <h2 id="impact-h" data-reveal>Impact</h2>
+          <div class="stats">
+            <div class="stat"><b>87%</b><span>of students who started flashcards finished them in the first month</span></div>
+            <div class="stat"><b>Gold</b><span>MADDYS 2026, Best User Experience in an App</span></div>
+            <div class="stat"><b>Oct 2025</b><span>Project Excellence Award from the Founder and CEO</span></div>
+          </div>
+          <p data-reveal>Within a month of launch, more students started revising, most finished the topics they began, and nearly all completed their flashcards. It is early data, but it suggested that structure offered at the right moment can feel like support rather than control. The heart of the app was finally pulling its weight.</p>
+        </section>
+
+        <section class="cs-section" id="learnings" aria-labelledby="learnings-h">
+          <h2 id="learnings-h" data-reveal>What I learned</h2>
+          <p data-reveal>Designing a great experience was only half the challenge. Low attention spans, getting students to bring friends onto the platform, and making it obvious that the app matched their school syllabus were the other half, and those needed thinking that went well beyond screens.</p>
+          <p data-reveal>This team pushed me to observe real behavioural patterns, to always have a strong rationale for every decision, and to never settle before exploring several solutions. I asked a lot of questions on this project, and most of them led somewhere useful.</p>
+        </section>
+      </article>
+    </div>
+
+    <nav class="cs-next" aria-label="Next case study">
+      <a href="apollo-baby-steps.html"><span><small>Next project</small><strong>Apollo Baby Steps</strong></span><span class="arrow" aria-hidden="true">&rarr;</span></a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-note">Made with Claude and lots of coffee</p>
+      <nav class="footer-links" aria-label="Elsewhere">
+        <a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="https://www.linkedin.com/in/bharativenkatesan/" target="_blank" rel="noopener">LinkedIn</a>
+        <button type="button" class="copy-email" data-email="bharati.ven24@gmail.com"><span class="ce-label">Email</span></button>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="cursor is-hidden" id="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-label">View project</span></div>
+
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/vendor/SplitText.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

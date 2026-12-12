@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nestabl · Bharati Venkatesan</title>
+  <meta name="description" content="Nestabl case study. A fintech app that helps people reach big goals sooner through rotating savings pools.">
+  <meta name="theme-color" content="#F5F4F0">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23E05A2B'/%3E%3Ctext x='16' y='21' font-family='Helvetica,Arial' font-size='13' font-weight='700' text-anchor='middle' fill='white'%3EBV%3C/text%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try { var t = localStorage.getItem('bv-theme'); if (t === 'night' || t === 'day') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-case">
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="monogram" href="index.html" aria-label="Bharati Venkatesan, home">BV</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html#work">Work</a>
+        <a href="index.html#about">About</a>
+        <a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <button class="audio-toggle" id="audioToggle" type="button" aria-pressed="false" aria-label="Play ambient lo-fi sound">
+          <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <button class="theme-toggle" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="Switch to night mode">
+    <span class="tt-icon tt-sun" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><g stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>
+    </span>
+    <span class="tt-icon tt-moon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z"/></svg>
+    </span>
+    <span class="tt-knob" aria-hidden="true"></span>
+  </button>
+
+  <main id="main">
+    <header class="cs-hero">
+      <a class="cs-back" href="index.html#work">&larr; All work</a>
+      <h1 class="cs-title" data-reveal>Nestabl</h1>
+      <p class="cs-summary" data-reveal>Helping people reach big goals sooner through rotating savings, by turning a community tradition into a simple, trustworthy app.</p>
+      <dl class="cs-meta">
+        <div><dt>Role</dt><dd>Product Designer<br>Freelance</dd></div>
+        <div><dt>Timeline</dt><dd>2022 to 2024<br>Shipped</dd></div>
+        <div><dt>Scope</dt><dd>Mobile app, web app, onboarding, brand visuals</dd></div>
+        <div><dt>Platform</dt><dd>iOS, Android, web</dd></div>
+      </dl>
+    </header>
+
+    <div class="cs-cover">
+      <div class="thumb thumb-nestabl">
+            <!-- Swap this mockup for a real screenshot: <img src="assets/work/nestabl.png" alt=""> -->
+            <div class="phone">
+              <div class="phone-body pad-top">
+                <div class="pool-card"><span class="pc-img"></span><span class="pc-lines"><b></b><i></i><em style="--p:68%"></em></span></div>
+                <div class="pool-stats"><span><b>$5,398</b><i>Total contributions</i></span><span><b>25</b><i>All pools</i></span></div>
+                <p class="ph-h small">My Pools</p>
+                <span class="ph-img city"></span>
+                <div class="ph-tabbar"><i></i><i></i><i></i><i></i></div>
+              </div>
+            </div>
+          </div>
+    </div>
+
+    <div class="cs-body">
+      <nav class="toc" aria-label="On this page">
+        <div class="toc-inner">
+          <p class="toc-label">On this page</p>
+          <ol>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#problem">The problem</a></li>
+          <li><a href="#flows">Mapping the product</a></li>
+          <li><a href="#onboarding">Onboarding explorations</a></li>
+          <li><a href="#home">Home and pools</a></li>
+          <li><a href="#learnings">What I learned</a></li>
+          </ol>
+        </div>
+      </nav>
+      <article class="cs-content" id="content">
+        <section class="cs-section" id="overview" aria-labelledby="overview-h">
+          <h2 id="overview-h" data-reveal>Overview</h2>
+          <p class="lead" data-reveal>Nestabl is a social fintech platform built around rotating savings, often called a ROSCA. A small group of people put money into a shared pool every month, and each month one member receives the whole pot. It is a tradition many communities already trust, and Nestabl brings it into an app.</p>
+          <p data-reveal>Nestabl was my first freelance project. I designed the mobile and web experience, working closely with the founding team as the product took shape.</p>
+        </section>
+
+        <section class="cs-section" id="problem" aria-labelledby="problem-h">
+          <h2 id="problem-h" data-reveal>The problem</h2>
+          <p data-reveal>Saving up for something big, like a car or a home deposit, can take years alone. Rotating savings make those goals reachable sooner, but running a pool informally depends on spreadsheets, group chats and a lot of trust.</p>
+          <ul class="cs-list">
+            <li>Joining a pool had to feel safe, with identity checks and bank linking that never felt intimidating</li>
+            <li>Members needed to always know how much they had put in, who gets paid next and when</li>
+            <li>The idea itself was new to many users, so the app had to explain it without a wall of text</li>
+          </ul>
+        </section>
+
+        <section class="cs-section" id="flows" aria-labelledby="flows-h">
+          <h2 id="flows-h" data-reveal>Mapping the product</h2>
+          <p data-reveal>I started by scoping every journey a member goes through. The core user experience came to around 29 screens, from a first look at the concept to receiving a payout.</p>
+          <div class="stats">
+            <div class="stat"><b>29</b><span>screens in the core user journey</span></div>
+            <div class="stat"><b>3</b><span>core flows. Onboard, create a pool, contribute and get paid</span></div>
+          </div>
+          <ul class="cs-list">
+            <li>Splash and introductory screens that explain how rotating savings work</li>
+            <li>Sign up, login and password recovery</li>
+            <li>Identity verification and bank account linking</li>
+            <li>Home, with contributions and pools at a glance</li>
+            <li>Creating a pool, choosing members and chatting with the group</li>
+            <li>Sponsored pools, where a brand sets up a pool for a specific product</li>
+          </ul>
+        </section>
+
+        <section class="cs-section" id="onboarding" aria-labelledby="onboarding-h">
+          <h2 id="onboarding-h" data-reveal>Onboarding explorations</h2>
+          <p data-reveal>Because the concept was unfamiliar, onboarding carried a lot of weight. I explored two directions for the team to compare.</p>
+          <div class="versions">
+            <div class="version"><span>Approach 1</span><div><h4>Real people, full screen</h4><p>Natural photography covering the whole screen, to make the idea of saving together feel human and familiar.</p></div></div>
+            <div class="version"><span>Approach 2</span><div><h4>Illustration and words</h4><p>Vector illustrations that represent the idea of the product, paired with UX writing that carries the brand voice, like “Together we build a strong nest”.</p></div></div>
+          </div>
+        </section>
+
+        <section class="cs-section" id="home" aria-labelledby="home-h">
+          <h2 id="home-h" data-reveal>Home and pools</h2>
+          <p data-reveal>The home screen brings together what members care about most, their total contributions, the pools they are part of and the progress of each one. I designed a personalised version for onboarded users that uses the brand’s mascots, illustrations and colours, so their experience feels different from someone just browsing.</p>
+          <p data-reveal>For the pools section I reworked the first fold of the pools page around clear pool categories, optimised the card for each category, and explored an alternative way of listing pools so people could compare them quickly.</p>
+        </section>
+
+        <section class="cs-section" id="learnings" aria-labelledby="learnings-h">
+          <h2 id="learnings-h" data-reveal>What I learned</h2>
+          <p data-reveal>Nestabl taught me to take the lead, to communicate my ideas with clarity and to present my work with confidence. As a first project it came with the mistakes you make the first time around, and sitting with them, asking what went wrong and fixing it, shaped how I work today.</p>
+          <p data-reveal>Those lessons in ownership and accountability are what eventually opened the door to my first design internship.</p>
+        </section>
+      </article>
+    </div>
+
+    <nav class="cs-next" aria-label="Next case study">
+      <a href="uprio.html"><span><small>Next project</small><strong>UPRIO</strong></span><span class="arrow" aria-hidden="true">&rarr;</span></a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-note">Made with Claude and lots of coffee</p>
+      <nav class="footer-links" aria-label="Elsewhere">
+        <a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="https://www.linkedin.com/in/bharativenkatesan/" target="_blank" rel="noopener">LinkedIn</a>
+        <button type="button" class="copy-email" data-email="bharati.ven24@gmail.com"><span class="ce-label">Email</span></button>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="cursor is-hidden" id="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-label">View project</span></div>
+
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/vendor/SplitText.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apollo Baby Steps · Bharati Venkatesan</title>
+  <meta name="description" content="Apollo Baby Steps case study. Designing a calmer pregnancy and motherhood content experience.">
+  <meta name="theme-color" content="#F5F4F0">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23E05A2B'/%3E%3Ctext x='16' y='21' font-family='Helvetica,Arial' font-size='13' font-weight='700' text-anchor='middle' fill='white'%3EBV%3C/text%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try { var t = localStorage.getItem('bv-theme'); if (t === 'night' || t === 'day') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-case">
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="monogram" href="index.html" aria-label="Bharati Venkatesan, home">BV</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html#work">Work</a>
+        <a href="index.html#about">About</a>
+        <a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <button class="audio-toggle" id="audioToggle" type="button" aria-pressed="false" aria-label="Play ambient lo-fi sound">
+          <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <button class="theme-toggle" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="Switch to night mode">
+    <span class="tt-icon tt-sun" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><g stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>
+    </span>
+    <span class="tt-icon tt-moon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z"/></svg>
+    </span>
+    <span class="tt-knob" aria-hidden="true"></span>
+  </button>
+
+  <main id="main">
+    <header class="cs-hero">
+      <a class="cs-back" href="index.html#work">&larr; All work</a>
+      <h1 class="cs-title" data-reveal>Apollo Baby Steps</h1>
+      <p class="cs-summary" data-reveal>Reducing anxiety in women’s pregnancy journeys through clearer, kinder content and a gentler path to the answers expecting mothers look for.</p>
+      <dl class="cs-meta">
+        <div><dt>Role</dt><dd>Experience Design Intern</dd></div>
+        <div><dt>Timeline</dt><dd>2024<br>Shipped</dd></div>
+        <div><dt>Focus</dt><dd>Information architecture, UI design, usability testing</dd></div>
+        <div><dt>Platform</dt><dd>Mobile and web</dd></div>
+      </dl>
+    </header>
+
+    <div class="cs-cover">
+      <div class="thumb thumb-apollo">
+            <!-- Swap this mockup for a real screenshot: <img src="assets/work/apollo.png" alt=""> -->
+            <div class="laptop-mock">
+              <div class="lm-screen">
+                <span class="lm-bar"></span>
+                <span class="lm-h"></span><span class="lm-l"></span><span class="lm-l short"></span>
+                <span class="lm-img"></span>
+              </div>
+              <div class="lm-base"></div>
+            </div>
+            <div class="phone phone-tilt">
+              <div class="phone-top light"><span class="ph-notch"></span><span class="ph-search"></span></div>
+              <div class="phone-body">
+                <p class="ph-h">How do babies breathe in the womb?</p>
+                <span class="ph-img warm"></span>
+                <span class="ph-line w70"></span><span class="ph-line w50"></span>
+              </div>
+            </div>
+          </div>
+    </div>
+
+    <div class="cs-body">
+      <nav class="toc" aria-label="On this page">
+        <div class="toc-inner">
+          <p class="toc-label">On this page</p>
+          <ol>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#challenge">The challenge</a></li>
+          <li><a href="#structure">Structuring the content</a></li>
+          <li><a href="#testing">Usability testing</a></li>
+          <li><a href="#design">Designing for reassurance</a></li>
+          <li><a href="#learnings">What I learned</a></li>
+          </ol>
+        </div>
+      </nav>
+      <article class="cs-content" id="content">
+        <section class="cs-section" id="overview" aria-labelledby="overview-h">
+          <h2 id="overview-h" data-reveal>Overview</h2>
+          <p class="lead" data-reveal>Apollo Baby Steps is a pregnancy wellness and motherhood platform. Expecting mothers come to it with questions that often carry a lot of worry, from how a baby breathes in the womb to what each week of pregnancy should feel like.</p>
+          <p data-reveal>This was my first step into healthcare. As an experience design intern I designed for pregnancy wellness and motherhood, and it truly taught me compassion and kindness. It also gave me the chance to help other women through my work.</p>
+        </section>
+
+        <section class="cs-section" id="challenge" aria-labelledby="challenge-h">
+          <h2 id="challenge-h" data-reveal>The challenge</h2>
+          <p data-reveal>Pregnancy is one of the most information hungry phases of life, and most of what women find online is either too clinical or too alarming. The goal was a content experience that answers questions clearly and calms rather than overwhelms.</p>
+          <ul class="cs-list">
+            <li>Help mothers find the right answer quickly, without wading through noise</li>
+            <li>Make long medical topics feel approachable and easy to scan</li>
+            <li>Bring new users in gently, with an onboarding journey that personalises what they see</li>
+          </ul>
+        </section>
+
+        <section class="cs-section" id="structure" aria-labelledby="structure-h">
+          <h2 id="structure-h" data-reveal>Structuring the content</h2>
+          <p data-reveal>Much of my work went into how content was organised and connected. We shaped the experience around a few key surfaces that work together.</p>
+          <div class="versions">
+            <div class="version"><span>Homepage</span><div><h4>A calm front door</h4><p>Surfacing what matters most for where a mother is in her journey, instead of everything at once.</p></div></div>
+            <div class="version"><span>Categories</span><div><h4>Clear paths in</h4><p>Category pages that group topics the way mothers actually think about them.</p></div></div>
+            <div class="version"><span>Pillar and cluster</span><div><h4>Depth without overwhelm</h4><p>Long pillar articles linked to focused cluster pieces, so a reader can go deeper only when she wants to.</p></div></div>
+            <div class="version"><span>Onboarding</span><div><h4>A personal start</h4><p>A short journey that understands where a user is in her pregnancy and tailors the homepage around it.</p></div></div>
+          </div>
+        </section>
+
+        <section class="cs-section" id="testing" aria-labelledby="testing-h">
+          <h2 id="testing-h" data-reveal>Usability testing</h2>
+          <p data-reveal>We validated the designs with moderated usability sessions. Each session followed a protocol I helped put together, moving from free exploration to focused tasks.</p>
+          <ul class="cs-list">
+            <li>An ice breaker and a few questions about how participants look for pregnancy information today</li>
+            <li>Free exploration of the homepage, to hear first impressions in their own words</li>
+            <li>Finding answers through category pages</li>
+            <li>Going through onboarding and landing on a personalised homepage</li>
+            <li>Reading and moving between pillar and cluster content</li>
+            <li>A short debrief after every session to capture what we heard while it was fresh</li>
+          </ul>
+          <p data-reveal>Watching mothers navigate the product showed us where language felt clinical, where paths were unclear, and where a little reassurance went a long way. Those notes fed straight back into the next round of designs.</p>
+        </section>
+
+        <section class="cs-section" id="design" aria-labelledby="design-h">
+          <h2 id="design-h" data-reveal>Designing for reassurance</h2>
+          <blockquote class="pullquote" data-reveal>When the topic is your baby, every word on the screen carries weight.</blockquote>
+          <p data-reveal>Visually, we leaned into a warm, soft palette and generous spacing so dense topics feel lighter. Headlines are written as the questions mothers actually ask, imagery is gentle and human, and every article makes it easy to see what comes next.</p>
+        </section>
+
+        <section class="cs-section" id="learnings" aria-labelledby="learnings-h">
+          <h2 id="learnings-h" data-reveal>What I learned</h2>
+          <p data-reveal>Designing for expecting mothers taught me that tone is a design decision. The same information can calm someone down or make them anxious depending on how it is structured and worded.</p>
+          <p data-reveal>It was also where I first learned to run research with real users and let what they showed me change my mind. That habit has stayed with me on every project since.</p>
+        </section>
+      </article>
+    </div>
+
+    <nav class="cs-next" aria-label="Next case study">
+      <a href="nestabl.html"><span><small>Next project</small><strong>Nestabl</strong></span><span class="arrow" aria-hidden="true">&rarr;</span></a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-note">Made with Claude and lots of coffee</p>
+      <nav class="footer-links" aria-label="Elsewhere">
+        <a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="https://www.linkedin.com/in/bharativenkatesan/" target="_blank" rel="noopener">LinkedIn</a>
+        <button type="button" class="copy-email" data-email="bharati.ven24@gmail.com"><span class="ce-label">Email</span></button>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="cursor is-hidden" id="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-label">View project</span></div>
+
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/vendor/SplitText.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
