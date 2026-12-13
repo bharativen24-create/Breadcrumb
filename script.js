@@ -243,6 +243,96 @@
       if (s) cursor.classList.add('is-' + s);
       state = s;
     };
+
+    // Contrast aware colour: read what sits under the pointer (an image pixel,
+    // or the nearest solid background) and pick a purple shade that stays
+    // readable on it: deeper on light surfaces, lighter on dark ones.
+    var PURPLES = ['#2E1A80', '#4A2DB8', '#7B5CF0', '#A38BFF', '#CDBFFF'];
+    var hexLum = function (h) {
+      var n = parseInt(h.slice(1), 16);
+      return relLum((n >> 16) & 255, (n >> 8) & 255, n & 255);
+    };
+    function relLum(r, g, b) {
+      var f = function (c) { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+      return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+    }
+    var contrast = function (a, b) { return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); };
+    var PURPLE_LUM = PURPLES.map(hexLum);
+
+    var imgCache = new WeakMap();
+    function imageData(img) {
+      if (imgCache.has(img)) return imgCache.get(img);
+      if (!img.complete || !img.naturalWidth) return null;
+      var data = null;
+      try {
+        var k = Math.min(1, 96 / Math.max(img.naturalWidth, img.naturalHeight));
+        var c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(img.naturalWidth * k));
+        c.height = Math.max(1, Math.round(img.naturalHeight * k));
+        var g = c.getContext('2d', { willReadFrequently: true });
+        g.drawImage(img, 0, 0, c.width, c.height);
+        data = { w: c.width, h: c.height, px: g.getImageData(0, 0, c.width, c.height).data };
+      } catch (err) { data = false; } // cross origin or file:// preview: fall back to backgrounds
+      imgCache.set(img, data);
+      return data;
+    }
+    function lumFromImage(img, x, y) {
+      var d = imageData(img);
+      if (!d) return null;
+      var r = img.getBoundingClientRect();
+      // object-fit: cover mapping (also right for images shown at their own ratio)
+      var s = Math.max(r.width / d.w, r.height / d.h);
+      var px = Math.floor((x - r.left - (r.width - d.w * s) / 2) / s);
+      var py = Math.floor((y - r.top - (r.height - d.h * s) / 2) / s);
+      if (px < 0 || py < 0 || px >= d.w || py >= d.h) return null;
+      var lum = 0, a = 0, n = 0;
+      for (var oy = -1; oy <= 1; oy++) {          // small 3 x 3 average around the point
+        for (var ox = -1; ox <= 1; ox++) {
+          var qx = Math.min(d.w - 1, Math.max(0, px + ox)), qy = Math.min(d.h - 1, Math.max(0, py + oy));
+          var i = (qy * d.w + qx) * 4;
+          lum += relLum(d.px[i], d.px[i + 1], d.px[i + 2]); a += d.px[i + 3]; n++;
+        }
+      }
+      return a / n > 128 ? lum / n : null;
+    }
+    function lumFromBackground(el) {
+      for (; el && el.nodeType === 1; el = el.parentElement) {
+        var m = getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
+        if (m && (m.length < 4 || +m[3] > 0.5)) return relLum(+m[0], +m[1], +m[2]);
+      }
+      return currentTheme() === 'night' ? 0.004 : 0.95;
+    }
+    var lastInk = '';
+    function updateInk(t, x, y) {
+      var lum = null;
+      var box = t.closest('.tile, .thumb, .cs-cover, figure');
+      var img = box ? $('img', box) : (t.tagName === 'IMG' ? t : null);
+      if (img) lum = lumFromImage(img, x, y);
+      if (lum == null) lum = lumFromBackground(t);
+      // stay as close to the theme's own purple as possible
+      var home = currentTheme() === 'night' ? 3 : 2;
+      var order = [home, home + 1, home - 1, home + 2, home - 2, home - 3, home + 3].filter(function (i) { return i >= 0 && i < PURPLES.length; });
+      var pick = order[0], best = 0;
+      for (var k = 0; k < order.length; k++) {
+        var c = contrast(lum, PURPLE_LUM[order[k]]);
+        if (c >= 3) { pick = order[k]; break; }
+        if (c > best) { best = c; pick = order[k]; }
+      }
+      var ink = pick === home ? '' : PURPLES[pick];
+      if (ink !== lastInk) {
+        lastInk = ink;
+        if (ink) cursor.style.setProperty('--cursor-ink', ink);
+        else cursor.style.removeProperty('--cursor-ink');
+      }
+    }
+    var inkPending = false, inkArgs = null;
+    function scheduleInk(t, x, y) {
+      inkArgs = [t, x, y];
+      if (inkPending) return;
+      inkPending = true;
+      setTimeout(function () { inkPending = false; updateInk.apply(null, inkArgs); }, 60);
+    }
+
     var first = true;
     window.addEventListener('pointermove', function (e) {
       if (first) { gsap.set(cursor, { x: e.clientX, y: e.clientY }); first = false; }
@@ -250,13 +340,17 @@
       cursor.classList.remove('is-hidden');
       var t = e.target;
       if (!(t instanceof Element)) return setState('');
+      scheduleInk(t, e.clientX, e.clientY);
       if (t.closest('[data-cursor="project"]')) setState('project');
       else if (t.closest(CLICKABLE)) setState('link');
       else if (t.closest(TEXT)) setState('text');
       else setState('');
     }, { passive: true });
     window.addEventListener('pointerdown', function () { cursor.classList.add('is-down'); }, { passive: true });
-    window.addEventListener('pointerup', function () { cursor.classList.remove('is-down'); }, { passive: true });
+    window.addEventListener('pointerup', function (e) {
+      cursor.classList.remove('is-down');
+      if (e.target instanceof Element) setTimeout(function () { updateInk(e.target, e.clientX, e.clientY); }, 500);
+    }, { passive: true });
     document.addEventListener('mouseleave', function () { cursor.classList.add('is-hidden'); });
     document.addEventListener('mouseenter', function () { cursor.classList.remove('is-hidden'); });
   }

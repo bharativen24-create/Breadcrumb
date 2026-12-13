@@ -11,6 +11,7 @@
 
   --accent: #E05A2B;
   --cursor: #7B5CF0;
+  --selection-ink: #FFFFFF;
   --amber: #FFB454;
 
   --bg: #FAFAF9;
@@ -50,6 +51,7 @@ html[data-theme="night"] {
   --header-bg: rgba(6, 6, 15, 0.72);
   --tip-bg: #2A2834;
   --cursor: #A38BFF;
+  --selection-ink: #0E0A1F;
   --tip-ink: #EDEDED;
   --wave: #808080;
   --text-2: #A9A9B0;
@@ -97,7 +99,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 p { margin: 0; }
 h1, h2, h3, h4 { margin: 0; font-weight: 400; line-height: 1.2; }
 ul { margin: 0; padding: 0; list-style: none; }
-::selection { background: var(--accent); color: #fff; }
+::selection { background: var(--cursor); color: var(--selection-ink); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 
 .visually-hidden {
@@ -401,13 +403,13 @@ html[data-theme="night"] .lamp-day, html[data-theme="night"] .girl-day { opacity
 .footer-inner {
   max-width: 1440px; margin: 0 auto; padding: 40px 64px;
   display: flex; justify-content: space-between; align-items: center; gap: 18px 40px; flex-wrap: wrap;
-  font-family: var(--geist); font-size: 20px; line-height: 1; letter-spacing: -0.01em; color: var(--footer-ink);
+  font-family: var(--geist); font-size: 16px; line-height: 1; letter-spacing: -0.01em; color: var(--footer-ink);
 }
 .footer-links { display: flex; gap: 40px; flex-wrap: wrap; }
 .footer-links a, .copy-email { transition: color 200ms ease; }
 .copy-email.is-copied { color: var(--accent); }
 @media (max-width: 900px) {
-  .footer-inner { padding: 32px var(--gutter); font-size: 17px; }
+  .footer-inner { padding: 32px var(--gutter); font-size: 16px; }
   .footer-links { gap: 24px; }
 }
 
@@ -421,15 +423,15 @@ html[data-theme="night"] .lamp-day, html[data-theme="night"] .girl-day { opacity
 html.has-cursor .cursor { display: block; }
 .cursor-dot {
   position: absolute; left: 0; top: 0;
-  width: 16px; height: 16px; border-radius: 50%; background: var(--cursor);
+  width: 16px; height: 16px; border-radius: 50%; background: var(--cursor-ink, var(--cursor));
   transform: translate(-50%, -50%);
-  transition: width 180ms var(--ease-out), height 180ms var(--ease-out), border-radius 180ms var(--ease-out), transform 140ms var(--ease-out), opacity 200ms ease, background-color var(--theme-t) ease;
+  transition: width 180ms var(--ease-out), height 180ms var(--ease-out), border-radius 180ms var(--ease-out), transform 140ms var(--ease-out), opacity 200ms ease, background-color 220ms ease;
 }
 .cursor-label {
   position: absolute; left: 12px; top: 0; transform: translate(0, -50%);
-  font-family: var(--sans); font-size: 13px; line-height: 1; color: var(--cursor); white-space: nowrap; letter-spacing: 0;
+  font-family: var(--sans); font-size: 13px; line-height: 1; color: var(--cursor-ink, var(--cursor)); white-space: nowrap; letter-spacing: 0;
   opacity: 0; clip-path: inset(0 100% 0 0);
-  transition: opacity 160ms ease, clip-path 320ms var(--ease-out);
+  transition: opacity 160ms ease, clip-path 320ms var(--ease-out), color 220ms ease;
 }
 .cursor.is-text .cursor-dot { width: 2px; height: 24px; border-radius: 1px; }
 .cursor.is-down .cursor-dot { transform: translate(-50%, -50%) scale(0.7); }
