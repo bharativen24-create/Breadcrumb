@@ -352,6 +352,15 @@ html[data-theme="night"] .lamp-day, html[data-theme="night"] .girl-day { opacity
    ========================================================================== */
 .life { overflow-x: clip; padding: 120px var(--gutter); display: flex; flex-direction: column; align-items: center; gap: 100px; }
 .life-title { font-family: var(--serif); font-size: 40px; line-height: 1.2; color: var(--headline); text-align: center; }
+/* Image credit under the collage: tiny, quiet, still AA contrast on either background */
+.life-sources {
+  margin-top: -84px;            /* sits 16px under the collage instead of the section's 100px gap */
+  font-family: var(--sans); font-size: 8px; line-height: 1.4; letter-spacing: 0.02em;
+  color: #6E6E73;               /* 4.9:1 on the day background */
+  text-align: center;
+  transition: color var(--theme-t) ease;
+}
+html[data-theme="night"] .life-sources { color: #808086; }   /* 5.1:1 on the night background */
 .collage { position: relative; width: min(1096px, 100%); aspect-ratio: 1096 / 932; }
 .tile {
   position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h);
