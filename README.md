@@ -24,3 +24,7 @@ Plain HTML, CSS and vanilla JavaScript. No framework and no build step. Open `in
 ## Editing the life lately collage
 
 Tiles live in the `COLLAGE` array in `script.js`. Each entry is `[image number, x, y, width, height, caption, alt]`, with positions in pixels of the 1096 by 932 Figma frame. The script turns them into percentages, so the mosaic scales with the page.
+
+## Deploying
+
+`python3 build_deploy.py` rebuilds `deploy/` with only what the live site needs: the four pages, `styles.css`, `script.js`, and the assets they reference (including the collage images `script.js` loads). Source files such as the original banner PNGs, `for stickers/` and this README stay out. Drag `deploy/` into Netlify, or set it as the publish directory. Run the script again after any change, because `deploy/` is a copy.
