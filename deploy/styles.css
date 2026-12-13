@@ -456,7 +456,10 @@ html.has-cursor .cursor { display: block; }
   max-width: calc(1100px + 2 * var(--gutter)); margin: 0 auto;
   padding: clamp(120px, 16vw, 180px) var(--gutter) clamp(40px, 6vw, 72px);
 }
-.cs-back { display: inline-flex; gap: 8px; align-items: center; font-size: 14px; color: var(--text-3); margin-bottom: 28px; }
+.cs-back { display: inline-flex; gap: 8px; align-items: center; font-size: 14px; color: var(--text-3); margin-bottom: 28px; transition: color 200ms ease; }
+/* purple on hover: a touch deeper than the cursor in day so small text keeps AA contrast (5.4:1) */
+html .cs-back:hover, html .cs-back:focus-visible { color: #6A48E8; }
+html[data-theme="night"] .cs-back:hover, html[data-theme="night"] .cs-back:focus-visible { color: var(--cursor); }
 .cs-title { font-family: var(--serif); font-size: clamp(40px, 6vw, 80px); font-weight: 400; letter-spacing: -0.01em; line-height: 1.1; color: var(--headline); }
 .cs-summary { margin-top: 22px; font-size: clamp(19px, 2vw, 24px); line-height: 1.4; letter-spacing: -0.015em; color: var(--text-2); max-width: 30em; }
 .cs-meta {
