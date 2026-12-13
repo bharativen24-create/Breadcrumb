@@ -4,15 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bharati Venkatesan · Product Designer</title>
-  <meta name="claude:search" content="A product designer portfolio with an illustrated day and night desk scene, selected case studies and a scroll animated sticker collage. Visitors read project summaries, open case studies and click stickers to see short notes. Flat editorial illustration in pastel sky blue and cream, with a dark city night mode.">
+  <meta name="claude:search" content="A product designer portfolio with an illustrated day and night scene of a woman working at a desk on a checkered rug, three case study rows and a life lately photo collage. Visitors read project summaries, open case studies and click collage tiles to see short notes. Pastel sky with clouds by day, a city skyline under a crescent moon by night.">
   <meta name="description" content="Bharati is a product designer who builds for value. Selected work across edtech, healthcare and fintech.">
-  <meta name="theme-color" content="#C2DCF2">
+  <meta name="theme-color" content="#CFE3F7">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23E05A2B'/%3E%3Ctext x='16' y='21' font-family='Helvetica,Arial' font-size='13' font-weight='700' text-anchor='middle' fill='white'%3EBV%3C/text%3E%3C/svg%3E">
   <script>
     (function () {
       try { var t = localStorage.getItem('bv-theme'); if (t === 'night' || t === 'day') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
     })();
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Geist:wght@400&family=Libre+Baskerville:wght@400&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="page-home">
@@ -26,201 +29,62 @@
         <a href="index.html#work">Work</a>
         <a href="index.html#about">About</a>
         <a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
-        <button class="audio-toggle" id="audioToggle" type="button" aria-pressed="false" aria-label="Play ambient lo-fi sound">
-          <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        <button class="theme-toggle" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="Switch to night mode">
+          <svg viewBox="0 0 88 32" width="88" height="32" aria-hidden="true">
+            <rect class="tt-bg" width="88" height="32" rx="16"/>
+            <rect class="tt-knob" x="4" y="4" width="40" height="24" rx="12"/>
+            <path class="tt-sun" d="M23.5263 11.1391C23.3985 11.0113 23.3346 10.853 23.3346 10.6641V9.33073C23.3346 9.14184 23.3985 8.98351 23.5263 8.85573C23.6541 8.72795 23.8124 8.66406 24.0013 8.66406C24.1902 8.66406 24.3485 8.72795 24.4763 8.85573C24.6041 8.98351 24.668 9.14184 24.668 9.33073V10.6641C24.668 10.853 24.6041 11.0113 24.4763 11.1391C24.3485 11.2668 24.1902 11.3307 24.0013 11.3307C23.8124 11.3307 23.6541 11.2668 23.5263 11.1391ZM27.3013 12.6974C27.1791 12.5752 27.118 12.4224 27.118 12.2391C27.118 12.0557 27.1791 11.8974 27.3013 11.7641L28.2346 10.8141C28.368 10.6807 28.5263 10.6141 28.7096 10.6141C28.893 10.6141 29.0513 10.6807 29.1846 10.8141C29.3069 10.9363 29.368 11.0918 29.368 11.2807C29.368 11.4696 29.3069 11.6252 29.1846 11.7474L28.2346 12.6974C28.1124 12.8196 27.9569 12.8807 27.768 12.8807C27.5791 12.8807 27.4235 12.8196 27.3013 12.6974ZM29.3346 16.6641C29.1457 16.6641 28.9874 16.6002 28.8596 16.4724C28.7319 16.3446 28.668 16.1863 28.668 15.9974C28.668 15.8085 28.7319 15.6502 28.8596 15.5224C28.9874 15.3946 29.1457 15.3307 29.3346 15.3307H30.668C30.8569 15.3307 31.0152 15.3946 31.143 15.5224C31.2707 15.6502 31.3346 15.8085 31.3346 15.9974C31.3346 16.1863 31.2707 16.3446 31.143 16.4724C31.0152 16.6002 30.8569 16.6641 30.668 16.6641H29.3346ZM23.5263 23.1391C23.3985 23.0113 23.3346 22.853 23.3346 22.6641V21.3307C23.3346 21.1418 23.3985 20.9835 23.5263 20.8557C23.6541 20.728 23.8124 20.6641 24.0013 20.6641C24.1902 20.6641 24.3485 20.728 24.4763 20.8557C24.6041 20.9835 24.668 21.1418 24.668 21.3307V22.6641C24.668 22.853 24.6041 23.0113 24.4763 23.1391C24.3485 23.2668 24.1902 23.3307 24.0013 23.3307C23.8124 23.3307 23.6541 23.2668 23.5263 23.1391ZM19.768 12.6974L18.818 11.7641C18.6846 11.6307 18.618 11.4696 18.618 11.2807C18.618 11.0918 18.6846 10.9363 18.818 10.8141C18.9402 10.6918 19.0957 10.6307 19.2846 10.6307C19.4735 10.6307 19.6291 10.6918 19.7513 10.8141L20.7013 11.7641C20.8235 11.8863 20.8846 12.0418 20.8846 12.2307C20.8846 12.4196 20.8235 12.5752 20.7013 12.6974C20.568 12.8196 20.4124 12.8807 20.2346 12.8807C20.0569 12.8807 19.9013 12.8196 19.768 12.6974ZM28.2346 21.1807L27.3013 20.2307C27.1791 20.0974 27.118 19.9391 27.118 19.7557C27.118 19.5724 27.1791 19.4196 27.3013 19.2974C27.4235 19.1752 27.5763 19.1141 27.7596 19.1141C27.943 19.1141 28.1013 19.1752 28.2346 19.2974L29.1846 20.2307C29.318 20.353 29.3819 20.5085 29.3763 20.6974C29.3707 20.8863 29.3069 21.0474 29.1846 21.1807C29.0513 21.3141 28.8902 21.3807 28.7013 21.3807C28.5124 21.3807 28.3569 21.3141 28.2346 21.1807ZM17.3346 16.6641C17.1457 16.6641 16.9874 16.6002 16.8596 16.4724C16.7319 16.3446 16.668 16.1863 16.668 15.9974C16.668 15.8085 16.7319 15.6502 16.8596 15.5224C16.9874 15.3946 17.1457 15.3307 17.3346 15.3307H18.668C18.8569 15.3307 19.0152 15.3946 19.143 15.5224C19.2707 15.6502 19.3346 15.8085 19.3346 15.9974C19.3346 16.1863 19.2707 16.3446 19.143 16.4724C19.0152 16.6002 18.8569 16.6641 18.668 16.6641H17.3346ZM18.818 21.1807C18.6957 21.0585 18.6346 20.903 18.6346 20.7141C18.6346 20.5252 18.6957 20.3696 18.818 20.2474L19.768 19.2974C19.8902 19.1752 20.043 19.1141 20.2263 19.1141C20.4096 19.1141 20.568 19.1752 20.7013 19.2974C20.8346 19.4307 20.9013 19.5891 20.9013 19.7724C20.9013 19.9557 20.8346 20.1141 20.7013 20.2474L19.768 21.1807C19.6346 21.3141 19.4735 21.3807 19.2846 21.3807C19.0957 21.3807 18.9402 21.3141 18.818 21.1807ZM21.168 18.8307C20.3902 18.053 20.0013 17.1085 20.0013 15.9974C20.0013 14.8863 20.3902 13.9418 21.168 13.1641C21.9457 12.3863 22.8902 11.9974 24.0013 11.9974C25.1124 11.9974 26.0569 12.3863 26.8346 13.1641C27.6124 13.9418 28.0013 14.8863 28.0013 15.9974C28.0013 17.1085 27.6124 18.053 26.8346 18.8307C26.0569 19.6085 25.1124 19.9974 24.0013 19.9974C22.8902 19.9974 21.9457 19.6085 21.168 18.8307Z"/>
+            <path class="tt-moon" d="M64 21.999C62.3222 21.999 60.9028 21.4184 59.7417 20.2573C58.5806 19.0962 58 17.6768 58 15.999C58 14.4657 58.5 13.1351 59.5 12.0073C60.5 10.8795 61.7778 10.2212 63.3333 10.0323C63.4778 10.0101 63.6056 10.0295 63.7167 10.0907C63.8278 10.1518 63.9167 10.2323 63.9833 10.3323C64.05 10.4323 64.0861 10.549 64.0917 10.6823C64.0972 10.8157 64.0556 10.9434 63.9667 11.0657C63.7778 11.3545 63.6361 11.6601 63.5417 11.9823C63.4472 12.3045 63.4 12.6434 63.4 12.999C63.4 13.999 63.75 14.849 64.45 15.549C65.15 16.249 66 16.599 67 16.599C67.3444 16.599 67.6861 16.549 68.025 16.449C68.3639 16.349 68.6667 16.2101 68.9333 16.0323C69.0556 15.9545 69.1806 15.9184 69.3083 15.924C69.4361 15.9295 69.55 15.9601 69.65 16.0157C69.7611 16.0712 69.8472 16.1545 69.9083 16.2657C69.9694 16.3768 69.9889 16.5101 69.9667 16.6657C69.8111 18.199 69.1583 19.4712 68.0083 20.4823C66.8583 21.4934 65.5222 21.999 64 21.999Z"/>
+          </svg>
+        </button>
+        <button class="audio-toggle" id="audioToggle" type="button" aria-pressed="false" aria-label="Play ambient music">
+          <span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
         </button>
       </nav>
     </div>
   </header>
 
-  <!-- ============ THEME TOGGLE ============ -->
-  <button class="theme-toggle" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="Switch to night mode">
-    <span class="tt-icon tt-sun" aria-hidden="true">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><g stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>
-    </span>
-    <span class="tt-icon tt-moon" aria-hidden="true">
-      <svg viewBox="0 0 24 24"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z"/></svg>
-    </span>
-    <span class="tt-knob" aria-hidden="true"></span>
-  </button>
-
   <main id="main">
-    <!-- ============ HERO ============ -->
-    <section class="hero" id="top" aria-label="Introduction">
-      <div class="sky">
-        <div class="sky-night" aria-hidden="true"></div>
-        <svg class="moon" viewBox="0 0 60 60" aria-hidden="true">
-          <defs><mask id="moonMask"><rect width="60" height="60" fill="#fff"/><circle cx="40" cy="24" r="20" fill="#000"/></mask></defs>
-          <circle cx="28" cy="32" r="20" fill="#FFFDF5" mask="url(#moonMask)"/>
-        </svg>
-        <div class="clouds" aria-hidden="true">
-          <svg class="cloud" data-speed="120" style="--top:14%; --w:190px" viewBox="0 0 200 70"><path d="M22 60c-14 0-20-9-20-17 0-10 9-17 20-16 3-12 14-20 28-19 9-12 33-13 44 2 14-7 33 1 36 15 16-1 28 7 28 18 0 10-8 17-22 17Z"/></svg>
-          <svg class="cloud" data-speed="160" style="--top:30%; --w:130px" viewBox="0 0 200 70"><path d="M18 62C6 62 2 54 2 47c0-9 8-15 18-14 2-11 13-18 26-16 8-11 30-12 40 1 13-6 30 1 33 14 14-1 25 6 25 16 0 8-7 14-19 14Z"/></svg>
-          <svg class="cloud" data-speed="140" style="--top:8%; --w:240px" viewBox="0 0 200 70"><path d="M22 60c-14 0-20-9-20-17 0-10 9-17 20-16 3-12 14-20 28-19 9-12 33-13 44 2 14-7 33 1 36 15 16-1 28 7 28 18 0 10-8 17-22 17Z"/></svg>
-          <svg class="cloud" data-speed="190" style="--top:44%; --w:150px" viewBox="0 0 200 70"><path d="M18 62C6 62 2 54 2 47c0-9 8-15 18-14 2-11 13-18 26-16 8-11 30-12 40 1 13-6 30 1 33 14 14-1 25 6 25 16 0 8-7 14-19 14Z"/></svg>
-          <svg class="cloud" data-speed="130" style="--top:22%; --w:210px" viewBox="0 0 200 70"><path d="M22 60c-14 0-20-9-20-17 0-10 9-17 20-16 3-12 14-20 28-19 9-12 33-13 44 2 14-7 33 1 36 15 16-1 28 7 28 18 0 10-8 17-22 17Z"/></svg>
-        </div>
-        <div class="birds" aria-hidden="true">
+    <!-- ============ HERO STAGE ============
+         The first 100vh is the sky and cuts at the desk top.
+         Desk legs and the rug continue just below the fold. -->
+    <section class="stage" id="top" aria-label="Introduction">
+      <div class="sky" aria-hidden="true">
+        <div class="sky-img sky-day"></div>
+        <div class="sky-img sky-night"></div>
+        <div class="birds">
           <svg class="bird" viewBox="0 0 24 10"><path d="M1 3.5Q6.5 2 12 8.5Q17.5 2 23 3.5"/></svg>
           <svg class="bird bird-2" viewBox="0 0 24 10"><path d="M1 3.5Q6.5 2 12 8.5Q17.5 2 23 3.5"/></svg>
         </div>
-        <svg class="skyline" id="skyline" aria-hidden="true" preserveAspectRatio="none"></svg>
       </div>
-      <div class="floor" aria-hidden="true"></div>
 
       <h1 class="hero-title" id="heroTitle" aria-label="Bharati is a product designer who builds for value.">
         <span class="tw-text" aria-hidden="true"></span><span class="tw-caret" aria-hidden="true"></span>
       </h1>
 
-      <div class="lamp-glow" aria-hidden="true"></div>
+      <div class="layer rug" aria-hidden="true">
+        <img class="day" src="assets/SVGs%20for%20the%20page/rug%20(day).svg" alt="" width="1440" height="267">
+        <img class="night" src="assets/SVGs%20for%20the%20page/rug%20(night).svg" alt="" width="1440" height="267" loading="lazy">
+      </div>
 
-      <!-- Floor lamp (click to toggle day / night) -->
-      <button class="lamp" id="lampToggle" type="button" aria-label="Turn the lamp on or off (switches day and night)">
-        <svg viewBox="0 0 120 290" aria-hidden="true">
-          <defs>
-            <radialGradient id="bulbGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#FFD9A0" stop-opacity=".95"/>
-              <stop offset="45%" stop-color="#FFB454" stop-opacity=".45"/>
-              <stop offset="100%" stop-color="#FFB454" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <circle class="lamp-halo" cx="60" cy="56" r="58" fill="url(#bulbGlow)"/>
-          <g class="lamp-shade">
-            <path class="pleat a" d="M50 8 L44 8 L6 78 L18 82 Z"/>
-            <path class="pleat b" d="M50 8 L18 82 L31 85 Z"/>
-            <path class="pleat a" d="M53 8 L31 85 L44 87 Z"/>
-            <path class="pleat b" d="M56 8 L44 87 L57 88 Z"/>
-            <path class="pleat a" d="M60 8 L57 88 L70 88 Z"/>
-            <path class="pleat b" d="M64 8 L70 88 L83 87 Z"/>
-            <path class="pleat a" d="M67 8 L83 87 L96 85 Z"/>
-            <path class="pleat b" d="M70 8 L96 85 L106 82 Z"/>
-            <path class="pleat a" d="M70 8 L76 8 L114 78 L106 82 Z"/>
-            <rect class="shade-cap" x="44" y="4" width="32" height="6" rx="3"/>
-          </g>
-          <line class="lamp-cord" x1="84" y1="86" x2="84" y2="122"/>
-          <circle class="lamp-bead" cx="84" cy="125" r="3.2"/>
-          <rect class="lamp-pole" x="57" y="86" width="6" height="190" rx="3"/>
-          <ellipse class="lamp-base" cx="60" cy="280" rx="24" ry="6"/>
-        </svg>
+      <button class="layer lamp lamp-day" type="button" data-lamp aria-label="Switch on the lamp (night mode)">
+        <img src="assets/SVGs%20for%20the%20page/lamp%20(light%20mode).svg" alt="" width="252" height="345">
+      </button>
+      <button class="layer lamp lamp-night" type="button" data-lamp aria-label="Switch off the lamp (day mode)">
+        <img src="assets/SVGs%20for%20the%20page/lamp%20(dark%20mode).svg" alt="" width="372" height="443">
       </button>
 
-      <!-- Desk scene: me, back three quarter view, curly hair + headphones -->
-      <svg class="scene" id="scene" viewBox="0 0 640 400" role="img" aria-label="Illustration of Bharati from behind, curly hair and headphones on, working at a wooden desk">
-        <defs>
-          <filter id="nightShadow" x="-30%" y="-30%" width="160%" height="160%">
-            <feDropShadow dx="9" dy="4" stdDeviation="3.5" flood-color="#000" flood-opacity="0"/>
-          </filter>
-          <filter id="softBlur"><feGaussianBlur stdDeviation="6"/></filter>
-        </defs>
+      <div class="layer girl girl-day">
+        <img src="assets/SVGs%20for%20the%20page/girl%20(light%20mode).svg" alt="Illustration of Bharati, curly hair, working on her laptop at a wooden desk with a mug of coffee" width="416" height="608" fetchpriority="high">
+      </div>
+      <div class="layer girl girl-night" aria-hidden="true">
+        <img src="assets/SVGs%20for%20the%20page/girl%20(night%20mode).svg" alt="" width="422" height="580" loading="lazy">
+      </div>
 
-        <!-- night floor shadows, cast away from the lamp (to the right) -->
-        <g class="floor-shadows" filter="url(#softBlur)">
-          <path d="M28 392 L612 392 L700 404 L120 404 Z"/>
-          <path d="M260 396 L384 396 L470 404 L330 404 Z"/>
-        </g>
-
-        <!-- desk: back legs -->
-        <g class="desk-back">
-          <rect x="54" y="110" width="9" height="222" rx="2"/>
-          <rect x="577" y="110" width="9" height="222" rx="2"/>
-        </g>
-        <!-- desk top -->
-        <path class="desk-top" d="M42 78 H598 L630 112 H10 Z"/>
-        <path class="desk-top-hi" d="M42 78 H598 L601 81 H40 Z"/>
-
-        <!-- desk items -->
-        <g class="desk-items" filter="url(#nightShadow)">
-          <!-- mug -->
-          <g class="mug">
-            <path class="mug-handle" d="M146 76 c12 -2 14 16 0 16" />
-            <path class="mug-body" d="M118 68 H148 V94 a6 6 0 0 1 -6 6 H124 a6 6 0 0 1 -6 -6 Z"/>
-            <ellipse class="mug-top" cx="133" cy="68" rx="15" ry="3.2"/>
-          </g>
-          <!-- laptop (screen angled toward her, a sliver of the screen visible) -->
-          <g class="laptop">
-            <path class="laptop-base" d="M384 98 L462 96 L470 104 L376 106 Z"/>
-            <path class="laptop-lid" d="M398 38 L462 46 L462 96 L398 98 Z"/>
-            <path class="laptop-screen" d="M402 43 L458 50 L458 92 L402 94 Z"/>
-            <g class="screen-ui">
-              <rect x="408" y="54" width="34" height="3" rx="1.5"/>
-              <rect x="408" y="62" width="44" height="2.2" rx="1.1"/>
-              <rect x="408" y="68" width="40" height="2.2" rx="1.1"/>
-              <rect x="408" y="74" width="44" height="2.2" rx="1.1"/>
-              <rect x="408" y="80" width="30" height="2.2" rx="1.1"/>
-            </g>
-          </g>
-          <!-- books -->
-          <g class="books">
-            <rect class="book b1" x="486" y="88" width="82" height="11" rx="2"/>
-            <rect class="book b2" x="492" y="78" width="70" height="10" rx="2"/>
-            <g class="book-top"><rect class="book b3" x="489" y="69" width="74" height="9" rx="2"/></g>
-          </g>
-        </g>
-
-        <!-- desk front apron + front legs -->
-        <rect class="desk-front" x="10" y="112" width="620" height="13" rx="2"/>
-        <rect class="desk-leg" x="22" y="125" width="12" height="268" rx="3"/>
-        <rect class="desk-leg" x="606" y="125" width="12" height="268" rx="3"/>
-
-        <!-- chair: back legs -->
-        <g class="chair-back-legs">
-          <rect x="282" y="300" width="7" height="82" rx="3" transform="rotate(4 285 300)"/>
-          <rect x="351" y="300" width="7" height="82" rx="3" transform="rotate(-4 354 300)"/>
-        </g>
-
-        <!-- person -->
-        <g class="person" filter="url(#nightShadow)">
-          <!-- arms: upper arms down to elbows, forearms reaching forward to the laptop -->
-          <path class="skin" d="M231 150 L251 156 L256 212 Q252 226 238 222 L229 204 Z"/>
-          <path class="skin skin-shade" d="M240 214 Q252 206 270 186 L276 198 Q260 220 246 226 Z"/>
-          <path class="skin" d="M409 150 L389 156 L384 212 Q388 226 402 222 L411 204 Z"/>
-          <path class="skin skin-shade" d="M400 214 Q388 206 370 186 L364 198 Q380 220 394 226 Z"/>
-          <!-- grey tee -->
-          <path class="tee" d="M244 106 Q320 90 396 106 L414 154 L391 160 L386 150 L382 296 L258 296 L254 150 L249 160 L226 154 Z"/>
-          <path class="tee-fold" d="M286 240 Q300 248 318 244 M330 226 Q346 236 360 230"/>
-          <!-- neck -->
-          <path class="skin" d="M306 86 H334 V104 Q320 110 306 104 Z"/>
-          <!-- hair -->
-          <g class="hair">
-            <path class="hair-base" d="M320.0 4.0 Q326.4 -3.7 332.4 4.4 Q339.5 -1.5 344.5 6.2 Q354.0 -0.6 355.7 10.9 Q364.8 10.0 366.0 19.1 Q376.9 17.8 373.5 28.3 Q383.5 30.7 378.6 39.7 Q386.3 44.2 382.0 52.0 Q391.9 56.7 384.0 64.4 Q390.8 70.0 385.5 77.1 Q395.1 81.1 388.0 88.9 Q395.8 93.2 391.3 100.9 Q399.3 105.1 394.9 113.0 Q405.1 116.3 399.1 125.1 Q411.6 127.6 403.2 137.1 Q411.2 141.0 406.5 148.7 Q415.1 153.3 409.6 161.3 Q419.3 167.4 409.5 173.2 Q419.0 182.7 405.8 185.2 Q410.0 195.9 398.5 196.0 Q397.7 206.3 388.1 202.4 Q385.8 215.7 376.2 206.2 Q371.1 213.4 363.8 208.4 Q359.4 220.4 352.0 210.0 Q346.4 218.3 339.2 211.3 Q333.1 218.4 326.4 211.9 Q320.4 218.5 314.4 211.9 Q307.6 219.4 301.6 211.3 Q294.1 221.7 288.8 210.1 Q282.0 216.3 277.1 208.6 Q269.2 216.8 264.6 206.4 Q255.6 213.9 252.4 202.6 Q243.0 206.5 241.8 196.3 Q230.5 196.4 234.4 185.8 Q226.6 181.7 230.7 173.9 Q224.3 168.1 230.3 162.0 Q224.8 154.1 233.3 149.4 Q225.2 140.8 236.6 137.8 Q230.5 129.1 240.6 125.9 Q235.3 117.3 244.8 113.8 Q237.5 105.0 248.5 101.7 Q241.7 93.3 251.8 89.6 Q245.5 82.0 254.4 77.8 Q244.4 70.1 255.9 65.1 Q246.8 57.3 257.8 52.7 Q252.4 44.6 261.2 40.4 Q255.0 30.9 266.1 28.9 Q262.6 18.5 273.5 19.6 Q271.4 6.6 283.7 11.3 Q285.0 -0.7 294.8 6.4 Q299.6 -2.2 306.8 4.4 Q313.0 -7.8 320.0 4.0Z"/>
-            <path class="hair-curls" d="M271.5 37.9 a4.3 4.3 0 1 0 6.9 1.7 M285.0 41.6 a3.6 3.6 0 1 1 5.7 1.4 M298.8 39.0 a5.3 5.3 0 1 0 8.4 2.1 M311.6 37.4 a4.5 4.5 0 1 0 7.2 1.8 M323.1 37.4 a4.0 4.0 0 1 1 6.5 1.6 M337.6 38.7 a4.8 4.8 0 1 0 7.7 1.9 M350.5 42.6 a4.8 4.8 0 1 1 7.7 1.9 M363.3 37.4 a4.7 4.7 0 1 0 7.6 1.9 M268.3 55.5 a4.0 4.0 0 1 0 6.4 1.6 M281.8 53.3 a3.8 3.8 0 1 0 6.1 1.5 M297.2 54.2 a5.1 5.1 0 1 0 8.2 2.1 M313.1 55.7 a4.9 4.9 0 1 0 7.8 1.9 M324.9 54.0 a3.9 3.9 0 1 1 6.2 1.5 M335.9 51.6 a5.2 5.2 0 1 1 8.3 2.1 M346.9 53.7 a4.3 4.3 0 1 0 6.9 1.7 M359.5 52.7 a3.8 3.8 0 1 1 6.0 1.5 M273.2 65.4 a4.9 4.9 0 1 0 7.8 1.9 M286.2 63.4 a4.5 4.5 0 1 0 7.1 1.8 M297.5 63.7 a3.9 3.9 0 1 1 6.3 1.6 M311.5 66.2 a3.7 3.7 0 1 1 5.9 1.5 M327.3 68.2 a4.7 4.7 0 1 1 7.6 1.9 M341.3 68.7 a3.8 3.8 0 1 0 6.1 1.5 M355.4 68.1 a4.4 4.4 0 1 1 7.1 1.8 M371.3 64.9 a4.4 4.4 0 1 0 7.1 1.8 M269.7 81.0 a5.0 5.0 0 1 0 8.0 2.0 M281.5 76.9 a3.5 3.5 0 1 0 5.7 1.4 M295.2 81.9 a3.6 3.6 0 1 0 5.7 1.4 M310.5 79.1 a4.9 4.9 0 1 0 7.8 2.0 M326.1 79.2 a4.2 4.2 0 1 1 6.7 1.7 M341.0 79.7 a4.2 4.2 0 1 1 6.7 1.7 M355.9 80.8 a5.0 5.0 0 1 1 8.0 2.0 M371.0 77.2 a5.0 5.0 0 1 1 8.0 2.0 M266.2 91.8 a5.5 5.5 0 1 0 8.8 2.2 M278.2 91.7 a4.7 4.7 0 1 0 7.5 1.9 M293.9 89.5 a5.5 5.5 0 1 0 8.8 2.2 M305.4 90.2 a4.4 4.4 0 1 0 7.1 1.8 M319.5 91.9 a5.3 5.3 0 1 1 8.5 2.1 M333.8 94.0 a5.1 5.1 0 1 1 8.2 2.0 M345.4 91.9 a4.3 4.3 0 1 1 6.8 1.7 M357.3 89.5 a5.1 5.1 0 1 0 8.1 2.0 M373.0 91.4 a4.9 4.9 0 1 0 7.9 2.0 M262.5 102.2 a3.8 3.8 0 1 1 6.1 1.5 M276.4 105.7 a4.4 4.4 0 1 1 7.1 1.8 M290.4 102.9 a4.4 4.4 0 1 0 7.1 1.8 M304.1 105.2 a3.5 3.5 0 1 1 5.7 1.4 M319.8 107.0 a4.4 4.4 0 1 1 7.0 1.7 M331.9 105.0 a4.0 4.0 0 1 0 6.4 1.6 M346.7 107.0 a4.2 4.2 0 1 0 6.6 1.7 M358.0 106.0 a5.0 5.0 0 1 0 8.0 2.0 M373.1 105.2 a4.5 4.5 0 1 1 7.3 1.8 M252.6 118.7 a4.4 4.4 0 1 1 7.0 1.8 M267.5 117.8 a3.8 3.8 0 1 1 6.1 1.5 M282.1 119.1 a4.6 4.6 0 1 0 7.4 1.8 M295.8 120.3 a4.5 4.5 0 1 1 7.1 1.8 M307.1 119.6 a3.9 3.9 0 1 1 6.2 1.6 M320.6 117.7 a4.6 4.6 0 1 1 7.4 1.8 M334.7 119.2 a4.5 4.5 0 1 1 7.2 1.8 M347.9 118.0 a4.6 4.6 0 1 0 7.3 1.8 M360.2 120.5 a4.5 4.5 0 1 0 7.3 1.8 M375.6 115.8 a3.9 3.9 0 1 0 6.2 1.6 M387.3 119.0 a4.4 4.4 0 1 1 7.0 1.8 M249.7 133.4 a4.1 4.1 0 1 1 6.6 1.6 M261.5 128.9 a4.9 4.9 0 1 0 7.9 2.0 M276.9 132.5 a5.4 5.4 0 1 1 8.7 2.2 M288.4 133.9 a5.3 5.3 0 1 1 8.4 2.1 M303.5 134.0 a3.8 3.8 0 1 0 6.1 1.5 M316.6 129.9 a4.3 4.3 0 1 0 6.9 1.7 M331.2 130.6 a3.5 3.5 0 1 0 5.7 1.4 M342.3 131.1 a4.2 4.2 0 1 0 6.7 1.7 M353.6 133.8 a5.5 5.5 0 1 1 8.8 2.2 M365.1 133.4 a4.0 4.0 0 1 1 6.4 1.6 M377.0 133.1 a5.0 5.0 0 1 0 8.0 2.0 M391.4 128.9 a5.4 5.4 0 1 0 8.6 2.2 M248.7 142.7 a4.9 4.9 0 1 1 7.8 2.0 M263.7 142.6 a3.9 3.9 0 1 1 6.2 1.5 M274.8 141.5 a3.7 3.7 0 1 0 5.9 1.5 M290.0 143.7 a3.6 3.6 0 1 1 5.8 1.5 M302.7 144.7 a4.6 4.6 0 1 0 7.4 1.8 M313.9 146.8 a4.9 4.9 0 1 1 7.9 2.0 M326.3 144.8 a3.9 3.9 0 1 0 6.2 1.5 M339.9 144.0 a3.9 3.9 0 1 0 6.3 1.6 M351.8 147.0 a4.2 4.2 0 1 1 6.7 1.7 M363.0 144.1 a3.5 3.5 0 1 1 5.7 1.4 M375.2 144.9 a4.4 4.4 0 1 0 7.0 1.8 M388.9 145.1 a5.3 5.3 0 1 0 8.4 2.1 M243.4 156.4 a5.2 5.2 0 1 1 8.3 2.1 M256.1 154.1 a3.6 3.6 0 1 1 5.8 1.4 M270.3 155.0 a5.3 5.3 0 1 0 8.4 2.1 M281.7 157.6 a5.2 5.2 0 1 0 8.3 2.1 M296.1 154.9 a3.6 3.6 0 1 1 5.7 1.4 M309.4 159.8 a4.0 4.0 0 1 0 6.4 1.6 M323.1 155.3 a4.0 4.0 0 1 0 6.4 1.6 M335.0 156.8 a4.2 4.2 0 1 1 6.7 1.7 M348.5 154.5 a3.9 3.9 0 1 1 6.2 1.6 M363.6 156.4 a3.8 3.8 0 1 1 6.1 1.5 M376.1 157.5 a4.8 4.8 0 1 1 7.6 1.9 M389.8 158.6 a5.0 5.0 0 1 0 8.0 2.0 M243.9 167.3 a4.1 4.1 0 1 1 6.5 1.6 M259.1 171.4 a5.3 5.3 0 1 0 8.5 2.1 M274.2 172.0 a3.8 3.8 0 1 1 6.0 1.5 M288.1 167.5 a5.3 5.3 0 1 1 8.5 2.1 M299.3 169.3 a4.8 4.8 0 1 1 7.6 1.9 M312.6 170.8 a3.6 3.6 0 1 1 5.8 1.4 M327.0 169.7 a4.5 4.5 0 1 1 7.2 1.8 M338.3 171.0 a5.4 5.4 0 1 1 8.6 2.1 M349.6 171.9 a5.0 5.0 0 1 0 8.0 2.0 M364.9 168.4 a4.0 4.0 0 1 1 6.4 1.6 M379.1 167.5 a4.4 4.4 0 1 0 7.1 1.8 M394.7 170.7 a4.1 4.1 0 1 1 6.5 1.6 M242.9 183.9 a3.8 3.8 0 1 0 6.1 1.5 M257.4 180.1 a4.7 4.7 0 1 1 7.6 1.9 M268.7 184.2 a4.0 4.0 0 1 1 6.5 1.6 M283.1 182.8 a4.1 4.1 0 1 0 6.5 1.6 M296.4 181.9 a3.7 3.7 0 1 1 6.0 1.5 M307.8 182.8 a4.4 4.4 0 1 0 7.1 1.8 M322.9 186.0 a5.4 5.4 0 1 0 8.7 2.2 M335.9 180.4 a5.3 5.3 0 1 1 8.5 2.1 M347.3 185.7 a5.0 5.0 0 1 0 8.0 2.0 M359.0 185.3 a5.1 5.1 0 1 0 8.2 2.1 M373.5 182.4 a4.0 4.0 0 1 0 6.3 1.6 M385.3 182.4 a5.4 5.4 0 1 0 8.6 2.2 M252.3 198.0 a4.3 4.3 0 1 1 6.8 1.7 M263.3 193.7 a5.0 5.0 0 1 0 8.0 2.0 M279.0 194.5 a4.9 4.9 0 1 0 7.9 2.0 M290.3 195.2 a4.3 4.3 0 1 1 6.8 1.7 M303.4 194.7 a4.1 4.1 0 1 1 6.5 1.6 M314.7 194.5 a4.8 4.8 0 1 1 7.7 1.9 M327.0 197.6 a4.5 4.5 0 1 1 7.2 1.8 M341.9 197.9 a4.4 4.4 0 1 1 7.0 1.7 M356.1 197.3 a5.3 5.3 0 1 1 8.5 2.1 M367.3 196.7 a5.0 5.0 0 1 0 7.9 2.0 M379.0 193.3 a5.2 5.2 0 1 0 8.4 2.1"/>
-          </g>
-          <!-- loose strands that sway -->
-          <path class="strand strand-l" d="M242 182 c-8 6 6 12 -2 18 c-8 6 6 12 -2 18 c-6 5 3 9 -1 13"/>
-          <path class="strand strand-r" d="M398 178 c8 6 -6 12 2 18 c8 6 -6 12 2 18 c6 5 -3 9 1 13"/>
-          <!-- headphones -->
-          <path class="hp-band" d="M266 62 C266 12 374 12 374 62"/>
-          <path class="hp-band-pad" d="M286 26 C306 12 334 12 354 26"/>
-          <rect class="hp-cup" x="252" y="48" width="20" height="36" rx="9"/>
-          <rect class="hp-cup" x="368" y="48" width="20" height="36" rx="9"/>
-        </g>
-
-        <!-- chair: back rest + seat + front legs (in front of her) -->
-        <g class="chair" filter="url(#nightShadow)">
-          <rect class="chair-frame" x="270" y="214" width="8" height="84" rx="3"/>
-          <rect class="chair-frame" x="362" y="214" width="8" height="84" rx="3"/>
-          <rect class="chair-rest" x="264" y="216" width="112" height="56" rx="10"/>
-          <rect class="chair-seat" x="246" y="292" width="148" height="12" rx="4"/>
-          <rect class="chair-frame" x="256" y="302" width="8" height="94" rx="3" transform="rotate(5 260 302)"/>
-          <rect class="chair-frame" x="376" y="302" width="8" height="94" rx="3" transform="rotate(-5 380 302)"/>
-          <rect class="chair-frame" x="268" y="350" width="104" height="5" rx="2.5"/>
-        </g>
-      </svg>
-
-      <!-- Plant -->
-      <svg class="plant" viewBox="0 0 140 230" aria-hidden="true">
-        <g class="plant-leaves">
-          <path class="leaf l1" d="M70 168 C42 130 26 92 18 44 C46 78 64 116 70 168Z"/>
-          <path class="leaf l2" d="M70 168 C60 120 62 70 78 18 C88 70 84 120 70 168Z"/>
-          <path class="leaf l3" d="M70 168 C92 128 110 98 128 58 C122 104 100 140 70 168Z"/>
-          <path class="leaf l4" d="M70 168 C50 140 22 126 2 120 C30 112 56 132 70 168Z"/>
-          <path class="leaf l5" d="M70 168 C84 142 112 132 136 132 C114 146 90 154 70 168Z"/>
-          <path class="leaf l6" d="M70 168 C56 128 44 96 46 62 C62 94 70 126 70 168Z"/>
-          <path class="leaf l7" d="M70 168 C84 126 96 96 106 74 C104 110 90 140 70 168Z"/>
-        </g>
-        <path class="pot" d="M40 164 H100 L94 226 H46 Z"/>
-        <rect class="pot-rim" x="36" y="160" width="68" height="10" rx="3"/>
-      </svg>
+      <div class="layer plant" aria-hidden="true">
+        <img class="day" src="assets/SVGs%20for%20the%20page/plant%20(day).svg" alt="" width="200" height="282">
+        <img class="night" src="assets/SVGs%20for%20the%20page/plant%20(night).svg" alt="" width="200" height="282" loading="lazy">
+      </div>
     </section>
 
     <!-- ============ SELECTED WORK ============ -->
@@ -229,24 +93,14 @@
 
       <article class="project">
         <a class="project-link" href="uprio.html" aria-label="UPRIO case study">
-          <div class="thumb thumb-uprio" data-cursor="project">
-            <!-- Swap this mockup for a real screenshot: <img src="assets/work/uprio.png" alt=""> -->
-            <div class="phone">
-              <div class="phone-top dark"><span class="ph-notch"></span><span class="ph-title">Science Revision Plan</span><span class="ph-illo"></span></div>
-              <div class="phone-body">
-                <p class="ph-h">Matter in Our Surroundings</p>
-                <div class="ph-row"><i class="dot play"></i><span class="ph-line w60"></span><span class="ph-prog" style="--p:100%"></span></div>
-                <div class="ph-row"><i class="dot"></i><span class="ph-line w70"></span><span class="ph-prog" style="--p:62%"></span></div>
-                <div class="ph-row"><i class="dot"></i><span class="ph-line w50"></span><span class="ph-prog" style="--p:30%"></span></div>
-                <div class="ph-row"><i class="dot y"></i><span class="ph-line w40"></span></div>
-              </div>
-            </div>
+          <div class="thumb" data-cursor="project" data-sfx="card">
+            <img src="assets/Case%20study%20thumbnails/UPRIO%20_thumbnail.png" alt="UPRIO revision plan screen on a phone" width="1950" height="1320" loading="lazy">
           </div>
           <div class="project-text">
             <div class="project-copy">
               <h3 class="project-title" data-reveal>UPRIO</h3>
               <p class="project-desc" data-reveal>Improving learning outcomes in students by turning exam revision into a guided journey grounded in behavioural science and learning psychology.</p>
-              <p class="project-meta" data-reveal>2025–2026 / shipped</p>
+              <p class="project-meta" data-reveal>2025-2026 / shipped</p>
             </div>
             <ul class="tags" data-reveal><li>Product Design</li><li>UX Research</li></ul>
           </div>
@@ -255,24 +109,8 @@
 
       <article class="project">
         <a class="project-link" href="apollo-baby-steps.html" aria-label="Apollo Baby Steps case study">
-          <div class="thumb thumb-apollo" data-cursor="project">
-            <!-- Swap this mockup for a real screenshot: <img src="assets/work/apollo.png" alt=""> -->
-            <div class="laptop-mock">
-              <div class="lm-screen">
-                <span class="lm-bar"></span>
-                <span class="lm-h"></span><span class="lm-l"></span><span class="lm-l short"></span>
-                <span class="lm-img"></span>
-              </div>
-              <div class="lm-base"></div>
-            </div>
-            <div class="phone phone-tilt">
-              <div class="phone-top light"><span class="ph-notch"></span><span class="ph-search"></span></div>
-              <div class="phone-body">
-                <p class="ph-h">How do babies breathe in the womb?</p>
-                <span class="ph-img warm"></span>
-                <span class="ph-line w70"></span><span class="ph-line w50"></span>
-              </div>
-            </div>
+          <div class="thumb" data-cursor="project" data-sfx="card">
+            <img src="assets/Case%20study%20thumbnails/Apollo%20baby%20steps%20thumbnail.png" alt="Apollo Baby Steps article on a phone and a laptop" width="1950" height="1320" loading="lazy">
           </div>
           <div class="project-text">
             <div class="project-copy">
@@ -280,38 +118,29 @@
               <p class="project-desc" data-reveal>Reducing anxiety in women’s pregnancy journeys.</p>
               <p class="project-meta" data-reveal>2024 / shipped</p>
             </div>
-            <ul class="tags" data-reveal><li>UI/UX Design</li><li>User Testing</li></ul>
+            <ul class="tags" data-reveal><li>UI/UX Design</li></ul>
           </div>
         </a>
       </article>
 
       <article class="project">
         <a class="project-link" href="nestabl.html" aria-label="Nestabl case study">
-          <div class="thumb thumb-nestabl" data-cursor="project">
-            <!-- Swap this mockup for a real screenshot: <img src="assets/work/nestabl.png" alt=""> -->
-            <div class="phone">
-              <div class="phone-body pad-top">
-                <div class="pool-card"><span class="pc-img"></span><span class="pc-lines"><b></b><i></i><em style="--p:68%"></em></span></div>
-                <div class="pool-stats"><span><b>$5,398</b><i>Total contributions</i></span><span><b>25</b><i>All pools</i></span></div>
-                <p class="ph-h small">My Pools</p>
-                <span class="ph-img city"></span>
-                <div class="ph-tabbar"><i></i><i></i><i></i><i></i></div>
-              </div>
-            </div>
+          <div class="thumb" data-cursor="project" data-sfx="card">
+            <img src="assets/Case%20study%20thumbnails/Nestabl_Thumbnail.png" alt="Nestabl home screen showing savings pools" width="1950" height="1320" loading="lazy">
           </div>
           <div class="project-text">
             <div class="project-copy">
               <h3 class="project-title" data-reveal>Nestabl</h3>
               <p class="project-desc" data-reveal>Helping people reach big goals sooner through rotating savings.</p>
-              <p class="project-meta" data-reveal>2022–2024 / shipped</p>
+              <p class="project-meta" data-reveal>2022 - 2024 / shipped</p>
             </div>
-            <ul class="tags" data-reveal><li>Product Design</li><li>Mobile &amp; Web</li></ul>
+            <ul class="tags" data-reveal><li>Product Design</li><li>Secondary Research</li></ul>
           </div>
         </a>
       </article>
     </section>
 
-    <!-- ============ ABOUT ============ -->
+    <!-- ============ ABOUT (not in the Figma frames; kept so the About link has a target) ============ -->
     <section class="about" id="about" aria-labelledby="aboutHeading">
       <div class="about-inner">
         <h2 class="section-kicker" id="aboutHeading" data-reveal>about</h2>
@@ -321,30 +150,23 @@
       </div>
     </section>
 
-    <!-- ============ OUTSIDE WORK ============ -->
-    <section class="outside" id="outside" aria-labelledby="outsideHeading">
-      <h2 class="outside-title" id="outsideHeading" data-reveal>outside work...</h2>
-      <div class="paper-stage" id="paperStage">
-        <div class="paper" id="paper">
-          <div class="paper-grain" aria-hidden="true"></div>
-          <svg class="paper-creases" id="paperCreases" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 100"></svg>
-          <div class="paper-shade" aria-hidden="true"></div>
-        </div>
-        <div class="stickers" id="stickers" aria-label="Things I love outside work. Click a sticker to read a note."></div>
-        <div class="sticker-tip" id="stickerTip" role="status" aria-live="polite"><span class="tip-text"></span></div>
+    <!-- ============ LIFE LATELY ============ -->
+    <section class="life" id="life-lately" aria-labelledby="lifeHeading">
+      <h2 class="life-title" id="lifeHeading" data-reveal>life lately...</h2>
+      <div class="collage" id="collage" aria-label="Things I love lately. Select a photo to read a note.">
+        <div class="collage-tip" id="collageTip" role="status" aria-live="polite"><span class="tip-text"></span></div>
       </div>
-      <p class="outside-hint" data-reveal>tap a sticker</p>
     </section>
   </main>
 
   <!-- ============ FOOTER ============ -->
   <footer class="site-footer">
     <div class="footer-inner">
-      <p class="footer-note">Made with Claude and lots of coffee</p>
+      <p class="footer-note">Made with Claude and lots of coffee.</p>
       <nav class="footer-links" aria-label="Elsewhere">
         <a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
-        <a href="https://www.linkedin.com/in/bharativenkatesan/" target="_blank" rel="noopener">LinkedIn</a>
-        <button type="button" class="copy-email" data-email="bharati.ven24@gmail.com"><span class="ce-label">Email</span></button>
+        <a href="https://www.linkedin.com/in/bharativenkatesan/" target="_blank" rel="noopener">Linkedin</a>
+        <button type="button" class="copy-email" data-email="bharati.ven24@gmail.com" data-sfx="click"><span class="ce-label">Email</span></button>
         <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
       </nav>
     </div>

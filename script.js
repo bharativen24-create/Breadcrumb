@@ -37,19 +37,13 @@
       themeBtn.setAttribute('aria-checked', night ? 'true' : 'false');
       themeBtn.setAttribute('aria-label', night ? 'Switch to day mode' : 'Switch to night mode');
     }
-    if (metaTheme) metaTheme.setAttribute('content', night ? '#0A1128' : '#C2DCF2');
-    var shadow = $('#nightShadow feDropShadow');
-    if (shadow) {
-      if (hasGSAP && animate) gsap.to(shadow, { attr: { 'flood-opacity': night ? 0.38 : 0 }, duration: 0.45, ease: 'power1.out' });
-      else shadow.setAttribute('flood-opacity', night ? 0.38 : 0);
-    }
+    if (metaTheme) metaTheme.setAttribute('content', night ? '#06060F' : '#CFE3F7');
   }
   function toggleTheme() { applyTheme(currentTheme() === 'night' ? 'day' : 'night', true); }
 
   applyTheme(currentTheme(), false);
   if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
-  var lampBtn = $('#lampToggle');
-  if (lampBtn) lampBtn.addEventListener('click', toggleTheme);
+  $$('[data-lamp]').forEach(function (b) { b.addEventListener('click', toggleTheme); });
 
   /* ------------------------------------------------------------------------
      2. Headroom header
@@ -73,122 +67,102 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Ambient lo-fi loop (Web Audio, generated live, muted until clicked)
+     3. Sound: one shared AudioContext for the ambient loop and UI ticks
      ------------------------------------------------------------------------ */
-  var LoFi = (function () {
-    var ctx, master, bus, noiseBuf, timer, crackle;
-    var playing = false, step = 0, nextTime = 0;
-    var BPM = 72, SPB = 60 / BPM, EIGHTH = SPB / 2;
-    // Fmaj7, Em7, Dm7, Cmaj7 (midi)
-    var CHORDS = [[53, 57, 60, 64], [52, 55, 59, 62], [50, 53, 57, 60], [48, 52, 55, 59]];
-    var BASS = [41, 40, 38, 36];
-    var mtof = function (m) { return 440 * Math.pow(2, (m - 69) / 12); };
+  var AC = window.AudioContext || window.webkitAudioContext;
+  var actx = null;
+  function getCtx() {
+    if (!AC) return null;
+    if (!actx) actx = new AC();
+    if (actx.state === 'suspended') actx.resume();
+    return actx;
+  }
+  var mtof = function (m) { return 440 * Math.pow(2, (m - 69) / 12); };
+
+  // 3a. Warm ambient synth loop, toggled by the soundwave button
+  var Ambient = (function () {
+    var ctx, master, bus, timer, playing = false, bar = 0, nextTime = 0;
+    var BAR = 8; // seconds per chord, slow and spacious
+    // Fmaj9, Dm9, Bbmaj7, Cadd9 (midi), all inside F major
+    var CHORDS = [[53, 57, 60, 64, 67], [50, 53, 57, 60, 64], [46, 50, 53, 57, 62], [48, 52, 55, 62, 64]];
+    var ROOTS = [41, 38, 34, 36];
 
     function build() {
-      var AC = window.AudioContext || window.webkitAudioContext;
-      ctx = new AC();
+      ctx = getCtx();
       master = ctx.createGain(); master.gain.value = 0;
-      var comp = ctx.createDynamicsCompressor();
-      comp.threshold.value = -20; comp.ratio.value = 3;
-      var warm = ctx.createBiquadFilter(); warm.type = 'lowpass'; warm.frequency.value = 2200; warm.Q.value = 0.4;
-      bus = ctx.createGain(); bus.gain.value = 1;
-      bus.connect(warm); warm.connect(comp); comp.connect(master); master.connect(ctx.destination);
-
-      noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
-      var d = noiseBuf.getChannelData(0);
-      for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-
-      // vinyl crackle bed
-      var crBuf = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate);
-      var c = crBuf.getChannelData(0);
-      for (var j = 0; j < c.length; j++) {
-        c[j] = (Math.random() * 2 - 1) * 0.012;
-        if (Math.random() < 0.0006) c[j] = (Math.random() * 2 - 1) * 0.5;
-      }
-      crackle = ctx.createBufferSource(); crackle.buffer = crBuf; crackle.loop = true;
-      var crF = ctx.createBiquadFilter(); crF.type = 'highpass'; crF.frequency.value = 1400;
-      var crG = ctx.createGain(); crG.gain.value = 0.18;
-      crackle.connect(crF); crF.connect(crG); crG.connect(master);
-      crackle.start();
+      var warm = ctx.createBiquadFilter(); warm.type = 'lowpass'; warm.frequency.value = 1500; warm.Q.value = 0.3;
+      // gentle feedback delay for space
+      var delay = ctx.createDelay(2); delay.delayTime.value = 0.62;
+      var fb = ctx.createGain(); fb.gain.value = 0.32;
+      var wet = ctx.createGain(); wet.gain.value = 0.3;
+      bus = ctx.createGain();
+      bus.connect(warm);
+      warm.connect(master);
+      warm.connect(delay); delay.connect(fb); fb.connect(delay); delay.connect(wet); wet.connect(master);
+      master.connect(ctx.destination);
     }
 
     function pad(notes, t, dur) {
-      notes.forEach(function (n) {
-        [-7, 7].forEach(function (det) {
-          var o = ctx.createOscillator(); o.type = 'triangle';
+      notes.forEach(function (n, i) {
+        [-6, 6].forEach(function (det) {
+          var o = ctx.createOscillator(); o.type = i === 0 ? 'sine' : 'triangle';
           o.frequency.value = mtof(n); o.detune.value = det;
           var g = ctx.createGain();
           g.gain.setValueAtTime(0, t);
-          g.gain.linearRampToValueAtTime(0.028, t + 0.9);
-          g.gain.setValueAtTime(0.028, t + dur - 0.6);
-          g.gain.linearRampToValueAtTime(0, t + dur + 0.8);
-          o.connect(g); g.connect(bus); o.start(t); o.stop(t + dur + 0.9);
+          g.gain.linearRampToValueAtTime(0.016, t + 2.4);
+          g.gain.setValueAtTime(0.016, t + dur - 1.5);
+          g.gain.linearRampToValueAtTime(0, t + dur + 2);
+          o.connect(g); g.connect(bus); o.start(t); o.stop(t + dur + 2.1);
         });
       });
-    }
-    function key(n, t) {
-      var o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = mtof(n);
-      var o2 = ctx.createOscillator(); o2.type = 'sine'; o2.frequency.value = mtof(n) * 2.001;
-      var g = ctx.createGain(); var g2 = ctx.createGain(); g2.gain.value = 0.25;
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.05, t + 0.01);
-      g.gain.exponentialRampToValueAtTime(0.0008, t + 1.4);
-      o.connect(g); o2.connect(g2); g2.connect(g); g.connect(bus);
-      o.start(t); o2.start(t); o.stop(t + 1.5); o2.stop(t + 1.5);
     }
     function bass(n, t, dur) {
       var o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = mtof(n);
       var g = ctx.createGain();
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.11, t + 0.04);
-      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-      o.connect(g); g.connect(bus); o.start(t); o.stop(t + dur + 0.05);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.06, t + 1.2);
+      g.gain.setValueAtTime(0.06, t + dur - 1); g.gain.linearRampToValueAtTime(0, t + dur + 0.6);
+      o.connect(g); g.connect(bus); o.start(t); o.stop(t + dur + 0.7);
     }
-    function kick(t) {
-      var o = ctx.createOscillator(); o.type = 'sine';
-      o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.18);
-      var g = ctx.createGain(); g.gain.setValueAtTime(0.32, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
-      o.connect(g); g.connect(bus); o.start(t); o.stop(t + 0.4);
-    }
-    function noiseHit(t, type, freq, vol, dur) {
-      var s = ctx.createBufferSource(); s.buffer = noiseBuf;
-      var f = ctx.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = 0.8;
-      var g = ctx.createGain(); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-      s.connect(f); f.connect(g); g.connect(bus); s.start(t, Math.random()); s.stop(t + dur + 0.02);
+    function bell(n, t) {
+      var o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = mtof(n);
+      var o2 = ctx.createOscillator(); o2.type = 'sine'; o2.frequency.value = mtof(n) * 3.0;
+      var g = ctx.createGain(), g2 = ctx.createGain(); g2.gain.value = 0.12;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.03, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0005, t + 3.2);
+      o.connect(g); o2.connect(g2); g2.connect(g); g.connect(bus);
+      o.start(t); o2.start(t); o.stop(t + 3.3); o2.stop(t + 3.3);
     }
 
     function schedule() {
-      while (nextTime < ctx.currentTime + 0.15) {
-        var bar = Math.floor(step / 8) % 4, e = step % 8;
-        var swing = (e % 2 === 1) ? EIGHTH * 0.16 : 0;
-        var t = nextTime + swing;
-        if (e === 0) { pad(CHORDS[bar], t, SPB * 4); bass(BASS[bar], t, SPB * 1.8); }
-        if (e === 5) bass(BASS[bar] + 7, t, SPB * 0.9);
-        if (e === 0 || e === 5) kick(t);
-        if (e === 2 || e === 6) noiseHit(t, 'bandpass', 1800, 0.07, 0.16);
-        noiseHit(t, 'highpass', 7000, e % 2 ? 0.012 : 0.02, 0.05);
-        if (Math.random() < 0.42 && e % 2 === 0) {
-          var ch = CHORDS[bar];
-          key(ch[Math.floor(Math.random() * ch.length)] + 12, t + 0.02);
+      while (nextTime < ctx.currentTime + 0.5) {
+        var i = bar % 4, ch = CHORDS[i];
+        pad(ch, nextTime, BAR);
+        bass(ROOTS[i], nextTime, BAR);
+        // a few soft bell notes drifting over the chord
+        var count = 2 + Math.floor(Math.random() * 3);
+        for (var k = 0; k < count; k++) {
+          bell(ch[1 + Math.floor(Math.random() * (ch.length - 1))] + 12, nextTime + 0.6 + Math.random() * (BAR - 1.5));
         }
-        nextTime += EIGHTH; step++;
+        nextTime += BAR; bar++;
       }
     }
 
     return {
       toggle: function () {
-        if (!ctx) build();
+        if (!AC) return false;
+        if (!ctx) build(); else getCtx();
         if (!playing) {
-          ctx.resume();
-          nextTime = ctx.currentTime + 0.08;
-          timer = setInterval(schedule, 25);
+          nextTime = ctx.currentTime + 0.1;
+          schedule();
+          timer = setInterval(schedule, 200);
           master.gain.cancelScheduledValues(ctx.currentTime);
-          master.gain.setTargetAtTime(0.55, ctx.currentTime, 0.6);
+          master.gain.setTargetAtTime(0.42, ctx.currentTime, 1.2);
           playing = true;
         } else {
           master.gain.cancelScheduledValues(ctx.currentTime);
-          master.gain.setTargetAtTime(0, ctx.currentTime, 0.25);
+          master.gain.setTargetAtTime(0, ctx.currentTime, 0.4);
           clearInterval(timer);
           playing = false;
-          setTimeout(function () { if (!playing) ctx.suspend(); }, 1400);
         }
         return playing;
       }
@@ -198,12 +172,68 @@
   var audioBtn = $('#audioToggle');
   if (audioBtn) {
     audioBtn.addEventListener('click', function () {
-      var on = LoFi.toggle();
+      var on = Ambient.toggle();
       audioBtn.classList.toggle('is-playing', on);
       audioBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      audioBtn.setAttribute('aria-label', on ? 'Pause ambient lo-fi sound' : 'Play ambient lo-fi sound');
+      audioBtn.setAttribute('aria-label', on ? 'Pause ambient music' : 'Play ambient music');
     });
   }
+
+  // 3b. Tactile UI micro sounds, always on (independent of the music toggle).
+  //     Quiet (gain ~0.05), low passed at 750Hz, pitched inside F major.
+  var Sfx = (function () {
+    var out = null, lastHover = 0;
+    function bus() {
+      var ctx = getCtx();
+      if (!ctx) return null;
+      if (!out) {
+        var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 750; lp.Q.value = 0.5;
+        out = ctx.createGain(); out.gain.value = 0.05;
+        out.connect(lp); lp.connect(ctx.destination);
+      }
+      return ctx;
+    }
+    function blip(freq, vol, dur, type) {
+      var ctx = bus(); if (!ctx) return;
+      var t = ctx.currentTime;
+      var o = ctx.createOscillator(); o.type = type || 'sine';
+      o.frequency.setValueAtTime(freq * 1.5, t);
+      o.frequency.exponentialRampToValueAtTime(freq, t + 0.025);
+      var g = ctx.createGain();
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0005, t + dur);
+      o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + 0.02);
+    }
+    return {
+      click: function () { blip(mtof(65), 1, 0.11, 'triangle'); blip(mtof(53), 0.6, 0.14); },   // F4 + F3
+      soft: function () { blip(mtof(72), 0.8, 0.09, 'triangle'); },                               // C5
+      toggle: function (on) { blip(mtof(on ? 69 : 65), 1, 0.13, 'triangle'); blip(mtof(on ? 57 : 53), 0.6, 0.16); },
+      hover: function () {
+        if (!actx) return; // never start audio on hover, only after a gesture
+        var now = performance.now();
+        if (now - lastHover < 90) return;
+        lastHover = now;
+        blip(mtof(77), 0.35, 0.05, 'sine'); // F5, very short
+      }
+    };
+  })();
+
+  var SFX_CLICK = '[data-sfx], .tile, #themeToggle, .copy-email, [data-lamp], .project-link, .site-nav a, .footer-links a, #audioToggle';
+  var SFX_HOVER = '.tile, [data-sfx="card"], .project-link';
+  document.addEventListener('pointerdown', function (e) {
+    var t = e.target instanceof Element ? e.target.closest(SFX_CLICK) : null;
+    if (!t) { getCtx(); return; }
+    if (t.matches('#themeToggle, [data-lamp]')) Sfx.toggle(currentTheme() !== 'night');
+    else if (t.matches('.tile, .copy-email')) Sfx.soft();
+    else Sfx.click();
+  }, { passive: true });
+  var lastHoverEl = null;
+  document.addEventListener('pointerover', function (e) {
+    if (e.pointerType && e.pointerType !== 'mouse') return;
+    var t = e.target instanceof Element ? e.target.closest(SFX_HOVER) : null;
+    if (t && t !== lastHoverEl) Sfx.hover();
+    lastHoverEl = t;
+  }, { passive: true });
 
   /* ------------------------------------------------------------------------
      4. Four state square cursor (desktop only)
@@ -214,7 +244,7 @@
     var xTo = gsap.quickTo(cursor, 'x', { duration: 0.08, ease: 'power3' });
     var yTo = gsap.quickTo(cursor, 'y', { duration: 0.08, ease: 'power3' });
     var state = '';
-    var CLICKABLE = 'a, button, [role="switch"], label, input, select, textarea, summary, .sticker';
+    var CLICKABLE = 'a, button, [role="switch"], label, input, select, textarea, summary, .tile';
     var TEXT = 'p, h1, h2, h3, h4, li, dd, dt, blockquote, figcaption, small, strong';
     var setState = function (s) {
       if (s === state) return;
@@ -288,7 +318,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. Hero: typewriter, clouds, birds, hair strands, skyline
+     6. Hero: typewriter, drifting sky, birds
      ------------------------------------------------------------------------ */
   function initTypewriter() {
     var h = $('#heroTitle');
@@ -311,66 +341,26 @@
     })();
   }
 
-  function buildSkyline() {
-    var svg = $('#skyline');
-    if (!svg) return;
-    var W = Math.max(320, Math.round(svg.getBoundingClientRect().width));
-    var H = Math.max(60, Math.round(svg.getBoundingClientRect().height));
-    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-    var ns = 'http://www.w3.org/2000/svg';
-    while (svg.firstChild) svg.removeChild(svg.firstChild);
-    var x = 0, seed = 11;
-    var rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
-    while (x < W) {
-      var bw = 26 + rnd() * 54;
-      var bh = H * (0.3 + rnd() * 0.65);
-      var r = document.createElementNS(ns, 'rect');
-      r.setAttribute('class', 'bld');
-      r.setAttribute('x', x.toFixed(1)); r.setAttribute('y', (H - bh).toFixed(1));
-      r.setAttribute('width', (bw + 0.5).toFixed(1)); r.setAttribute('height', bh.toFixed(1));
-      svg.appendChild(r);
-      // a few lit windows, kept sparse so the skyline stays calm
-      for (var wy = H - bh + 8; wy < H - 6; wy += 9) {
-        for (var wx = x + 6; wx < x + bw - 6; wx += 8) {
-          if (rnd() < 0.09) {
-            var w = document.createElementNS(ns, 'rect');
-            w.setAttribute('class', 'win');
-            w.setAttribute('x', wx.toFixed(1)); w.setAttribute('y', wy.toFixed(1));
-            w.setAttribute('width', 3); w.setAttribute('height', 4);
-            w.setAttribute('opacity', (0.35 + rnd() * 0.55).toFixed(2));
-            svg.appendChild(w);
-          }
-        }
-      }
-      x += bw + (rnd() < 0.3 ? 4 + rnd() * 10 : 0);
-    }
-  }
-
   var skyTweens = [];
   function initSky() {
-    if (!hasGSAP || !$('.hero')) return;
+    if (!hasGSAP || !$('.stage') || reduceMotion) return;
     skyTweens.forEach(function (t) { t.kill(); });
     skyTweens = [];
     var W = window.innerWidth;
 
-    // drifting clouds
-    $$('.cloud').forEach(function (c) {
-      var w = c.getBoundingClientRect().width || 200;
-      var speed = parseFloat(c.getAttribute('data-speed')) || 140; // seconds per full pass
-      var t = gsap.fromTo(c, { x: -w - 20 }, { x: W + 20, duration: speed * (W / 1440 + 0.4), ease: 'none', repeat: -1 });
-      t.progress(Math.random());
-      if (reduceMotion) t.pause();
-      skyTweens.push(t);
-    });
-    if (reduceMotion) return;
+    // the clouds are painted into the banner, so the whole sky drifts slowly
+    var day = $('.sky-day');
+    if (day) skyTweens.push(gsap.fromTo(day, { xPercent: -1.6 }, { xPercent: 1.6, duration: 60, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
+    var night = $('.sky-night');
+    if (night) skyTweens.push(gsap.fromTo(night, { xPercent: 1 }, { xPercent: -1, duration: 90, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
 
-    // two small birds gliding across every 8 seconds
+    // two V shaped birds glide across every 8 seconds
     var birds = $$('.bird');
-    var tl = gsap.timeline({ repeat: -1, repeatDelay: 1.6, delay: 1.5 });
+    var tl = gsap.timeline({ repeat: -1, repeatDelay: 1.4, delay: 1.5 });
     birds.forEach(function (b, i) {
-      var y0 = (i ? 26 : 18) + rand(-3, 3);
+      var y0 = (i ? 21 : 15) + rand(-2, 2);
       tl.fromTo(b, { x: -40, y: 0, top: y0 + '%', opacity: 0 },
-        { x: W + 40, y: -18 - i * 6, duration: 6.4, ease: 'none',
+        { x: W + 40, y: -18 - i * 6, duration: 6.6, ease: 'none',
           keyframes: { opacity: [0, 0.85, 0.85, 0.85, 0] } }, i * 0.45);
     });
     skyTweens.push(tl);
@@ -379,170 +369,87 @@
     });
   }
 
-  function initStrands() {
-    if (!hasGSAP || reduceMotion) return;
-    var l = $('.strand-l'), r = $('.strand-r');
-    if (l) gsap.fromTo(l, { rotation: -2.5 }, { rotation: 2.5, transformOrigin: '50% 0%', duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
-    if (r) gsap.fromTo(r, { rotation: 2.5 }, { rotation: -2.5, transformOrigin: '50% 0%', duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 0.6 });
-  }
-
   /* ------------------------------------------------------------------------
-     7. Outside work: paper unwrap + die cut stickers
+     7. life lately: mosaic that assembles on scroll, tooltip pills
      ------------------------------------------------------------------------ */
-  var STICKERS = [
-    // slug, caption, desktop [x, y, w, rot], mobile [x, y, w, rot], alt
-    ['fred-again', 'zesty techno', [4, 3, 20, -5], [2, 2, 30, -5], 'Fred again.. on the decks'],
-    ['figma', 'when will you invite me to config?', [28, 5, 11, -4], [34, 3, 15, -4], 'Figma logo'],
-    ['claude', '2am design partner', [43, 9, 10, 9], [46, 19, 14, 9], 'Claude logo'],
-    ['parmesan', 'Make it snow parmigiano', [56, 2, 11, 6], [52, 2, 18, 6], 'A block of parmesan cheese'],
-    ['shiv-roy', 'greatest show ever made', [72, 4, 19, 3], [72, 3, 26, 3], 'Shiv Roy from Succession'],
-    ['einstein', 'general relativity is badass', [2, 31, 22, -2], [2, 23, 40, -2], 'Einstein field equations'],
-    ['spotify', 'streaming 24 x 7', [27, 24, 10, 8], [62, 24, 15, 8], 'Spotify logo'],
-    ['coffee', 'what the hell is decaf?', [38.5, 27, 13, -6], [79, 23, 20, -6], 'A cup of black coffee'],
-    ['jimmy-fallon', 'best meal-time show', [55, 24, 11, -5], [26, 35, 18, -5], 'The Tonight Show Starring Jimmy Fallon logo'],
-    ['pantone', 'makes SO much sense', [69, 31, 22, -3], [46, 38, 34, -3], 'Pantone logo'],
-    ['event-horizon', 'that was pretty smart', [5, 45, 13, -4], [3, 33, 20, -4], 'A radio telescope from the Event Horizon Telescope array'],
-    ['badminton', 'hours fly by', [21, 51, 8, 6], [84, 37, 13, 6], 'A badminton shuttlecock'],
-    ['geist', 'is the new inter', [31, 47, 16, 3], [46, 47, 26, 3], 'Geist typeface wordmark'],
-    ['devil-wears-prada', 'never gets old', [50, 44, 16, -7], [24, 51, 26, -7], 'The red stiletto from The Devil Wears Prada'],
-    ['porcupine-tree', 'progressive rock era', [71, 47, 17, 4], [70, 50, 28, 4], 'Steven Wilson of Porcupine Tree playing guitar'],
-    ['gym', 'muscle memory is real', [4, 73, 12, 8], [2, 57, 20, 8], 'A pair of dumbbells'],
-    ['pastry', 'loml', [19, 75, 15, -6], [30, 73, 26, -6], 'A pastry topped with raspberries and pistachio'],
-    ['brat', 'still in brat summer', [37, 68, 12, 4], [57, 70, 20, 4], 'Charli xcx brat album cover'],
-    ['study-lamp', 'ceiling lights? never.', [52, 70, 9, -3], [80, 72, 14, -3], 'A glowing study lamp on a desk'],
-    ['emma-chamberlain', 'internet bestie (unconfirmed)', [64, 70, 17, -4], [3, 78, 26, -4], 'Emma Chamberlain laughing']
+  // [image number, x, y, w, h] in the 1096 x 932 Figma frame, caption, alt
+  var COLLAGE = [
+    [1873, 88.73, 22, 218.215, 218.215, 'latest obsession.', 'Fred again..'],
+    [1925, 332.73, 75.56, 109, 109, 'brat state of mind', 'Brat album cover'],
+    [1875, 502.1, 72.92, 166.976, 166.976, 'me. config. when?', 'Figma'],
+    [1887, 824.37, 55, 243, 195, 'internet bestie', 'Emma Chamberlain'],
+    [1877, 358.61, 195.56, 114.875, 119.015, 'streaming 24 × 7', 'Spotify'],
+    [1926, 161.37, 255, 171, 173, 'very underrated', 'Zara perfumes'],
+    [1876, 510.88, 255.22, 117.531, 118.713, 'knows too much about me at this point', 'Claude'],
+    [1916, 639.71, 282, 218, 146, 'comfort show', 'Gilmore Girls'],
+    [1928, 923.71, 268, 144, 144, 'a badass baddie', 'Erin Brockovich'],
+    [1930, 36.71, 284, 98, 110, 'comeback expert', 'TARS'],
+    [1888, 380.37, 385, 190, 131.915, 'what the hell is decaf?', 'Coffee'],
+    [1912, 864.71, 424, 109.609, 109.609, 'best host. period.', 'Jimmy Fallon'],
+    [1880, 28.37, 437, 152, 226, 'that was pretty smart', 'Event Horizon Telescope black hole image'],
+    [1883, 218.37, 487, 125, 49, 'is the new Inter', 'Geist typeface'],
+    [1889, 582.37, 487, 203, 203, 'ceiling lights? not at my place.', 'Study lamp'],
+    [1879, 812.37, 538, 191.038, 152.798, 'greatest show ever made', 'Shiv Roy'],
+    [1911, 233.37, 574, 183.165, 28.391, 'gatekeeping colors', 'Pantone swatches'],
+    [1886, 437.37, 574, 112, 109, 'gotta run more on court', 'Badminton'],
+    [1927, 203.37, 663, 140, 181, 'buy me one, please?', 'Breville coffee machine'],
+    [1882, 21.37, 689, 176, 176, "it's actually cerulean. best movie.", 'The Devil Wears Prada'],
+    [1885, 722.37, 708, 157, 157, 'muscle memory actually is a thing', 'Gym'],
+    [1884, 520.37, 744, 163, 107, 'loml', 'Pain au chocolat'],
+    [1874, 370.37, 745, 123, 142, 'make it snow parmigiano', 'Parmesan'],
+    [1910, 909.37, 783, 135.766, 135.766, 'progressive rock <3', 'Porcupine Tree']
   ];
+  var FW = 1096, FH = 932;
+  var pct = function (v, of) { return (v / of * 100).toFixed(4) + '%'; };
 
-  function initOutside() {
-    var stage = $('#paperStage');
+  function initCollage() {
+    var stage = $('#collage');
     if (!stage) return;
-    var paper = $('#paper'), wrap = $('#stickers'), tip = $('#stickerTip'), tipText = $('.tip-text', tip);
-    var creases = $('#paperCreases');
-    var mobileMQ = window.matchMedia('(max-width: 640px)');
+    var tip = $('#collageTip'), tipText = $('.tip-text', tip);
 
-    // crumple facets (low poly crease texture)
-    (function buildCreases() {
-      var ns = 'http://www.w3.org/2000/svg', cols = 9, rows = 8, pts = [];
-      for (var r = 0; r <= rows; r++) {
-        pts[r] = [];
-        for (var c = 0; c <= cols; c++) {
-          var edgeX = c === 0 || c === cols, edgeY = r === 0 || r === rows;
-          pts[r][c] = [c / cols * 100 + (edgeX ? 0 : rand(-4, 4)), r / rows * 100 + (edgeY ? 0 : rand(-4, 4))];
-        }
-      }
-      var tri = function (a, b, d) {
-        var p = document.createElementNS(ns, 'polygon');
-        p.setAttribute('points', [a, b, d].map(function (q) { return q[0].toFixed(2) + ',' + q[1].toFixed(2); }).join(' '));
-        var light = Math.random() < 0.5;
-        p.setAttribute('fill', light ? '#fff' : '#000');
-        p.setAttribute('fill-opacity', (light ? rand(0.05, 0.22) : rand(0.03, 0.12)).toFixed(3));
-        creases.appendChild(p);
-      };
-      for (var r2 = 0; r2 < rows; r2++) {
-        for (var c2 = 0; c2 < cols; c2++) {
-          var a = pts[r2][c2], b = pts[r2][c2 + 1], d = pts[r2 + 1][c2], e = pts[r2 + 1][c2 + 1];
-          if (Math.random() < 0.5) { tri(a, b, e); tri(a, e, d); } else { tri(a, b, d); tri(b, e, d); }
-        }
-      }
-    })();
-
-    // build sticker buttons
-    var els = STICKERS.map(function (s) {
+    var tiles = COLLAGE.map(function (d) {
       var b = document.createElement('button');
-      b.type = 'button'; b.className = 'sticker';
-      b.setAttribute('data-caption', s[1]);
-      b.setAttribute('aria-label', s[4] + '. ' + s[1]);
+      b.type = 'button'; b.className = 'tile';
+      b.setAttribute('data-caption', d[5]);
+      b.setAttribute('aria-label', d[6] + ': ' + d[5]);
+      b.style.setProperty('--x', pct(d[1], FW));
+      b.style.setProperty('--y', pct(d[2], FH));
+      b.style.setProperty('--w', pct(d[3], FW));
+      b.style.setProperty('--h', pct(d[4], FH));
+      var inner = document.createElement('span'); inner.className = 'tile-inner';
       var img = document.createElement('img');
-      img.src = 'assets/stickers/' + s[0] + '.png'; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
-      b.appendChild(img);
-      wrap.appendChild(b);
-      return b;
+      img.src = 'assets/Images%20for%20life%20lately%20section/image%20' + d[0] + '.png';
+      img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+      inner.appendChild(img); b.appendChild(inner);
+      stage.appendChild(b);
+      return { el: b, cx: d[1] + d[3] / 2, cy: d[2] + d[4] / 2 };
     });
 
-    function layout() {
-      var m = mobileMQ.matches;
-      els.forEach(function (b, i) {
-        var p = STICKERS[i][m ? 3 : 2];
-        b.style.setProperty('--x', p[0] + '%');
-        b.style.setProperty('--y', p[1] + '%');
-        b.style.setProperty('--w', p[2] + '%');
-        b._rot = p[3];
-        if (b._placed && hasGSAP) gsap.set(b, { rotation: p[3] });
+    // tiles start dispersed outward from the centre and glide into the grid
+    if (hasGSAP && window.ScrollTrigger && !reduceMotion) {
+      var tl = gsap.timeline({ defaults: { ease: 'none' } });
+      tiles.forEach(function (t, i) {
+        var dx = (t.cx - FW / 2) / FW, dy = (t.cy - FH / 2) / FH;
+        tl.fromTo(t.el,
+          { xPercent: dx * 260 + rand(-30, 30), yPercent: dy * 220 + rand(-30, 30), rotation: rand(-14, 14), scale: 0.86, opacity: 0.25 },
+          { xPercent: 0, yPercent: 0, rotation: 0, scale: 1, opacity: 1, duration: 1, ease: 'power2.out' },
+          (i % 6) * 0.05);
       });
-    }
-    layout();
-    mobileMQ.addEventListener ? mobileMQ.addEventListener('change', function () { closeTip(); layout(); })
-                              : mobileMQ.addListener(function () { closeTip(); layout(); });
-
-    var flown = false;
-    function flyIn() {
-      if (flown) return;
-      flown = true;
-      if (!hasGSAP || reduceMotion) {
-        els.forEach(function (b) { b.style.opacity = 1; b.style.transform = 'rotate(' + b._rot + 'deg)'; b._placed = true; });
-        return;
-      }
-      var sr = stage.getBoundingClientRect();
-      var cx = sr.width / 2, cy = sr.height / 2;
-      els.forEach(function (b, i) {
-        var bx = b.offsetLeft + b.offsetWidth / 2 - cx, by = b.offsetTop + b.offsetHeight / 2 - cy;
-        var ang = Math.atan2(by || rand(-1, 1), bx || rand(-1, 1)) + rand(-0.5, 0.5);
-        var dist = rand(520, 900);
-        gsap.fromTo(b,
-          { x: Math.cos(ang) * dist, y: Math.sin(ang) * dist, rotation: rand(-220, 220), scale: 0.6, opacity: 0 },
-          { x: 0, y: 0, rotation: b._rot, scale: 1, opacity: 1, duration: rand(0.95, 1.25), ease: 'expo.out',
-            delay: i * 0.045, onComplete: function () { b._placed = true; } });
-      });
-    }
-
-    // scroll scrubbed unwrap
-    var N = 28;
-    function rectPoints() {
-      var pts = [], per = 4, side = N / per;
-      for (var i = 0; i < N; i++) {
-        var s = Math.floor(i / side), f = (i % side) / side * 100;
-        pts.push(s === 0 ? [f, 0] : s === 1 ? [100, f] : s === 2 ? [100 - f, 100] : [0, 100 - f]);
-      }
-      return pts;
-    }
-    function ballPoints() {
-      var aspect = stage.offsetWidth / Math.max(1, stage.offsetHeight);
-      return rectPoints().map(function (p) {
-        var ang = Math.atan2((p[1] - 50) / aspect, p[0] - 50);
-        var r = 12 * rand(0.72, 1.28);
-        return [50 + Math.cos(ang) * r, 22 + Math.sin(ang) * r * aspect];
-      });
-    }
-    var toPoly = function (pts) { return 'polygon(' + pts.map(function (p) { return p[0].toFixed(2) + '% ' + p[1].toFixed(2) + '%'; }).join(', ') + ')'; };
-
-    if (!hasGSAP || !window.ScrollTrigger || reduceMotion) {
-      flyIn();
-    } else {
-      var tl = gsap.timeline({ paused: true });
-      tl.fromTo(paper, { clipPath: toPoly(ballPoints()), rotation: -38, scale: 0.92 },
-                       { clipPath: toPoly(rectPoints()), rotation: 0, scale: 1, ease: 'power2.inOut', duration: 1 }, 0)
-        .fromTo(creases, { opacity: 1 }, { opacity: 0.32, ease: 'power1.in', duration: 1 }, 0)
-        .fromTo('.paper-shade', { opacity: 2 }, { opacity: 1, duration: 1 }, 0);
-      var st = ScrollTrigger.create({
-        trigger: stage, start: 'top 88%', scrub: 0.6, animation: tl, invalidateOnRefresh: true,
-        // 'center center', clamped so tall viewports can always reach the end
+      ScrollTrigger.create({
+        trigger: stage,
+        animation: tl,
+        start: 'top 95%',
         end: function () {
           var r = stage.getBoundingClientRect();
-          var centre = r.top + window.scrollY + r.height / 2 - window.innerHeight / 2;
-          return Math.min(centre, ScrollTrigger.maxScroll(window) - 4);
+          var settle = r.top + window.scrollY + r.height * 0.55 - window.innerHeight * 0.55;
+          return Math.min(settle, ScrollTrigger.maxScroll(window) - 4);
         },
-        onUpdate: function (self) {
-          if (self.progress > 0.985 && !flown) {
-            flyIn();
-            // keep the sheet flat from here on
-            requestAnimationFrame(function () { st.kill(); tl.progress(1); });
-          }
-        }
+        scrub: 0.6,
+        invalidateOnRefresh: true
       });
-      if (st.progress > 0.985) { flyIn(); st.kill(); tl.progress(1); }
     }
 
-    // speech bubble tooltip (one at a time)
+    // floating tooltip pill, one at a time
     var active = null;
     function closeTip() {
       tip.classList.remove('is-open');
@@ -563,13 +470,13 @@
       x = Math.max(tw / 2 + 4, Math.min(sr.width - tw / 2 - 4, x));
       var y = below ? br.bottom - sr.top + 12 : br.top - sr.top - 12;
       tip.style.left = x + 'px'; tip.style.top = y + 'px';
-      void tip.offsetWidth; // restart transition
+      void tip.offsetWidth; // restart the transition
       tip.classList.add('is-open');
     }
-    els.forEach(function (b) {
-      b.addEventListener('click', function (e) { e.stopPropagation(); openTip(b); });
+    tiles.forEach(function (t) {
+      t.el.addEventListener('click', function (e) { e.stopPropagation(); openTip(t.el); });
     });
-    document.addEventListener('click', function (e) { if (active && !e.target.closest('.sticker')) closeTip(); });
+    document.addEventListener('click', function (e) { if (active && !e.target.closest('.tile')) closeTip(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeTip(); });
     window.addEventListener('resize', closeTip);
   }
@@ -628,12 +535,10 @@
      ------------------------------------------------------------------------ */
   function boot() {
     if (hasGSAP && !reduceMotion) root.classList.add('js-reveal');
-    buildSkyline();
     initTypewriter();
     initSky();
-    initStrands();
     initReveals();
-    initOutside();
+    initCollage();
     initScrollSpy();
 
     var rt;
@@ -641,7 +546,6 @@
     window.addEventListener('resize', function () {
       clearTimeout(rt);
       rt = setTimeout(function () {
-        buildSkyline();
         if (Math.abs(window.innerWidth - lastW) > 40) { initSky(); lastW = window.innerWidth; }
       }, 200);
     });

@@ -6,20 +6,21 @@ Plain HTML, CSS and vanilla JavaScript. No framework and no build step. Open `in
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | Home: hero scene, selected work, about, outside work |
+| `index.html` | Home: day and night hero scene, selected work, about, life lately collage |
 | `uprio.html`, `apollo-baby-steps.html`, `nestabl.html` | Case studies |
 | `styles.css` | All styles (day theme by default, night via `html[data-theme="night"]`) |
-| `script.js` | Theme, headroom header, lo-fi audio, cursor, reveals, paper + stickers, scroll spy |
+| `script.js` | Theme, headroom header, ambient music and UI sounds, cursor, reveals, sky and birds, collage, scroll spy |
 | `assets/vendor/` | GSAP 3.15 core, ScrollTrigger, SplitText (served locally, no CDN) |
-| `assets/stickers/` | Die cut sticker PNGs generated from `for stickers/` |
-| `for stickers/` | Original sticker source images |
+| `assets/SVGs for the page/` | Hero illustrations (girl, lamp, plant, rug) in day and night versions |
+| `assets/Banners/` | Day and night sky backgrounds |
+| `assets/Case study thumbnails/` | Work thumbnails |
+| `assets/Images for life lately section/` | Collage tiles |
 
 ## Things to add
 
 - `assets/resume.pdf` is linked from the header and footer. Drop your resume in at that path.
 - The Instagram link in the footer points to `instagram.com`. Add your handle in each HTML file.
-- Project thumbnails are CSS mockups. Each one has a comment showing where to swap in a real screenshot (`assets/work/*.png`).
 
-## Editing sticker captions
+## Editing the life lately collage
 
-Captions, positions and alt text all live in the `STICKERS` array in `script.js`. Each entry looks like `[slug, caption, desktop position, mobile position, alt]`, and a position is `[x%, y%, width%, rotation]`.
+Tiles live in the `COLLAGE` array in `script.js`. Each entry is `[image number, x, y, width, height, caption, alt]`, with positions in pixels of the 1096 by 932 Figma frame. The script turns them into percentages, so the mosaic scales with the page.
