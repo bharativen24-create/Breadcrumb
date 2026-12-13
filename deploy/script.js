@@ -39,11 +39,35 @@
       b.setAttribute('aria-label', night ? 'Switch to day mode' : 'Switch to night mode');
     });
     if (metaTheme) metaTheme.setAttribute('content', night ? '#06060F' : '#CFE3F7');
+    syncPageLinks(theme);
+  }
+
+  // Links to the site's own pages carry the mode, so the next page opens in
+  // it even where storage is not shared between pages.
+  function syncPageLinks(theme) {
+    $$('a[href]').forEach(function (a) {
+      var base = a.getAttribute('data-page-href');
+      if (base == null) {
+        base = a.getAttribute('href');
+        if (!/^[^:?#\/][^:?#]*\.html(#.*)?$/.test(base)) return;   // relative .html links only
+        a.setAttribute('data-page-href', base);
+      }
+      a.setAttribute('href', base.replace(/\.html(#.*)?$/, function (_, hash) { return '.html?theme=' + theme + (hash || ''); }));
+    });
+  }
+
+  function storedTheme() {
+    try { var t = localStorage.getItem('bv-theme'); return t === 'night' || t === 'day' ? t : null; } catch (e) { return null; }
   }
   function toggleTheme() { applyTheme(currentTheme() === 'night' ? 'day' : 'night', true); }
 
   applyTheme(currentTheme(), false);
   themeBtns.forEach(function (b) { b.addEventListener('click', toggleTheme); });
+  // Back and forward can restore a page from memory in its old mode: catch up
+  window.addEventListener('pageshow', function (e) {
+    var t = storedTheme();
+    if (e.persisted && t && t !== currentTheme()) applyTheme(t, false);
+  });
   $$('[data-lamp]').forEach(function (b) { b.addEventListener('click', toggleTheme); });
 
   /* ------------------------------------------------------------------------

@@ -9,7 +9,15 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23E05A2B'/%3E%3Ctext x='16' y='21' font-family='Helvetica,Arial' font-size='13' font-weight='700' text-anchor='middle' fill='white'%3EBV%3C/text%3E%3C/svg%3E">
   <script>
     (function () {
-      try { var t = localStorage.getItem('bv-theme'); if (t === 'night' || t === 'day') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+      var t = null, m = location.search.match(/[?&]theme=(day|night)(?![a-z])/);
+      if (m) t = m[1];
+      else { try { t = localStorage.getItem('bv-theme'); } catch (e) {} }
+      if (t === 'night' || t === 'day') {
+        document.documentElement.setAttribute('data-theme', t);
+        try { localStorage.setItem('bv-theme', t); } catch (e) {}
+      }
+      // keep the address clean once the mode is read
+      if (m && history.replaceState) { try { history.replaceState(history.state, '', location.pathname + location.hash); } catch (e) {} }
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
