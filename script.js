@@ -431,6 +431,7 @@
   // The cloud strip holds the banner's clouds twice side by side, sized to
   // the same cover crop as the static base, and slides one banner width.
   var BANNER_RATIO = 1681 / 936;
+  var CLOUD_TILE = 1361 / 1681;   // the cloud images are seamless tiles, narrower than the banner
   var cloudTweens = [];
   function initClouds() {
     var sky = $('.sky');
@@ -441,16 +442,18 @@
     var prev = cloudTweens.map(function (t) { return t.progress(); });
     cloudTweens.forEach(function (t) { t.kill(); });
     cloudTweens = [];
+    var tw = wr * CLOUD_TILE;
     $$('.cloud-strip').forEach(function (strip, i) {
-      strip.style.left = (ox - wr) + 'px';
+      // tiles start at the banner's left edge, so at x = 0 or x = tw the
+      // clouds sit where the painting has them
+      strip.style.left = (ox - tw) + 'px';
       strip.style.top = oy + 'px';
-      strip.style.width = (2 * wr) + 'px';
+      strip.style.width = (Math.ceil(bw / tw) + 2) * tw + 'px';
       strip.style.height = hr + 'px';
-      strip.style.backgroundSize = wr + 'px ' + hr + 'px';
-      // at x = wr the clouds sit exactly where the painting has them
-      if (!hasGSAP || reduceMotion) { strip.style.transform = 'translateX(' + wr + 'px)'; return; }
+      strip.style.backgroundSize = tw + 'px ' + hr + 'px';
+      if (!hasGSAP || reduceMotion) { strip.style.transform = 'translateX(' + tw + 'px)'; return; }
       var secs = parseFloat(strip.getAttribute('data-speed')) || 200;
-      var t = gsap.fromTo(strip, { x: 0 }, { x: wr, duration: secs, ease: 'none', repeat: -1 });
+      var t = gsap.fromTo(strip, { x: 0 }, { x: tw, duration: secs * CLOUD_TILE, ease: 'none', repeat: -1 });
       t.progress(prev[i] != null ? prev[i] : 0);
       cloudTweens.push(t);
     });
