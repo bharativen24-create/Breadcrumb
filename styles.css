@@ -10,6 +10,7 @@
   --geist: "Geist", "DM Sans", "Helvetica Neue", Helvetica, sans-serif;
 
   --accent: #E05A2B;
+  --cursor: #7B5CF0;
   --amber: #FFB454;
 
   --bg: #FAFAF9;
@@ -48,6 +49,7 @@ html[data-theme="night"] {
   --hairline: rgba(255, 255, 255, 0.1);
   --header-bg: rgba(6, 6, 15, 0.72);
   --tip-bg: #2A2834;
+  --cursor: #A38BFF;
   --tip-ink: #EDEDED;
   --wave: #808080;
   --text-2: #A9A9B0;
@@ -150,6 +152,16 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* Day / night switch, built from the Figma toggle assets */
 .theme-toggle { display: block; width: 88px; height: 32px; border-radius: 16px; transition: transform 160ms var(--ease-out); }
 .theme-toggle:active { transform: scale(0.96); }
+/* Floating copy of the toggle, shown bottom right while the header is tucked away */
+.theme-fab {
+  position: fixed; right: 24px; bottom: 24px; z-index: 60;
+  border-radius: 16px; box-shadow: 0 8px 24px rgba(20, 20, 40, 0.16), 0 0 0 1px rgba(0, 0, 0, 0.04);
+  opacity: 0; visibility: hidden; transform: translateY(14px) scale(0.96);
+  transition: opacity 260ms var(--ease-out), transform 360ms var(--ease-out), visibility 0s linear 360ms;
+}
+.theme-fab.is-visible { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.theme-fab.is-visible:active { transform: scale(0.96); }
+html[data-theme="night"] .theme-fab { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.06); }
 .theme-toggle svg { width: 88px; height: 32px; overflow: visible; }
 .tt-bg { fill: #FFFFFF; transition: fill var(--theme-t) ease; }
 .tt-knob { fill: #D4D4D4; fill-opacity: 0.85; transition: transform var(--theme-t) var(--ease-out), fill var(--theme-t) ease; }
@@ -205,22 +217,31 @@ html[data-theme="night"] .tt-moon { fill: #FFFFFF; }
 @supports (height: 100svh) { .stage { --vh: 100svh; } }
 
 .sky { position: absolute; left: 0; right: 0; top: 0; height: var(--vh); overflow: hidden; }
-.sky-img {
-  position: absolute; top: 0; bottom: 0; left: -3%; width: 106%;
-  background-size: cover; background-position: 50% 100%;
+/* Each sky is a fixed base (sky, stars, skyline) plus a cloud layer that
+   drifts and wraps. JS sizes .cloud-strip to match the base's cover crop. */
+.sky-set { position: absolute; inset: 0; transition: opacity var(--theme-t) ease; }
+.sky-night { opacity: 0; }
+html[data-theme="night"] .sky-night { opacity: 1; }
+.sky-base, .sky-moon {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: 50% 100%; background-repeat: no-repeat;
+}
+.sky-clouds { position: absolute; inset: 0; overflow: hidden; }
+.cloud-strip {
+  position: absolute; left: 0; top: 0; width: 200%; height: 100%;
+  background-repeat: repeat-x; background-position: 0 0;
   will-change: transform;
 }
-.sky-day { background-image: url("assets/Banners/Pastel%20Blue%20Sky%20with%20Fluffy%20Clouds.png"); }
-.sky-night {
-  background-image: url("assets/Banners/night%20bg%20hero%20banner%20(dark%20mode).png");
-  opacity: 0; transition: opacity var(--theme-t) ease;
-}
-html[data-theme="night"] .sky-night { opacity: 1; }
+.sky-day .sky-base { background-image: url("assets/Banners/sky-day-base.webp"); }
+.sky-day .cloud-strip { background-image: url("assets/Banners/sky-day-clouds.webp"); }
+.sky-night .sky-base { background-image: url("assets/Banners/sky-night-base.webp"); }
+.sky-night .cloud-strip { background-image: url("assets/Banners/sky-night-clouds.webp"); }
+.sky-night .sky-moon { background-image: url("assets/Banners/sky-night-moon.webp"); }
 
 .birds { position: absolute; inset: 0; transition: opacity var(--theme-t) ease; }
 html[data-theme="night"] .birds { opacity: 0; }
-.bird { position: absolute; top: 16%; left: 0; width: 16px; fill: none; stroke: #5A6B80; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
-.bird-2 { width: 12px; }
+.bird { position: absolute; top: 16%; left: 0; width: 22px; fill: none; stroke: #55657A; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; opacity: 0; overflow: visible; }
+.bird-2 { width: 17px; }
 
 .hero-title {
   position: absolute; z-index: 5;
@@ -400,17 +421,18 @@ html[data-theme="night"] .lamp-day, html[data-theme="night"] .girl-day { opacity
 html.has-cursor .cursor { display: block; }
 .cursor-dot {
   position: absolute; left: 0; top: 0;
-  width: 16px; height: 16px; background: var(--accent);
+  width: 16px; height: 16px; border-radius: 50%; background: var(--cursor);
   transform: translate(-50%, -50%);
-  transition: width 180ms var(--ease-out), height 180ms var(--ease-out), opacity 200ms ease;
+  transition: width 180ms var(--ease-out), height 180ms var(--ease-out), border-radius 180ms var(--ease-out), transform 140ms var(--ease-out), opacity 200ms ease, background-color var(--theme-t) ease;
 }
 .cursor-label {
   position: absolute; left: 12px; top: 0; transform: translate(0, -50%);
-  font-family: var(--sans); font-size: 13px; line-height: 1; color: var(--accent); white-space: nowrap; letter-spacing: 0;
+  font-family: var(--sans); font-size: 13px; line-height: 1; color: var(--cursor); white-space: nowrap; letter-spacing: 0;
   opacity: 0; clip-path: inset(0 100% 0 0);
   transition: opacity 160ms ease, clip-path 320ms var(--ease-out);
 }
-.cursor.is-text .cursor-dot { width: 2px; height: 24px; }
+.cursor.is-text .cursor-dot { width: 2px; height: 24px; border-radius: 1px; }
+.cursor.is-down .cursor-dot { transform: translate(-50%, -50%) scale(0.7); }
 .cursor.is-link .cursor-dot, .cursor.is-project .cursor-dot { width: 10px; height: 10px; }
 .cursor.is-project .cursor-label { opacity: 1; clip-path: inset(0 0 0 0); }
 .cursor.is-hidden .cursor-dot { opacity: 0; }

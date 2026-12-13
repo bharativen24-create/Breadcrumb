@@ -24,7 +24,8 @@
   /* ------------------------------------------------------------------------
      1. Theme (day / night)
      ------------------------------------------------------------------------ */
-  var themeBtn = $('#themeToggle');
+  var themeBtns = $$('.theme-toggle');
+  var themeFab = $('#themeFab');
   var metaTheme = $('meta[name="theme-color"]');
 
   function currentTheme() { return root.getAttribute('data-theme') === 'night' ? 'night' : 'day'; }
@@ -33,16 +34,16 @@
     root.setAttribute('data-theme', theme);
     try { localStorage.setItem('bv-theme', theme); } catch (e) {}
     var night = theme === 'night';
-    if (themeBtn) {
-      themeBtn.setAttribute('aria-checked', night ? 'true' : 'false');
-      themeBtn.setAttribute('aria-label', night ? 'Switch to day mode' : 'Switch to night mode');
-    }
+    themeBtns.forEach(function (b) {
+      b.setAttribute('aria-checked', night ? 'true' : 'false');
+      b.setAttribute('aria-label', night ? 'Switch to day mode' : 'Switch to night mode');
+    });
     if (metaTheme) metaTheme.setAttribute('content', night ? '#06060F' : '#CFE3F7');
   }
   function toggleTheme() { applyTheme(currentTheme() === 'night' ? 'day' : 'night', true); }
 
   applyTheme(currentTheme(), false);
-  if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
+  themeBtns.forEach(function (b) { b.addEventListener('click', toggleTheme); });
   $$('[data-lamp]').forEach(function (b) { b.addEventListener('click', toggleTheme); });
 
   /* ------------------------------------------------------------------------
@@ -56,6 +57,11 @@
       header.classList.toggle('is-scrolled', y > 10);
       if (y > lastY + 4 && y > 90) header.classList.add('is-hidden');
       else if (y < lastY - 4 || y <= 90) header.classList.remove('is-hidden');
+      if (themeFab) {
+        var showFab = header.classList.contains('is-hidden');
+        themeFab.classList.toggle('is-visible', showFab);
+        themeFab.tabIndex = showFab ? 0 : -1;
+      }
       lastY = y; ticking = false;
     };
     window.addEventListener('scroll', function () {
@@ -182,7 +188,7 @@
   // 3b. Tactile UI micro sounds, always on (independent of the music toggle).
   //     Quiet (gain ~0.05), low passed at 750Hz, pitched inside F major.
   var Sfx = (function () {
-    var out = null, lastHover = 0;
+    var out = null;
     function bus() {
       var ctx = getCtx();
       if (!ctx) return null;
@@ -207,36 +213,21 @@
     return {
       click: function () { blip(mtof(65), 1, 0.11, 'triangle'); blip(mtof(53), 0.6, 0.14); },   // F4 + F3
       soft: function () { blip(mtof(72), 0.8, 0.09, 'triangle'); },                               // C5
-      toggle: function (on) { blip(mtof(on ? 69 : 65), 1, 0.13, 'triangle'); blip(mtof(on ? 57 : 53), 0.6, 0.16); },
-      hover: function () {
-        if (!actx) return; // never start audio on hover, only after a gesture
-        var now = performance.now();
-        if (now - lastHover < 90) return;
-        lastHover = now;
-        blip(mtof(77), 0.35, 0.05, 'sine'); // F5, very short
-      }
+      toggle: function (on) { blip(mtof(on ? 69 : 65), 1, 0.13, 'triangle'); blip(mtof(on ? 57 : 53), 0.6, 0.16); }
     };
   })();
 
-  var SFX_CLICK = '[data-sfx], .tile, #themeToggle, .copy-email, [data-lamp], .project-link, .site-nav a, .footer-links a, #audioToggle';
-  var SFX_HOVER = '.tile, [data-sfx="card"], .project-link';
+  var SFX_CLICK = '[data-sfx], .tile, .theme-toggle, .copy-email, [data-lamp], .project-link, .site-nav a, .footer-links a, #audioToggle';
   document.addEventListener('pointerdown', function (e) {
     var t = e.target instanceof Element ? e.target.closest(SFX_CLICK) : null;
     if (!t) { getCtx(); return; }
-    if (t.matches('#themeToggle, [data-lamp]')) Sfx.toggle(currentTheme() !== 'night');
-    else if (t.matches('.tile, .copy-email')) Sfx.soft();
+    if (t.matches('.theme-toggle, [data-lamp]')) Sfx.toggle(currentTheme() !== 'night');
+    else if (t.matches('.copy-email')) Sfx.soft();
     else Sfx.click();
-  }, { passive: true });
-  var lastHoverEl = null;
-  document.addEventListener('pointerover', function (e) {
-    if (e.pointerType && e.pointerType !== 'mouse') return;
-    var t = e.target instanceof Element ? e.target.closest(SFX_HOVER) : null;
-    if (t && t !== lastHoverEl) Sfx.hover();
-    lastHoverEl = t;
   }, { passive: true });
 
   /* ------------------------------------------------------------------------
-     4. Four state square cursor (desktop only)
+     4. Four state circle cursor (desktop only)
      ------------------------------------------------------------------------ */
   var cursor = $('#cursor');
   if (cursor && finePointer && hasGSAP) {
@@ -264,6 +255,8 @@
       else if (t.closest(TEXT)) setState('text');
       else setState('');
     }, { passive: true });
+    window.addEventListener('pointerdown', function () { cursor.classList.add('is-down'); }, { passive: true });
+    window.addEventListener('pointerup', function () { cursor.classList.remove('is-down'); }, { passive: true });
     document.addEventListener('mouseleave', function () { cursor.classList.add('is-hidden'); });
     document.addEventListener('mouseenter', function () { cursor.classList.remove('is-hidden'); });
   }
@@ -341,31 +334,68 @@
     })();
   }
 
+  // The cloud strip holds the banner's clouds twice side by side, sized to
+  // the same cover crop as the static base, and slides one banner width.
+  var BANNER_RATIO = 1681 / 936;
+  var cloudTweens = [];
+  function initClouds() {
+    var sky = $('.sky');
+    if (!sky) return;
+    var bw = sky.clientWidth, bh = sky.clientHeight;
+    var wr = Math.max(bw, bh * BANNER_RATIO), hr = wr / BANNER_RATIO;
+    var ox = (bw - wr) / 2, oy = bh - hr;
+    var prev = cloudTweens.map(function (t) { return t.progress(); });
+    cloudTweens.forEach(function (t) { t.kill(); });
+    cloudTweens = [];
+    $$('.cloud-strip').forEach(function (strip, i) {
+      strip.style.left = (ox - wr) + 'px';
+      strip.style.top = oy + 'px';
+      strip.style.width = (2 * wr) + 'px';
+      strip.style.height = hr + 'px';
+      strip.style.backgroundSize = wr + 'px ' + hr + 'px';
+      // at x = wr the clouds sit exactly where the painting has them
+      if (!hasGSAP || reduceMotion) { strip.style.transform = 'translateX(' + wr + 'px)'; return; }
+      var secs = parseFloat(strip.getAttribute('data-speed')) || 200;
+      var t = gsap.fromTo(strip, { x: 0 }, { x: wr, duration: secs, ease: 'none', repeat: -1 });
+      t.progress(prev[i] != null ? prev[i] : 0);
+      cloudTweens.push(t);
+    });
+  }
+
+  var BIRD_UP = 'M1 2Q6.5 2.5 12 9Q17.5 2.5 23 2';
+  var BIRD_GLIDE = 'M1 7Q6.5 4 12 9Q17.5 4 23 7';
+  var BIRD_DOWN = 'M2.5 12.5Q7 6.5 12 9Q17 6.5 21.5 12.5';
   var skyTweens = [];
   function initSky() {
     if (!hasGSAP || !$('.stage') || reduceMotion) return;
     skyTweens.forEach(function (t) { t.kill(); });
     skyTweens = [];
     var W = window.innerWidth;
-
-    // the clouds are painted into the banner, so the whole sky drifts slowly
-    var day = $('.sky-day');
-    if (day) skyTweens.push(gsap.fromTo(day, { xPercent: -1.6 }, { xPercent: 1.6, duration: 60, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
-    var night = $('.sky-night');
-    if (night) skyTweens.push(gsap.fromTo(night, { xPercent: 1 }, { xPercent: -1, duration: 90, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
-
-    // two V shaped birds glide across every 8 seconds
     var birds = $$('.bird');
-    var tl = gsap.timeline({ repeat: -1, repeatDelay: 1.4, delay: 1.5 });
+
+    // a slow, unhurried crossing: about 22 seconds, with a gentle rise and fall
+    var tl = gsap.timeline({ repeat: -1, repeatDelay: 3, delay: 1.2 });
     birds.forEach(function (b, i) {
       var y0 = (i ? 21 : 15) + rand(-2, 2);
       tl.fromTo(b, { x: -40, y: 0, top: y0 + '%', opacity: 0 },
-        { x: W + 40, y: -18 - i * 6, duration: 6.6, ease: 'none',
-          keyframes: { opacity: [0, 0.85, 0.85, 0.85, 0] } }, i * 0.45);
+        { x: W + 40, duration: 22 + i * 1.5, ease: 'none',
+          keyframes: { opacity: [0, 0.9, 0.9, 0.9, 0.9, 0] } }, i * 0.9);
+      tl.to(b, { y: -26 - i * 8, duration: 5.5, ease: 'sine.inOut', yoyo: true, repeat: 3 }, i * 0.9);
     });
     skyTweens.push(tl);
+
+    // wings: a few beats, then a short glide, like real small birds
     birds.forEach(function (b, i) {
-      skyTweens.push(gsap.to(b, { scaleY: 0.45, duration: 0.32 + i * 0.05, yoyo: true, repeat: -1, ease: 'sine.inOut', transformOrigin: '50% 80%' }));
+      var path = $('path', b);
+      var wing = gsap.timeline({ repeat: -1, delay: i * 0.17 });
+      var beats = 4 + i;
+      for (var k = 0; k < beats; k++) {
+        wing.to(path, { attr: { d: BIRD_UP }, duration: 0.17, ease: 'sine.out' })
+            .to(path, { attr: { d: BIRD_DOWN }, duration: 0.2, ease: 'sine.in' });
+      }
+      wing.to(path, { attr: { d: BIRD_GLIDE }, duration: 0.25, ease: 'sine.out' })
+          .to(path, { attr: { d: BIRD_GLIDE }, duration: 1.1 + i * 0.3 });
+      skyTweens.push(wing);
     });
   }
 
@@ -379,10 +409,10 @@
     [1875, 502.1, 72.92, 166.976, 166.976, 'me. config. when?', 'Figma'],
     [1887, 824.37, 55, 243, 195, 'internet bestie', 'Emma Chamberlain'],
     [1877, 358.61, 195.56, 114.875, 119.015, 'streaming 24 × 7', 'Spotify'],
-    [1926, 161.37, 255, 171, 173, 'very underrated', 'Zara perfumes'],
-    [1876, 510.88, 255.22, 117.531, 118.713, 'knows too much about me at this point', 'Claude'],
+    [1926, 161.37, 255, 171, 173, 'transcendent compositions', 'Ben Böhmer'],
+    [1876, 510.88, 255.22, 117.531, 118.713, 'partly claudy today', 'Claude'],
     [1916, 639.71, 282, 218, 146, 'comfort show', 'Gilmore Girls'],
-    [1928, 923.71, 268, 144, 144, 'a badass baddie', 'Erin Brockovich'],
+    [1928, 923.71, 268, 144, 144, 'the baddie who pulled a badass move', 'Erin Brockovich'],
     [1930, 36.71, 284, 98, 110, 'comeback expert', 'TARS'],
     [1888, 380.37, 385, 190, 131.915, 'what the hell is decaf?', 'Coffee'],
     [1912, 864.71, 424, 109.609, 109.609, 'best host. period.', 'Jimmy Fallon'],
@@ -536,6 +566,7 @@
   function boot() {
     if (hasGSAP && !reduceMotion) root.classList.add('js-reveal');
     initTypewriter();
+    initClouds();
     initSky();
     initReveals();
     initCollage();
@@ -546,6 +577,7 @@
     window.addEventListener('resize', function () {
       clearTimeout(rt);
       rt = setTimeout(function () {
+        initClouds();
         if (Math.abs(window.innerWidth - lastW) > 40) { initSky(); lastW = window.innerWidth; }
       }, 200);
     });

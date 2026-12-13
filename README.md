@@ -12,7 +12,7 @@ Plain HTML, CSS and vanilla JavaScript. No framework and no build step. Open `in
 | `script.js` | Theme, headroom header, ambient music and UI sounds, cursor, reveals, sky and birds, collage, scroll spy |
 | `assets/vendor/` | GSAP 3.15 core, ScrollTrigger, SplitText (served locally, no CDN) |
 | `assets/SVGs for the page/` | Hero illustrations (girl, lamp, plant, rug) in day and night versions |
-| `assets/Banners/` | Day and night sky backgrounds |
+| `assets/Banners/` | Day and night skies. The original PNGs are the source; the site uses the `sky-*` WebP layers split from them (static base, drifting clouds, and the moon) |
 | `assets/Case study thumbnails/` | Work thumbnails |
 | `assets/Images for life lately section/` | Collage tiles |
 
