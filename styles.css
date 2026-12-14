@@ -620,19 +620,33 @@ body.page-case::before, body.page-about::before {
 
 /* ---------- UPRIO page: one vertical axis and one spacing rhythm ---------- */
 body:has(.u-case) .cs-meta { grid-template-columns: 1.6fr 1fr 1fr; }
-body:has(.u-case) .toc ol { margin-top: -6px; }   /* first link lines up with the top of the hero mockup */
+body:has(.u-case) .toc ol { margin-top: -6px; }   /* first link lines up with the top of the hero thumbnail */
 .u-case { width: 100%; }
-.u-case > .cs-section:first-child { padding-top: 0; }
 .u-case > .cs-section + .cs-section { margin-top: 96px; }
 .u-case .cs-section h2 { margin-bottom: 20px; }
 .u-case .cs-section > * { width: 100%; max-width: 100%; margin-left: 0; margin-right: 0; }
 .u-case .cs-section h3 { margin: 56px 0 10px; }
 .u-case .cs-section h3 + p { margin-top: 0; }
-.u-case .u-hero + h2 { margin-top: 56px; }
 /* body copy to any media or data block below it */
 .u-case .cs-section p + :is(.u-figure, .u-showcase, .u-table-wrap, .u-board, .u-principles, .u-metrics, .u-personas, .u-audit-grid, .u-awards) { margin-top: 32px; }
 .u-case .u-showcase + .u-showcase, .u-case .u-awards + .u-metrics { margin-top: 16px; }
 .u-case .cs-section .pullquote { margin-top: 48px; margin-bottom: 0; }
+
+/* ---------- UPRIO top: back link, then thumbnail, title, subtitle and meta in the content column ---------- */
+.cs-hero.u-hero-bar { padding-bottom: 0; }
+.u-hero-bar .cs-back { margin-bottom: 0; }
+body:has(.u-case) .cs-body { padding-top: 32px; }
+.u-intro .u-intro-thumb { width: 100%; }
+.u-intro .cs-title { margin-top: 48px; }
+.u-intro .cs-meta { margin-top: 40px; padding-top: 0; border-top: 0; }
+.u-intro-rule { height: 0; border: 0; border-top: 1px solid var(--border-subtle); margin: 40px 0 56px; }
+.u-intro + .cs-section { padding-top: 0; }
+.u-case #overview h2 { margin-bottom: 16px; }
+.u-case #overview p + p { margin-top: 16px; }
+@media (max-width: 760px) {
+  body:has(.u-case) .cs-meta { grid-template-columns: 1fr 1fr; row-gap: 20px; }
+  body:has(.u-case) .cs-meta > div:first-child { grid-column: 1 / -1; }
+}
 
 /* ---------- showcase frame shared by mockups, screen rows and videos ---------- */
 .u-showcase {
