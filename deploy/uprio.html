@@ -96,13 +96,13 @@
           </ol>
         </div>
       </nav>
-      <article class="cs-content" id="content">
+      <article class="cs-content u-case" id="content">
         <section class="cs-section" id="overview" aria-labelledby="overview-h">
           <h2 id="overview-h" data-reveal>Overview</h2>
-          <p class="lead" data-reveal>UPRIO’s free exam revision app had plenty of study material but no clear way through it, which made revising feel overwhelming.</p>
+          <p data-reveal>UPRIO’s free exam revision app had plenty of study material but no clear way through it, which made revising feel overwhelming.</p>
           <p data-reveal>As the only product designer, working with a design lead, a strategist and a product manager, I audited the app, assisted in user interviews, did secondary research and designed the UX flows and final screens for a guided revision journey built on how students learn.</p>
           <p data-reveal>Being free, the app was how students first experienced UPRIO and came to trust it before signing up for the paid product.</p>
-          <figure class="u-figure u-figure-plain">
+          <figure class="u-figure u-showcase">
             <img src="assets/uprio/overview-mockup.webp" alt="The redesigned chapter screen on a phone, with Start revising, Exam-style questions, Take practice test and Final revision notes, each showing progress" width="1197" height="879" loading="lazy" decoding="async">
           </figure>
         </section>
@@ -129,36 +129,36 @@
         <section class="cs-section" id="audit" aria-labelledby="audit-h">
           <h2 id="audit-h" data-reveal>Identifying the problem</h2>
           <p data-reveal>Auditing the core experience showed me the app behaved like a repository of study material, with nothing organised and no hierarchy. Students struggled to choose what to study, and with exams coming up, every extra decision added to their anxiety.</p>
-          <div class="u-audit">
-            <figure>
-              <img src="assets/uprio/audit-subject-1.webp" alt="Old subject screen for Maths with four tabs, Exam portion, Revision classes, Mock paper and Past papers, above two textbook chapter lists" width="480" height="1251" loading="lazy" decoding="async">
-              <figcaption>
-                <span class="u-label">Subject screen</span>
-                <ul>
-                  <li>Four choices before a single chapter, and nothing says where to begin.</li>
-                  <li>No sense of how much is left or how long a chapter will take.</li>
-                  <li>Encouragement, but no next step to act on.</li>
-                  <li>One subject, two textbook lists. Students piece their exam portion together themselves.</li>
-                </ul>
-              </figcaption>
+          <div class="u-showcase u-annotated">
+            <figure class="u-anno">
+              <figcaption class="u-label">Subject screen</figcaption>
+              <div class="u-anno-stage">
+                <img src="assets/uprio/audit-subject-1.webp" alt="Old subject screen for Maths with four tabs, Exam portion, Revision classes, Mock paper and Past papers, above two textbook chapter lists" width="480" height="1251" loading="lazy" decoding="async">
+                <ol class="u-callouts">
+                  <li style="--y: 28.7%">Four choices before a single chapter, and nothing says where to begin.</li>
+                  <li style="--y: 46.1%">No sense of how much is left or how long a chapter will take.</li>
+                  <li style="--y: 76.6%">Encouragement, but no next step to act on.</li>
+                  <li style="--y: 89.1%">One subject, two textbook lists. Students have to piece their exam portion together themselves.</li>
+                </ol>
+              </div>
             </figure>
-            <figure>
-              <img src="assets/uprio/audit-subject-2.webp" alt="Old subject screen with the Mock paper tab open, offering a full midterm paper" width="480" height="1041" loading="lazy" decoding="async">
-              <figcaption>
-                <span class="u-label">Mock paper</span>
-                <ul>
-                  <li>Students can jump straight to a full paper before revising anything. There’s no order to follow.</li>
-                </ul>
-              </figcaption>
+            <figure class="u-anno">
+              <figcaption class="u-label">Mock paper</figcaption>
+              <div class="u-anno-stage">
+                <img src="assets/uprio/audit-subject-2.webp" alt="Old subject screen with the Mock paper tab open, offering a full midterm paper" width="480" height="1041" loading="lazy" decoding="async">
+                <ol class="u-callouts">
+                  <li style="--y: 35.2%">Students can jump straight to a full paper before revising anything. There’s no order to follow.</li>
+                </ol>
+              </div>
             </figure>
-            <figure>
-              <img src="assets/uprio/audit-chapter.webp" alt="Old chapter screen for Playing with Numbers, showing the same four tabs again above a list of question types" width="480" height="1038" loading="lazy" decoding="async">
-              <figcaption>
-                <span class="u-label">Chapter screen</span>
-                <ul>
-                  <li>Inside the chapter, the same four choices appear again.</li>
-                </ul>
-              </figcaption>
+            <figure class="u-anno">
+              <figcaption class="u-label">Chapter screen</figcaption>
+              <div class="u-anno-stage">
+                <img src="assets/uprio/audit-chapter.webp" alt="Old chapter screen for Playing with Numbers, showing the same four tabs again above a list of question types" width="480" height="1038" loading="lazy" decoding="async">
+                <ol class="u-callouts">
+                  <li style="--y: 42%">Inside the chapter, the same four choices appear again.</li>
+                </ol>
+              </div>
             </figure>
           </div>
           <blockquote class="pullquote" data-reveal>If I want this app to help a student more meaningfully, what else can I do?</blockquote>
@@ -270,7 +270,7 @@
 
           <h3 data-reveal>From decision fatigue to clarity</h3>
           <p data-reveal>Home picks up where the student left off. The subject screen puts the exam portion at the top, apart from the rest of the syllabus, and every chapter opens with one clear first step, Start revising, with progress shown on each topic.</p>
-          <div class="u-screens">
+          <div class="u-showcase u-screens">
             <figure><img src="assets/uprio/ui-home.webp" alt="Home screen with Continue revising cards for Science and Math" width="552" height="1197" loading="lazy" decoding="async"><figcaption>Home</figcaption></figure>
             <figure><img src="assets/uprio/ui-subject.webp" alt="Science revision plan listing the exam portion chapters first, then other chapters" width="552" height="1197" loading="lazy" decoding="async"><figcaption>Subject</figcaption></figure>
             <figure><img src="assets/uprio/ui-chapter.webp" alt="Chapter screen with Start revising, Exam-style questions, Take practice test and Final revision notes" width="552" height="1197" loading="lazy" decoding="async"><figcaption>Chapter</figcaption></figure>
@@ -279,32 +279,26 @@
 
           <h3 data-reveal>The guided revision flow</h3>
           <p data-reveal>Each step is quick to move through. Notes highlight one exam essential takeaway, wrong answers are explained in a pop up, and “I don’t know the answer” reveals it so no one gets stuck.</p>
-          <div class="u-screens">
+          <div class="u-showcase u-screens">
             <figure><img src="assets/uprio/ui-note.webp" alt="Short note explaining what matter is, with an Exam essential takeaway" width="552" height="1197" loading="lazy" decoding="async"><figcaption>Note</figcaption></figure>
             <figure><img src="assets/uprio/ui-wrong-answer.webp" alt="MCQ marked incorrect with the right answer and an explanation" width="552" height="1197" loading="lazy" decoding="async"><figcaption>MCQ feedback</figcaption></figure>
             <figure><img src="assets/uprio/ui-flashcard.webp" alt="Flashcard asking to define matter, with Hold to answer and I don’t know the answer" width="552" height="1197" loading="lazy" decoding="async"><figcaption>Flashcards</figcaption></figure>
             <figure><img src="assets/uprio/ui-topic-complete.webp" alt="Topic complete screen with the next topic up and a link to the full video" width="552" height="1197" loading="lazy" decoding="async"><figcaption>Topic complete</figcaption></figure>
           </div>
 
-          <div class="u-demos">
-            <figure class="u-demo">
-              <div class="u-phone">
-                <video src="assets/uprio/uprio-revision-loop.mp4" width="500" height="1000" autoplay loop muted playsinline preload="metadata" aria-label="Screen recording of opening a chapter, starting Cube and Cube Roots, then moving through a note and MCQs to the feedback on a wrong answer"></video>
-              </div>
-              <figcaption><span class="u-label">The revision loop</span>Starting a topic, then a short note, a few MCQs and instant feedback when an answer is wrong.</figcaption>
-            </figure>
-            <figure class="u-demo">
-              <div class="u-phone">
-                <video src="assets/uprio/uprio-flashcards.mp4" width="500" height="1000" autoplay loop muted playsinline preload="metadata" aria-label="Screen recording of a flashcard asking to define diffusion, answered by holding to speak, then confirmed in green"></video>
-              </div>
-              <figcaption><span class="u-label">Recall out loud</span>Students flip a flashcard and hold to answer aloud, and a green check confirms they got it.</figcaption>
-            </figure>
-          </div>
+          <figure class="u-showcase u-demo">
+            <video src="assets/uprio/uprio-revision-loop.mp4" width="500" height="1000" autoplay loop muted playsinline preload="metadata" aria-label="Screen recording of opening a chapter, starting Cube and Cube Roots, then moving through a note and MCQs to the feedback on a wrong answer"></video>
+            <figcaption><span class="u-label">The revision loop</span>Starting a topic, then a short note, a few MCQs and instant feedback when an answer is wrong.</figcaption>
+          </figure>
+          <figure class="u-showcase u-demo">
+            <video src="assets/uprio/uprio-flashcards.mp4" width="500" height="1000" autoplay loop muted playsinline preload="metadata" aria-label="Screen recording of a flashcard asking to define diffusion, answered by holding to speak, then confirmed in green"></video>
+            <figcaption><span class="u-label">Recall out loud</span>Students flip a flashcard and hold to answer aloud, and a green check confirms they got it.</figcaption>
+          </figure>
 
           <h3 data-reveal>What comes after revising?</h3>
           <p data-reveal>Start revising covers the whole chapter and a practice test gives a final confidence check. Exam style questions prepare students for the paper, and final revision notes bring every key point together for the last day or two.</p>
           <p data-reveal>The next day, a quick recall quiz brings back what they got wrong, so it registers well before the exam.</p>
-          <div class="u-screens u-screens-3">
+          <div class="u-showcase u-screens u-screens-3">
             <figure><img src="assets/uprio/ui-exam-questions.webp" alt="Exam-style questions grouped by topic, with a search bar" width="516" height="1119" loading="lazy" decoding="async"><figcaption>Exam style questions</figcaption></figure>
             <figure><img src="assets/uprio/ui-final-notes.webp" alt="Final revision notes summarising states of matter with a labelled diagram" width="516" height="1119" loading="lazy" decoding="async"><figcaption>Final revision notes</figcaption></figure>
             <figure><img src="assets/uprio/ui-next-day-recall.webp" alt="Revision plan with a prompt to take a quick test to refresh your memory" width="516" height="1119" loading="lazy" decoding="async"><figcaption>Next day recall</figcaption></figure>
@@ -315,10 +309,10 @@
           <h2 id="outcomes-h" data-reveal>Outcomes</h2>
           <p data-reveal>The redesign had one job, to help students revise quickly before exams. In its first month, every number the client cared about moved up, and most students who started revising finished. With one month of data, these are early signs.</p>
           <div class="u-metrics">
-            <div class="u-metric"><b>1m 33s <span aria-hidden="true">→</span><span class="u-visually-hidden">to</span> 5m 50s</b><span>Each visit lasted nearly four times longer</span></div>
-            <div class="u-metric"><b>43% <span aria-hidden="true">→</span><span class="u-visually-hidden">to</span> 56%</b><span>More than half of students now came back each month</span></div>
-            <div class="u-metric"><b>3.7 <span aria-hidden="true">→</span><span class="u-visually-hidden">to</span> 4.9</b><span>Monthly visits per student, opening the app more often</span></div>
-            <div class="u-metric"><b>5.7 min <span aria-hidden="true">→</span><span class="u-visually-hidden">to</span> 28.5 min</b><span>Monthly revision time, five times what it was</span></div>
+            <div class="u-metric"><b>1m 33s <span class="u-arrow-inline">→</span> 5m 50s</b><span>Each visit lasted nearly four times longer</span></div>
+            <div class="u-metric"><b>43% <span class="u-arrow-inline">→</span> 56%</b><span>More than half of students now came back each month</span></div>
+            <div class="u-metric"><b>3.7 <span class="u-arrow-inline">→</span> 4.9</b><span>Monthly visits per student, opening the app more often</span></div>
+            <div class="u-metric"><b>5.7 min <span class="u-arrow-inline">→</span> 28.5 min</b><span>Monthly revision time, five times what it was</span></div>
             <div class="u-metric"><b>55%</b><span>of students who started a topic finished all of it, from note to MCQs to flashcards</span></div>
             <div class="u-metric"><b>87%</b><span>of students who started flashcards finished them, the highest completion rate in the app</span></div>
           </div>
@@ -327,7 +321,7 @@
         <section class="cs-section" id="gamification" aria-labelledby="gamification-h">
           <h2 id="gamification-h" data-reveal>Extrinsic motivation alongside revision</h2>
           <p data-reveal>Light gamification added a little delight and kept students coming back. They earned points in quiz battles with friends, watched themselves climb the school leaderboard and spent points on real rewards. With tight timelines, I designed these directly in the UI.</p>
-          <div class="u-screens">
+          <div class="u-showcase u-screens">
             <figure><img src="assets/uprio/ui-quiz-battle.webp" alt="Quiz Battle screen pairing Tanya against Priyadarshini" width="552" height="1197" loading="lazy" decoding="async"><figcaption>Quiz battle</figcaption></figure>
             <figure><img src="assets/uprio/ui-battle.webp" alt="Ongoing battle with a timed maths question and four answer options" width="552" height="1197" loading="lazy" decoding="async"><figcaption>Ongoing battle</figcaption></figure>
             <figure><img src="assets/uprio/ui-rewards.webp" alt="UPRIO Rewards Store with art supplies to redeem using points" width="552" height="1197" loading="lazy" decoding="async"><figcaption>Rewards store</figcaption></figure>
