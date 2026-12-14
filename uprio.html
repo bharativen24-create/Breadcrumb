@@ -33,7 +33,7 @@
       <a class="monogram" href="index.html" aria-label="Bharati Venkatesan, home">BV</a>
       <nav class="site-nav" aria-label="Primary">
         <a href="index.html#work">Work</a>
-        <a href="index.html#about">About</a>
+        <a href="about.html">About</a>
         <a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
         <button class="theme-toggle" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="Switch to night mode">
           <svg viewBox="0 0 88 32" width="88" height="32" aria-hidden="true">
@@ -65,10 +65,9 @@
       <h1 class="cs-title" data-reveal>UPRIO</h1>
       <p class="cs-summary" data-reveal>Improving learning outcomes in students by turning exam revision into a guided journey grounded in behavioural science and learning psychology.</p>
       <dl class="cs-meta">
-        <div><dt>Role</dt><dd>Junior Product Designer<br>Bombay Design Centre</dd></div>
+        <div><dt>Role</dt><dd>Junior Product Designer · Bombay Design Centre</dd></div>
         <div><dt>Timeline</dt><dd>Aug 2025 – Jul 2026</dd></div>
-        <div><dt>Team</dt><dd>Design Lead: Ms. Dimpy Gandhi, Strategist, PM</dd></div>
-        <div><dt>Recognition</dt><dd>Gold, MADDYS 2026 — Best User Experience in an App<br>Oct 2025 Project Excellence Award</dd></div>
+        <div><dt>Design Lead</dt><dd>Ms. Dimpy Gandhi</dd></div>
       </dl>
     </header>
 
@@ -81,35 +80,30 @@
     <div class="cs-body">
       <nav class="toc" aria-label="On this page">
         <div class="toc-inner">
-          <p class="toc-label">On this page</p>
           <ol>
           <li><a href="#overview">Overview</a></li>
-          <li><a href="#baseline">Baseline</a></li>
+          <li><a href="#problem">Problem</a></li>
           <li><a href="#audit">Audit</a></li>
           <li><a href="#research">Research</a></li>
-          <li><a href="#behavioural-science">Behavioural Science</a></li>
-          <li><a href="#architecture">Architecture</a></li>
-          <li><a href="#solution">Solution &amp; Demos</a></li>
-          <li><a href="#outcomes">Outcomes</a></li>
-          <li><a href="#gamification">Gamification</a></li>
+          <li><a href="#solution">Solution</a></li>
+          <li><a href="#outcome">Outcome</a></li>
           <li><a href="#reflection">Reflection</a></li>
           </ol>
         </div>
       </nav>
       <article class="cs-content u-case" id="content">
         <section class="cs-section" id="overview" aria-labelledby="overview-h">
+          <figure class="u-figure u-showcase u-hero">
+            <img src="assets/uprio/overview-mockup.webp" alt="The redesigned chapter screen on a phone, with Start revising, Exam-style questions, Take practice test and Final revision notes, each showing progress" width="1197" height="879" decoding="async">
+          </figure>
           <h2 id="overview-h" data-reveal>Overview</h2>
           <p data-reveal>UPRIO’s free exam revision app had plenty of study material but no clear way through it, which made revising feel overwhelming.</p>
-          <p data-reveal>As the only product designer, working with a design lead, a strategist and a product manager, I audited the app, assisted in user interviews, did secondary research and designed the UX flows and final screens for a guided revision journey built on how students learn.</p>
-          <p data-reveal>Being free, the app was how students first experienced UPRIO and came to trust it before signing up for the paid product.</p>
-          <figure class="u-figure u-showcase">
-            <img src="assets/uprio/overview-mockup.webp" alt="The redesigned chapter screen on a phone, with Start revising, Exam-style questions, Take practice test and Final revision notes, each showing progress" width="1197" height="879" loading="lazy" decoding="async">
-          </figure>
+          <p data-reveal>We turned it into a guided revision journey built on how students actually learn. Being free, the app was where students first came to trust UPRIO before signing up for the paid product.</p>
         </section>
 
-        <section class="cs-section" id="baseline" aria-labelledby="baseline-h">
-          <h2 id="baseline-h" data-reveal>The old version</h2>
-          <p data-reveal>When I joined, the first version had launched but fell short of what the client expected. My goal was to understand what success looked like to them and why the product wasn’t getting there.</p>
+        <section class="cs-section" id="problem" aria-labelledby="problem-h">
+          <h2 id="problem-h" data-reveal>The problem</h2>
+          <p data-reveal>The old app behaved like a repository of study material with no guided order through it. With exams close, every choice about what to study next added to a student’s stress, so most left before revising much at all.</p>
           <div class="u-table-wrap">
             <table class="u-compare">
               <caption class="u-visually-hidden">What the client expected compared with how the old version performed</caption>
@@ -127,36 +121,44 @@
         </section>
 
         <section class="cs-section" id="audit" aria-labelledby="audit-h">
-          <h2 id="audit-h" data-reveal>Identifying the problem</h2>
-          <p data-reveal>Auditing the core experience showed me the app behaved like a repository of study material, with nothing organised and no hierarchy. Students struggled to choose what to study, and with exams coming up, every extra decision added to their anxiety.</p>
-          <div class="u-showcase u-annotated">
+          <h2 id="audit-h" data-reveal>Auditing the old app</h2>
+          <p data-reveal>I audited the core screens to see where students lost their way. Every level asked them to choose before it showed them where to begin.</p>
+          <div class="u-audit-grid">
             <figure class="u-anno">
               <figcaption class="u-label">Subject screen</figcaption>
               <div class="u-anno-stage">
                 <img src="assets/uprio/audit-subject-1.webp" alt="Old subject screen for Maths with four tabs, Exam portion, Revision classes, Mock paper and Past papers, above two textbook chapter lists" width="480" height="1251" loading="lazy" decoding="async">
-                <ol class="u-callouts">
-                  <li style="--y: 28.7%">Four choices before a single chapter, and nothing says where to begin.</li>
-                  <li style="--y: 46.1%">No sense of how much is left or how long a chapter will take.</li>
-                  <li style="--y: 76.6%">Encouragement, but no next step to act on.</li>
-                  <li style="--y: 89.1%">One subject, two textbook lists. Students have to piece their exam portion together themselves.</li>
-                </ol>
+                <span class="u-pin" style="--y: 28.7%" aria-hidden="true"><b>1</b></span>
+                <span class="u-pin" style="--y: 46.1%" aria-hidden="true"><b>2</b></span>
+                <span class="u-pin" style="--y: 76.6%" aria-hidden="true"><b>3</b></span>
+                <span class="u-pin" style="--y: 89.1%" aria-hidden="true"><b>4</b></span>
               </div>
+              <ol class="u-notes">
+                <li>Four choices before a single chapter, and nothing says where to begin.</li>
+                <li>No sense of how much is left or how long a chapter will take.</li>
+                <li>Encouragement, but no next step to act on.</li>
+                <li>One subject, two textbook lists. Students piece their exam portion together themselves.</li>
+              </ol>
             </figure>
             <figure class="u-anno">
               <figcaption class="u-label">Mock paper</figcaption>
               <div class="u-anno-stage">
                 <img src="assets/uprio/audit-subject-2.webp" alt="Old subject screen with the Mock paper tab open, offering a full midterm paper" width="480" height="1041" loading="lazy" decoding="async">
-                <ol class="u-callouts">
-                  <li style="--y: 35.2%">Students can jump straight to a full paper before revising anything. There’s no order to follow.</li>
-                </ol>
+                <span class="u-pin" style="--y: 35.2%" aria-hidden="true"><b>1</b></span>
               </div>
+              <ol class="u-notes">
+                <li>Students can jump straight to a full paper before revising anything. There’s no order to follow.</li>
+              </ol>
             </figure>
-            <figure class="u-anno">
+            <figure class="u-anno u-anno-wide">
               <figcaption class="u-label">Chapter screen</figcaption>
-              <div class="u-anno-stage">
-                <img src="assets/uprio/audit-chapter.webp" alt="Old chapter screen for Playing with Numbers, showing the same four tabs again above a list of question types" width="480" height="1038" loading="lazy" decoding="async">
-                <ol class="u-callouts">
-                  <li style="--y: 42%">Inside the chapter, the same four choices appear again.</li>
+              <div class="u-anno-row">
+                <div class="u-anno-stage">
+                  <img src="assets/uprio/audit-chapter.webp" alt="Old chapter screen for Playing with Numbers, showing the same four tabs again above a list of question types" width="480" height="1038" loading="lazy" decoding="async">
+                  <span class="u-pin" style="--y: 42%" aria-hidden="true"><b>1</b></span>
+                </div>
+                <ol class="u-notes">
+                  <li>Inside the chapter, the same four choices appear again, so the confusion repeats one level deeper.</li>
                 </ol>
               </div>
             </figure>
@@ -166,7 +168,7 @@
 
         <section class="cs-section" id="research" aria-labelledby="research-h">
           <h2 id="research-h" data-reveal>Understanding students</h2>
-          <p data-reveal>To learn what students genuinely struggled with, I assisted the research team in user interviews and focus group discussions. They showed me what a typical day looks like for a student, and what feels hardest to manage before exams.</p>
+          <p data-reveal>I assisted the research team with interviews and focus groups to learn what a student’s day looks like and what feels hardest before exams.</p>
           <div class="u-board" role="list" aria-label="Interview and focus group notes">
             <img role="listitem" src="assets/uprio/sticky-4.webp" alt="Kids from different schools attend after school tuitions, so the chapters those classes teach aren’t always part of every student’s exam portion." width="296" height="340" loading="lazy" decoding="async">
             <img role="listitem" src="assets/uprio/sticky-9.webp" alt="The volume of exam portion and study material makes prep feel harder, with a fear of not finishing in time." width="296" height="296" loading="lazy" decoding="async">
@@ -178,55 +180,47 @@
             <img role="listitem" src="assets/uprio/sticky-3.webp" alt="Hobby classes like karate, singing, dance and music run on their own schedule, once or twice a week." width="310" height="310" loading="lazy" decoding="async">
             <img role="listitem" src="assets/uprio/sticky-5.webp" alt="Periodic tests in school take up extra time at home to prepare for." width="296" height="296" loading="lazy" decoding="async">
           </div>
-          <p data-reveal>Every student was short on time to revise, but each saw exams differently depending on how ready they felt and how well they retained a concept. I mapped these insights into three personas, validated by the research team.</p>
+          <p data-reveal>Every student was short on time, but each saw exams differently depending on how ready they felt. I mapped what we heard into three personas, validated by the research team.</p>
           <div class="u-personas">
             <article class="u-persona">
               <img src="assets/uprio/persona-kabir.webp" alt="Portrait of Kabir" width="468" height="486" loading="lazy" decoding="async">
-              <div>
-                <h3>Kabir</h3>
-                <p class="u-persona-meta">Grade 8 · 13 years · Below average in studies</p>
-                <blockquote>“I’m never sure when I’m done revising. I just keep going over the same thing.”</blockquote>
-                <dl>
-                  <div><dt>Struggles with</dt><dd>Memorises answers word for word but can’t write them well in exams, and starts late because the portion feels intimidating.</dd></div>
-                  <div><dt>Needs</dt><dd>A chapter broken into simpler steps, and more guidance when he gets stuck.</dd></div>
-                </dl>
-              </div>
+              <h3>Kabir</h3>
+              <p class="u-persona-meta">Grade 8 · 13 years · Below average</p>
+              <blockquote>“I’m never sure when I’m done revising. I just keep going over the same thing.”</blockquote>
+              <dl>
+                <div><dt>Struggles with</dt><dd>Memorises answers word for word but can’t write them well, and starts late because the portion feels intimidating.</dd></div>
+                <div><dt>Needs</dt><dd>Chapters broken into simpler steps, with guidance when he gets stuck.</dd></div>
+              </dl>
             </article>
             <article class="u-persona">
               <img src="assets/uprio/persona-ananya.webp" alt="Portrait of Ananya" width="468" height="486" loading="lazy" decoding="async">
-              <div>
-                <h3>Ananya</h3>
-                <p class="u-persona-meta">Grade 7 · 12 years · Average in studies</p>
-                <blockquote>“The volume of portion feels like my revision is never ending.”</blockquote>
-                <dl>
-                  <div><dt>Struggles with</dt><dd>Writing answers out takes hours, and some definitions slip away by the time exams arrive.</dd></div>
-                  <div><dt>Needs</dt><dd>To revise the whole portion in the little time she has, and to know which topics still need focus.</dd></div>
-                </dl>
-              </div>
+              <h3>Ananya</h3>
+              <p class="u-persona-meta">Grade 7 · 12 years · Average</p>
+              <blockquote>“The volume of portion feels like my revision is never ending.”</blockquote>
+              <dl>
+                <div><dt>Struggles with</dt><dd>Writing answers out takes hours, and some definitions slip away by exam day.</dd></div>
+                <div><dt>Needs</dt><dd>To cover the whole portion in little time, and to know which topics still need focus.</dd></div>
+              </dl>
             </article>
             <article class="u-persona">
               <img src="assets/uprio/persona-kiara.webp" alt="Portrait of Kiara" width="468" height="486" loading="lazy" decoding="async">
-              <div>
-                <h3>Kiara</h3>
-                <p class="u-persona-meta">Grade 9 · 14 years · Exceptional in studies</p>
-                <blockquote>“I understand most chapters the first time, so I tend to risk it and skip the ones I’m confident in.”</blockquote>
-                <dl>
-                  <div><dt>Struggles with</dt><dd>Gets bored by repetitive textbook summaries and loses time hunting for minor details she might have forgotten.</dd></div>
-                  <div><dt>Needs</dt><dd>A faster way to revise for school exams, so there’s time left for olympiad prep.</dd></div>
-                </dl>
-              </div>
+              <h3>Kiara</h3>
+              <p class="u-persona-meta">Grade 9 · 14 years · Exceptional</p>
+              <blockquote>“I understand most chapters the first time, so I tend to risk it and skip the ones I’m confident in.”</blockquote>
+              <dl>
+                <div><dt>Struggles with</dt><dd>Gets bored by repetitive summaries and loses time hunting for small details she forgot.</dd></div>
+                <div><dt>Needs</dt><dd>A faster way to revise for school exams, so there’s time left for olympiad prep.</dd></div>
+              </dl>
             </article>
           </div>
-        </section>
 
-        <section class="cs-section" id="behavioural-science" aria-labelledby="behavioural-science-h">
-          <h2 id="behavioural-science-h" data-reveal>Behavioural science foundations</h2>
-          <p data-reveal>With the research team, I reviewed principles from learning psychology and behavioural science and kept the ones that fit the problems students faced. These principles shaped the revision flow.</p>
+          <h3 data-reveal>Secondary literature review</h3>
+          <p data-reveal>I reviewed research on learning psychology and kept the principles that matched what students struggled with. Each one became a feature.</p>
           <ol class="u-principles">
             <li>
               <div class="u-principle">
                 <span class="u-label">Cognitive Load Theory</span>
-                <p>Working memory holds only about four new pieces of information at once, so too much detail overwhelms students.</p>
+                <p>Working memory holds only about four new pieces of information at once, so too much detail overwhelms.</p>
               </div>
               <span class="u-arrow" aria-hidden="true">→</span>
               <p class="u-feature">Short topic notes</p>
@@ -234,42 +228,39 @@
             <li>
               <div class="u-principle">
                 <span class="u-label">Recognition and Active Recall</span>
-                <p>Recognising an answer checks understanding. Recalling it makes the brain search for it, which strengthens the memory for exam day.</p>
+                <p>Recognising an answer checks understanding. Recalling it strengthens the memory for exam day.</p>
               </div>
               <span class="u-arrow" aria-hidden="true">→</span>
-              <p class="u-feature">MCQs first, followed by flashcards answered aloud</p>
+              <p class="u-feature">MCQs first, then flashcards answered aloud</p>
             </li>
             <li>
               <div class="u-principle">
-                <span class="u-label">Spaced Repetition Loops</span>
+                <span class="u-label">Spaced Repetition</span>
                 <p>The brain forgets what isn’t reused, and each review after a gap makes the memory stronger.</p>
               </div>
               <span class="u-arrow" aria-hidden="true">→</span>
-              <p class="u-feature">Instant diagnostic feedback that corrects mistakes before the student moves on</p>
+              <p class="u-feature">Instant feedback on mistakes and a recall quiz the next day</p>
             </li>
           </ol>
         </section>
 
-        <section class="cs-section" id="architecture" aria-labelledby="architecture-h">
-          <h2 id="architecture-h" data-reveal>The guided revision flow</h2>
-          <p data-reveal>After the research, I worked with the strategist to build a guided revision flow. Each chapter breaks into short topics, and every topic runs the same loop, a quick note, then a few MCQs, then flashcards, before the next one begins.</p>
+        <section class="cs-section" id="solution" aria-labelledby="solution-h">
+          <h2 id="solution-h" data-reveal>The solution</h2>
+          <p data-reveal>With the strategist, I built a guided flow. Each chapter breaks into short topics, and every topic runs the same loop of a quick note, a few MCQs and flashcards.</p>
           <figure class="u-figure u-board-figure">
             <img src="assets/uprio/revision-flow.webp" alt="Guided revision flow. From the chapter screen, Start revising leads to pick a topic, short note, a few MCQs, flashcards and earn points, then next topic or exit. Or jump to practice test, exam style questions or final revision notes. The next day, opening the app leads to a quick recall quiz, feedback on misses, and a score highlighting weak areas." width="1592" height="814" loading="lazy" decoding="async">
-            <figcaption>Start revising loops through every topic. Practice tests, exam style questions and final notes sit one tap away, and a quick recall quiz greets students the next day.</figcaption>
+            <figcaption>Start revising loops through every topic, with practice tests and final notes one tap away.</figcaption>
           </figure>
+
           <h3 data-reveal>Sketching the revision screens</h3>
-          <p data-reveal>I sketched the home, subject and chapter screens first, since that’s where students enter the flow. For MCQs and flashcards, I built on existing templates and studied how proven study apps design them.</p>
+          <p data-reveal>I sketched the home, subject and chapter screens first, since that’s where students enter the flow. Topic videos used to open every chapter, so we led with short structured notes and kept the full video as a fallback.</p>
           <figure class="u-figure u-board-figure">
             <img src="assets/uprio/wireframes.webp" alt="Hand drawn wireframes of the home, subject and two chapter screens, with notes on entry points, topic progress and final revision notes for the last days before the exam" width="1684" height="894" loading="lazy" decoding="async">
-            <figcaption>Topic videos used to be the way into a chapter. We led with short, structured notes instead and kept each full lesson video as a fallback at the end of the topic, so revising never starts with a long watch.</figcaption>
+            <figcaption>Early sketches of the entry screens, where the pivot from videos to notes took shape.</figcaption>
           </figure>
-        </section>
-
-        <section class="cs-section" id="solution" aria-labelledby="solution-h">
-          <h2 id="solution-h" data-reveal>The new version</h2>
 
           <h3 data-reveal>From decision fatigue to clarity</h3>
-          <p data-reveal>Home picks up where the student left off. The subject screen puts the exam portion at the top, apart from the rest of the syllabus, and every chapter opens with one clear first step, Start revising, with progress shown on each topic.</p>
+          <p data-reveal>Home picks up where the student left off. The subject screen puts the exam portion first, and every chapter opens with one clear step, Start revising.</p>
           <div class="u-showcase u-screens">
             <figure><img src="assets/uprio/ui-home.webp" alt="Home screen with Continue revising cards for Science and Math" width="552" height="1197" loading="lazy" decoding="async"><figcaption>Home</figcaption></figure>
             <figure><img src="assets/uprio/ui-subject.webp" alt="Science revision plan listing the exam portion chapters first, then other chapters" width="552" height="1197" loading="lazy" decoding="async"><figcaption>Subject</figcaption></figure>
@@ -277,15 +268,14 @@
             <figure><img src="assets/uprio/ui-chapter-start.webp" alt="Start revising expanded into a list of topics with a Start button on the current one" width="552" height="1197" loading="lazy" decoding="async"><figcaption>Start revising</figcaption></figure>
           </div>
 
-          <h3 data-reveal>The guided revision flow</h3>
-          <p data-reveal>Each step is quick to move through. Notes highlight one exam essential takeaway, wrong answers are explained in a pop up, and “I don’t know the answer” reveals it so no one gets stuck.</p>
+          <h3 data-reveal>One loop for every topic</h3>
+          <p data-reveal>Notes highlight one exam essential takeaway, wrong answers are explained right away, and “I don’t know the answer” reveals it so no one gets stuck.</p>
           <div class="u-showcase u-screens">
             <figure><img src="assets/uprio/ui-note.webp" alt="Short note explaining what matter is, with an Exam essential takeaway" width="552" height="1197" loading="lazy" decoding="async"><figcaption>Note</figcaption></figure>
             <figure><img src="assets/uprio/ui-wrong-answer.webp" alt="MCQ marked incorrect with the right answer and an explanation" width="552" height="1197" loading="lazy" decoding="async"><figcaption>MCQ feedback</figcaption></figure>
             <figure><img src="assets/uprio/ui-flashcard.webp" alt="Flashcard asking to define matter, with Hold to answer and I don’t know the answer" width="552" height="1197" loading="lazy" decoding="async"><figcaption>Flashcards</figcaption></figure>
             <figure><img src="assets/uprio/ui-topic-complete.webp" alt="Topic complete screen with the next topic up and a link to the full video" width="552" height="1197" loading="lazy" decoding="async"><figcaption>Topic complete</figcaption></figure>
           </div>
-
           <figure class="u-showcase u-demo">
             <video src="assets/uprio/uprio-revision-loop.mp4" width="500" height="1000" autoplay loop muted playsinline preload="metadata" aria-label="Screen recording of opening a chapter, starting Cube and Cube Roots, then moving through a note and MCQs to the feedback on a wrong answer"></video>
             <figcaption><span class="u-label">The revision loop</span>Starting a topic, then a short note, a few MCQs and instant feedback when an answer is wrong.</figcaption>
@@ -296,31 +286,15 @@
           </figure>
 
           <h3 data-reveal>What comes after revising?</h3>
-          <p data-reveal>Start revising covers the whole chapter and a practice test gives a final confidence check. Exam style questions prepare students for the paper, and final revision notes bring every key point together for the last day or two.</p>
-          <p data-reveal>The next day, a quick recall quiz brings back what they got wrong, so it registers well before the exam.</p>
+          <p data-reveal>A practice test gives a final confidence check, exam style questions prepare students for the paper, and final notes bring every key point together. The next day, a quick recall quiz brings back what they got wrong.</p>
           <div class="u-showcase u-screens u-screens-3">
             <figure><img src="assets/uprio/ui-exam-questions.webp" alt="Exam-style questions grouped by topic, with a search bar" width="516" height="1119" loading="lazy" decoding="async"><figcaption>Exam style questions</figcaption></figure>
             <figure><img src="assets/uprio/ui-final-notes.webp" alt="Final revision notes summarising states of matter with a labelled diagram" width="516" height="1119" loading="lazy" decoding="async"><figcaption>Final revision notes</figcaption></figure>
             <figure><img src="assets/uprio/ui-next-day-recall.webp" alt="Revision plan with a prompt to take a quick test to refresh your memory" width="516" height="1119" loading="lazy" decoding="async"><figcaption>Next day recall</figcaption></figure>
           </div>
-        </section>
 
-        <section class="cs-section" id="outcomes" aria-labelledby="outcomes-h">
-          <h2 id="outcomes-h" data-reveal>Outcomes</h2>
-          <p data-reveal>The redesign had one job, to help students revise quickly before exams. In its first month, every number the client cared about moved up, and most students who started revising finished. With one month of data, these are early signs.</p>
-          <div class="u-metrics">
-            <div class="u-metric"><b>1m 33s <span class="u-arrow-inline">→</span> 5m 50s</b><span>Each visit lasted nearly four times longer</span></div>
-            <div class="u-metric"><b>43% <span class="u-arrow-inline">→</span> 56%</b><span>More than half of students now came back each month</span></div>
-            <div class="u-metric"><b>3.7 <span class="u-arrow-inline">→</span> 4.9</b><span>Monthly visits per student, opening the app more often</span></div>
-            <div class="u-metric"><b>5.7 min <span class="u-arrow-inline">→</span> 28.5 min</b><span>Monthly revision time, five times what it was</span></div>
-            <div class="u-metric"><b>55%</b><span>of students who started a topic finished all of it, from note to MCQs to flashcards</span></div>
-            <div class="u-metric"><b>87%</b><span>of students who started flashcards finished them, the highest completion rate in the app</span></div>
-          </div>
-        </section>
-
-        <section class="cs-section" id="gamification" aria-labelledby="gamification-h">
-          <h2 id="gamification-h" data-reveal>Extrinsic motivation alongside revision</h2>
-          <p data-reveal>Light gamification added a little delight and kept students coming back. They earned points in quiz battles with friends, watched themselves climb the school leaderboard and spent points on real rewards. With tight timelines, I designed these directly in the UI.</p>
+          <h3 data-reveal>Extrinsic motivation alongside revision</h3>
+          <p data-reveal>Light gamification kept students coming back. They earned points in quiz battles with friends, climbed the school leaderboard and spent points on real rewards.</p>
           <div class="u-showcase u-screens">
             <figure><img src="assets/uprio/ui-quiz-battle.webp" alt="Quiz Battle screen pairing Tanya against Priyadarshini" width="552" height="1197" loading="lazy" decoding="async"><figcaption>Quiz battle</figcaption></figure>
             <figure><img src="assets/uprio/ui-battle.webp" alt="Ongoing battle with a timed maths question and four answer options" width="552" height="1197" loading="lazy" decoding="async"><figcaption>Ongoing battle</figcaption></figure>
@@ -329,10 +303,35 @@
           </div>
         </section>
 
+        <section class="cs-section" id="outcome" aria-labelledby="outcome-h">
+          <h2 id="outcome-h" data-reveal>Outcome</h2>
+          <p data-reveal>In its first month, every number the client cared about moved up, and most students who started revising finished. The work was also recognised twice.</p>
+          <ul class="u-awards">
+            <li><span class="u-label">Gold, MADDYS 2026</span><b>Best User Experience in an App</b></li>
+            <li><span class="u-label">Oct 2025</span><b>Project Excellence Award</b></li>
+          </ul>
+          <div class="u-metrics">
+            <div class="u-metric"><b>1m 33s <span class="u-arrow-inline">→</span> 5m 50s</b><span>Each visit lasted nearly four times longer</span></div>
+            <div class="u-metric"><b>43% <span class="u-arrow-inline">→</span> 56%</b><span>More than half of students now came back each month</span></div>
+            <div class="u-metric"><b>3.7 <span class="u-arrow-inline">→</span> 4.9</b><span>Monthly visits per student</span></div>
+            <div class="u-metric"><b>5.7 min <span class="u-arrow-inline">→</span> 28.5 min</b><span>Monthly revision time, five times what it was</span></div>
+            <div class="u-metric"><b>55%</b><span>of students who started a topic finished the whole loop</span></div>
+            <div class="u-metric"><b>87%</b><span>of students who started flashcards finished them</span></div>
+          </div>
+        </section>
+
         <section class="cs-section" id="reflection" aria-labelledby="reflection-h">
           <h2 id="reflection-h" data-reveal>What I learned</h2>
-          <p data-reveal>Designing a great experience was only half the challenge. Low attention spans, getting students to bring friends onto the platform, and making it obvious that the app matched their school syllabus were the other half, and those needed thinking that went well beyond screens.</p>
-          <p data-reveal>This team pushed me to observe real behavioural patterns, to always have a strong rationale for every decision, and to never settle before exploring several solutions. I asked a lot of questions on this project, and most of them led somewhere useful.</p>
+          <div class="u-takeaways">
+            <div>
+              <h3>Screens are only half the problem</h3>
+              <p>Short attention spans, bringing friends onto the platform and proving the app matched the school syllabus all needed thinking well beyond the interface.</p>
+            </div>
+            <div>
+              <h3>Every decision needs a reason</h3>
+              <p>This team pushed me to watch real behaviour, defend each choice and explore several options before settling. Asking lots of questions paid off.</p>
+            </div>
+          </div>
         </section>
       </article>
     </div>

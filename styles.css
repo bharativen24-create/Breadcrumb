@@ -575,13 +575,38 @@ html[data-theme="night"] .cs-back:hover, html[data-theme="night"] .cs-back:focus
    are unchanged). Everything uses the site's own tokens, so day and night work.
    ========================================================================== */
 :root {
-  --surface-card: #ECEAE4;
-  --border-subtle: rgba(57, 70, 80, 0.1);
+  --surface-card: #ECEBEA;
+  --border-subtle: rgba(0, 0, 0, 0.06);
   --veil-blur: 6px;
 }
 html[data-theme="night"] {
   --surface-card: #14141C;
   --border-subtle: rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- shared surface details ---------- */
+/* paper grain: a quiet multiply layer in day mode (night keeps its own grain above) */
+html:not([data-theme="night"]) body::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .34 0 0 0 0 .24 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+  opacity: 0.045;
+}
+
+/* the page you are on, in the top navigation */
+.site-nav a[aria-current="page"] { color: var(--accent); }
+
+/* case study sidebar: the current section in burnt orange */
+.toc a.is-active { color: var(--accent); }
+.toc a::before { background: var(--accent); }
+
+/* soft fade and blur as content rises under the top edge (beneath the header) */
+body.page-case::before, body.page-about::before {
+  content: ""; position: fixed; top: 0; left: 0; right: 0; height: 88px; z-index: 40; pointer-events: none;
+  background: linear-gradient(to bottom, var(--bg) 0%, color-mix(in srgb, var(--bg) 70%, transparent) 45%, transparent 100%);
+  -webkit-backdrop-filter: blur(var(--veil-blur));
+  backdrop-filter: blur(var(--veil-blur));
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%);
 }
 
 .u-visually-hidden {
@@ -593,18 +618,20 @@ html[data-theme="night"] {
   font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3);
 }
 
-/* ---------- one vertical axis and one spacing rhythm ---------- */
+/* ---------- UPRIO page: one vertical axis and one spacing rhythm ---------- */
+body:has(.u-case) .cs-meta { grid-template-columns: 1.6fr 1fr 1fr; }
+body:has(.u-case) .toc ol { margin-top: -6px; }   /* first link lines up with the top of the hero mockup */
 .u-case { width: 100%; }
+.u-case > .cs-section:first-child { padding-top: 0; }
 .u-case > .cs-section + .cs-section { margin-top: 96px; }
 .u-case .cs-section h2 { margin-bottom: 20px; }
 .u-case .cs-section > * { width: 100%; max-width: 100%; margin-left: 0; margin-right: 0; }
 .u-case .cs-section h3 { margin: 56px 0 10px; }
-.u-case .cs-section h2 + h3 { margin-top: 32px; }
 .u-case .cs-section h3 + p { margin-top: 0; }
+.u-case .u-hero + h2 { margin-top: 56px; }
 /* body copy to any media or data block below it */
-.u-case .cs-section p + :is(.u-figure, .u-showcase, .u-table-wrap, .u-board, .u-principles, .u-metrics, .u-personas),
-.u-case .cs-section p + p + :is(.u-figure, .u-showcase) { margin-top: 32px; }
-.u-case .u-showcase + .u-showcase { margin-top: 24px; }
+.u-case .cs-section p + :is(.u-figure, .u-showcase, .u-table-wrap, .u-board, .u-principles, .u-metrics, .u-personas, .u-audit-grid, .u-awards) { margin-top: 32px; }
+.u-case .u-showcase + .u-showcase, .u-case .u-awards + .u-metrics { margin-top: 16px; }
 .u-case .cs-section .pullquote { margin-top: 48px; margin-bottom: 0; }
 
 /* ---------- showcase frame shared by mockups, screen rows and videos ---------- */
@@ -612,7 +639,7 @@ html[data-theme="night"] {
   width: 100%; margin: 0;
   background: var(--surface-card);
   border: 1px solid var(--border-subtle);
-  border-radius: 12px;
+  border-radius: 0;
   padding: 40px 24px;
   transition: background-color var(--theme-t) ease, border-color var(--theme-t) ease;
 }
@@ -623,9 +650,9 @@ html[data-theme="night"] {
 .u-figure { margin: 0; }
 .u-figure img { display: block; width: 100%; height: auto; }
 .u-figure figcaption { margin-top: 12px; font-size: 14px; line-height: 1.5; color: var(--text-3); }
-.u-board-figure img { border-radius: 12px; border: 1px solid var(--border-subtle); }   /* diagrams sit on their own light artboard */
+.u-board-figure img { border-radius: 0; border: 1px solid var(--border-subtle); }   /* diagrams sit on their own light artboard */
 
-/* ---------- the old version: expectations against results ---------- */
+/* ---------- the problem: expectations against results ---------- */
 .u-table-wrap { overflow-x: auto; }
 .u-compare { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; }
 .u-compare th {
@@ -636,39 +663,44 @@ html[data-theme="night"] {
 .u-compare td:last-child { color: var(--text); }
 .u-compare td b { font-weight: 500; font-size: 20px; letter-spacing: -0.02em; margin-right: 4px; color: var(--text); }
 
-/* ---------- UX audit: screens with leader line callouts ---------- */
-.u-annotated { display: grid; gap: 48px; container-type: inline-size; }
-.u-anno { margin: 0; }
-.u-anno > .u-label { margin-bottom: 14px; }
-.u-anno-stage { display: grid; grid-template-columns: 200px minmax(0, 1fr); align-items: start; }
+/* ---------- audit: annotated screens, two up then one ---------- */
+.u-audit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.u-anno {
+  margin: 0; padding: 28px 24px 26px;
+  background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: 0;
+  transition: background-color var(--theme-t) ease, border-color var(--theme-t) ease;
+}
+.u-anno-wide { grid-column: 1 / -1; }
+.u-anno > .u-label { margin-bottom: 18px; }
+/* the stage is nudged left so the screen plus its leader lines sit centred */
+.u-anno-stage { position: relative; width: calc(100% - 46px); max-width: 190px; margin: 0 auto; left: -23px; }
 .u-anno-stage img { display: block; width: 100%; height: auto; }
-.u-callouts { position: relative; align-self: stretch; margin: 0; padding: 0; list-style: none; }
-.u-callouts li {
-  position: absolute; left: -10px; right: 0; top: calc(var(--y) - 11px);
-  padding-left: 66px;
-  font-size: 15px; line-height: 22px; letter-spacing: -0.01em; color: var(--text);
+.u-pin {
+  position: absolute; left: calc(100% - 8px); top: var(--y); transform: translateY(-50%);
+  display: flex; align-items: center; pointer-events: none;
 }
-/* leader line from a dot on the screen to the note */
-.u-callouts li::before {
-  content: ""; position: absolute; left: 3px; top: 11px; width: 50px; height: 1px;
-  background: var(--text-3);
+.u-pin::before {   /* a dot on the screen, then the leader line */
+  content: ""; flex: none; width: 35px; height: 7px;
+  background: radial-gradient(circle at 3.5px 3.5px, var(--text) 3px, transparent 3.5px) no-repeat,
+              linear-gradient(var(--text-3), var(--text-3)) 6px 3px / 29px 1px no-repeat;
 }
-.u-callouts li::after {
-  content: ""; position: absolute; left: 0; top: 8px; width: 7px; height: 7px; border-radius: 50%;
-  background: var(--text); box-shadow: 0 0 0 2px var(--surface-card);
+.u-pin b, .u-notes li::before {
+  width: 19px; height: 19px; display: grid; place-items: center; border-radius: 50%;
+  font-size: 11px; font-weight: 500; line-height: 1; color: var(--bg); background: var(--text);
+  box-shadow: 0 0 0 2px var(--surface-card);
 }
-/* narrow frames: notes stack under the screen, still marked with a short leader */
-@container (max-width: 500px) {
-  .u-anno-stage { grid-template-columns: minmax(0, 1fr); justify-items: center; }
-  .u-anno-stage img { max-width: 220px; }
-  .u-callouts { display: grid; gap: 12px; width: 100%; margin-top: 20px; }
-  .u-callouts li { position: relative; left: 0; top: 0; padding-left: 30px; }
-  .u-callouts li::before { width: 18px; }
+.u-notes { margin: 22px 0 0; padding: 0; list-style: none; counter-reset: note; display: grid; gap: 10px; }
+.u-notes li {
+  counter-increment: note; position: relative; padding-left: 30px;
+  font-size: 14px; line-height: 1.5; color: var(--text);
 }
+.u-notes li::before { content: counter(note); position: absolute; left: 0; top: 1px; }
+.u-anno-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: center; }
+.u-anno-row .u-notes { margin-top: 0; }
 
 /* ---------- research board: interview notes on a dotted artboard ---------- */
 .u-board {
-  margin-bottom: 32px; padding: clamp(18px, 3vw, 30px); border-radius: 12px; border: 1px solid var(--border-subtle);
+  margin-bottom: 32px; padding: clamp(18px, 3vw, 30px); border-radius: 0; border: 1px solid var(--border-subtle);
   background: #F5F5F4 url("assets/uprio/research-dots.webp") center / cover;
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 2vw, 18px); align-items: start;
 }
@@ -677,22 +709,21 @@ html[data-theme="night"] {
 .u-board img:nth-child(3n + 2) { transform: rotate(0.8deg); }
 .u-board img:nth-child(3n) { transform: rotate(-0.4deg); }
 
-/* ---------- personas ---------- */
-.u-personas { display: grid; gap: 16px; }
+/* ---------- personas: three cards side by side ---------- */
+.u-personas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
 .u-persona {
-  display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 22px; align-items: start;
-  padding: 20px; border-radius: 12px; border: 1px solid var(--border-subtle); background: var(--surface-card);
+  padding: 20px 18px 22px; border-radius: 0; border: 1px solid var(--border-subtle); background: var(--surface-card);
   transition: background-color var(--theme-t) ease;
 }
-.u-persona > img { display: block; width: 100%; height: auto; }
-.u-case .u-persona h3 { font-family: var(--serif); font-size: 24px; font-weight: 400; letter-spacing: 0; margin: 2px 0 4px; color: var(--headline); }
-.cs-section .u-persona-meta { font-size: 13px; color: var(--text-3); }
-.u-persona blockquote { margin: 12px 0 14px; font-family: var(--serif); font-size: 16px; line-height: 1.5; color: var(--text); }
+.u-persona > img { display: block; width: 96px; height: auto; margin-bottom: 14px; }
+.u-case .u-persona h3 { font-family: var(--serif); font-size: 22px; font-weight: 400; letter-spacing: 0; margin: 0 0 4px; color: var(--headline); }
+.cs-section .u-persona-meta { font-size: 12px; line-height: 1.4; color: var(--text-3); }
+.u-persona blockquote { margin: 12px 0 14px; font-family: var(--serif); font-size: 14px; line-height: 1.5; color: var(--text); }
 .u-persona dl { display: grid; gap: 10px; margin: 0; }
-.u-persona dt { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); margin-bottom: 2px; }
-.u-persona dd { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-2); }
+.u-persona dt { font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); margin-bottom: 2px; }
+.u-persona dd { margin: 0; font-size: 13px; line-height: 1.5; color: var(--text-2); }
 
-/* ---------- behavioural science: principle to feature ---------- */
+/* ---------- literature review: principle to feature ---------- */
 .u-principles { display: grid; padding: 0; }
 .u-principles li {
   display: grid; grid-template-columns: minmax(0, 1.35fr) 28px minmax(0, 1fr); gap: 16px; align-items: center;
@@ -700,7 +731,7 @@ html[data-theme="night"] {
 }
 .u-principles li:last-child { border-bottom: 1px solid var(--hairline); }
 .u-principle p { font-size: 14px; line-height: 1.5; color: var(--text-2); }
-.u-arrow { font-size: 20px; color: var(--cursor); text-align: center; }
+.u-arrow { font-size: 20px; color: var(--accent); text-align: center; }
 .cs-section .u-feature { font-size: 17px; line-height: 1.4; letter-spacing: -0.01em; color: var(--text); }
 
 /* ---------- UI screens in a row, inside a showcase ---------- */
@@ -721,31 +752,34 @@ html[data-theme="night"] .u-demo video { box-shadow: 0 18px 40px rgba(0, 0, 0, 0
 .u-demo figcaption { max-width: 420px; margin-top: 24px; font-size: 14px; line-height: 1.5; text-align: center; color: var(--text-2); }
 .u-demo figcaption .u-label { margin-bottom: 6px; }
 
-/* ---------- outcomes ---------- */
-.u-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+/* ---------- outcome: awards, then metrics ---------- */
+.u-awards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 0; list-style: none; }
+.u-awards li {
+  padding: 20px 18px; border: 1px solid var(--border-subtle); border-left: 2px solid var(--accent);
+  background: var(--surface-card); transition: background-color var(--theme-t) ease;
+}
+.u-awards .u-label { color: var(--accent); margin-bottom: 6px; }
+.u-awards b { display: block; font-family: var(--serif); font-weight: 400; font-size: 19px; line-height: 1.35; color: var(--headline); }
+.u-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .u-metric {
-  padding: 20px 18px 18px; border-radius: 12px; border: 1px solid var(--border-subtle); background: var(--surface-card);
+  padding: 20px 18px 18px; border-radius: 0; border: 1px solid var(--border-subtle); background: var(--surface-card);
   transition: background-color var(--theme-t) ease;
 }
 .u-metric b { display: block; white-space: nowrap; font-weight: 400; font-size: clamp(24px, 2.4vw, 30px); line-height: 1.1; letter-spacing: -0.03em; color: var(--text); }
-.u-arrow-inline { color: var(--cursor); }
+.u-arrow-inline { color: var(--accent); }
 .u-metric > span { display: block; margin-top: 10px; font-size: 14px; line-height: 1.45; color: var(--text-2); }
 
-/* ---------- soft fade and blur as content rises under the top edge ---------- */
-body:has(.u-case)::before {
-  content: ""; position: fixed; top: 0; left: 0; right: 0; height: 96px; z-index: 40; pointer-events: none;
-  background: linear-gradient(to bottom, var(--bg) 0%, color-mix(in srgb, var(--bg) 70%, transparent) 45%, transparent 100%);
-  -webkit-backdrop-filter: blur(var(--veil-blur));
-  backdrop-filter: blur(var(--veil-blur));
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%);
-  transition: background var(--theme-t) ease;
-}
+/* ---------- reflection: two takeaways side by side ---------- */
+.u-takeaways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+.u-case .u-takeaways h3 { margin: 0 0 8px; font-size: 18px; }
+.u-takeaways p { font-size: 16px; }
 
 @media (max-width: 760px) {
   .u-showcase { padding: 28px 16px; }
+  .u-audit-grid, .u-anno-row, .u-awards, .u-takeaways { grid-template-columns: minmax(0, 1fr); }
+  .u-anno-row .u-notes { margin-top: 18px; }
   .u-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .u-persona { grid-template-columns: 88px minmax(0, 1fr); gap: 16px; padding: 16px; }
+  .u-personas { grid-template-columns: minmax(0, 1fr); }
   .u-principles li { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .u-arrow { text-align: left; transform: rotate(90deg); width: 20px; }
   .u-screens { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -753,3 +787,30 @@ body:has(.u-case)::before {
   .u-metrics { grid-template-columns: minmax(0, 1fr); }
   .u-demo video { max-height: 460px; }
 }
+
+/* ==========================================================================
+   About page
+   ========================================================================== */
+.about-page { padding: clamp(140px, 18vw, 200px) var(--gutter) clamp(96px, 12vw, 160px); }
+.about-bio { max-width: 680px; margin: 0 auto; }
+.about-bio h1 {
+  font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 5vw, 56px); line-height: 1.15;
+  letter-spacing: -0.01em; color: var(--headline); margin-bottom: 36px;
+}
+.about-bio p { font-size: 18px; line-height: 1.7; color: var(--text-2); }
+.about-bio p + p { margin-top: 22px; }
+.about-bio .about-close { margin-top: 40px; color: var(--text); }
+.about-email {
+  font: inherit; color: var(--text); text-decoration: underline; text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color 200ms ease;
+}
+.about-email:hover, .about-email:focus-visible, .about-email.is-copied { color: var(--accent); }
+.about-photos { max-width: 960px; margin: clamp(72px, 10vw, 120px) auto 0; }
+.about-grid { columns: 3; column-gap: 16px; }
+.about-photo {
+  break-inside: avoid; margin: 0 0 16px; padding: 10px;
+  background: #ECEBEA; border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 0;
+}
+.about-photo img { display: block; width: 100%; height: auto; border-radius: 0; }
+@media (max-width: 900px) { .about-grid { columns: 2; } }
+@media (max-width: 520px) { .about-grid { columns: 1; } }

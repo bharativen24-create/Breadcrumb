@@ -660,25 +660,29 @@
   /* ------------------------------------------------------------------------
      9. Copy email
      ------------------------------------------------------------------------ */
-  $$('.copy-email').forEach(function (btn) {
-    var label = $('.ce-label', btn), t;
-    btn.addEventListener('click', function () {
-      var email = btn.getAttribute('data-email');
-      var done = function () {
-        label.textContent = 'Copied ✓'; btn.classList.add('is-copied');
-        clearTimeout(t);
-        t = setTimeout(function () { label.textContent = 'Email'; btn.classList.remove('is-copied'); }, 1800);
-      };
-      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(email).then(done, fallback);
-      else fallback();
-      function fallback() {
-        var ta = document.createElement('textarea');
-        ta.value = email; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
-        document.body.appendChild(ta); ta.select();
-        try { document.execCommand('copy'); } catch (e) {}
-        document.body.removeChild(ta); done();
-      }
-    });
+  // One delegated listener, so buttons inside text that the reveal animation
+  // re-wraps (the About page email) keep working.
+  var copyTimers = new WeakMap();
+  document.addEventListener('click', function (e) {
+    var btn = e.target instanceof Element && e.target.closest('.copy-email');
+    if (!btn) return;
+    var label = $('.ce-label', btn);
+    if (!btn.hasAttribute('data-label')) btn.setAttribute('data-label', label.textContent);   // "Email" in the footer, the address on the About page
+    var email = btn.getAttribute('data-email');
+    var done = function () {
+      label.textContent = 'Copied ✓'; btn.classList.add('is-copied');
+      clearTimeout(copyTimers.get(btn));
+      copyTimers.set(btn, setTimeout(function () { label.textContent = btn.getAttribute('data-label'); btn.classList.remove('is-copied'); }, 1800));
+    };
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = email; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (err) {}
+      document.body.removeChild(ta); done();
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(email).then(done, fallback);
+    else fallback();
   });
 
   /* ------------------------------------------------------------------------
