@@ -1115,3 +1115,19 @@ html[data-theme="night"] .n-phone-video { filter: drop-shadow(0 0 0.6px rgba(255
 .n-next b { display: block; margin-top: 14px; font-weight: 500; font-size: 16px; color: var(--text); }
 .n-next li p { margin-top: 6px; color: var(--text-2); }
 @media (max-width: 760px) { .n-next { grid-template-columns: 1fr; } }
+
+/* insights: white cards like the original board, given extra width so they read shorter */
+.n-case { --n-card: #FFFFFF; --n-card-line: rgba(0, 0, 0, 0.06); --n-card-rule: #E9E9EC; }
+html[data-theme="night"] .n-case { --n-card: #1C1C25; --n-card-line: rgba(255, 255, 255, 0.07); --n-card-rule: rgba(255, 255, 255, 0.08); }
+.n-col, .n-col-a, .n-col-b, .n-col-c { background: var(--n-card); border-color: var(--n-card-line); box-shadow: 0 1px 2px rgba(20, 30, 40, 0.04), 0 8px 20px rgba(20, 30, 40, 0.05); }
+html[data-theme="night"] .n-col { box-shadow: none; }
+.n-col-a h4, .n-col-b h4, .n-col-c h4 { color: var(--n-teal); }
+.n-col-a li, .n-col-b li { border-color: var(--n-card-rule); }
+.n-col h4 { padding: 18px 22px 14px; }
+.n-col li { padding: 14px 22px 16px; }
+.n-col-c p { padding: 0 22px 22px; }
+.n-flow { grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1.4fr) 40px minmax(0, 1fr); }
+.n-arrow { justify-self: center; }
+@media (min-width: 1240px) { .u-case .cs-section > .n-flowfig { width: calc(100% + 200px); max-width: none; margin-left: -60px; padding: 44px 36px; } }
+@media (min-width: 1400px) { .u-case .cs-section > .n-flowfig { width: calc(100% + 280px); margin-left: -80px; } }
+@media (max-width: 760px) { .n-flow { grid-template-columns: 1fr; } }
