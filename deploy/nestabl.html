@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nestabl · Bharati Venkatesan</title>
-  <meta name="description" content="Nestabl case study. A fintech app that helps people reach big goals sooner through rotating savings pools.">
+  <meta name="description" content="Nestabl case study. A rotating savings app that helps people reach big goals sooner by saving together in pools, designed end to end as a freelance UI/UX designer.">
   <meta name="theme-color" content="#FAFAF9">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23E05A2B'/%3E%3Ctext x='16' y='21' font-family='Helvetica,Arial' font-size='13' font-weight='700' text-anchor='middle' fill='white'%3EBV%3C/text%3E%3C/svg%3E">
   <script>
@@ -60,90 +60,181 @@
         </button>
 
   <main id="main">
-    <header class="cs-hero">
-      <h1 class="cs-title" data-reveal>Nestabl</h1>
-      <p class="cs-summary" data-reveal>Helping people reach big goals sooner through rotating savings, by turning a community tradition into a simple, trustworthy app.</p>
-      <dl class="cs-meta">
-        <div><dt>Role</dt><dd>Product Designer<br>Freelance</dd></div>
-        <div><dt>Timeline</dt><dd>2022 to 2024<br>Shipped</dd></div>
-        <div><dt>Scope</dt><dd>Mobile app, web app, onboarding, brand visuals</dd></div>
-        <div><dt>Platform</dt><dd>iOS, Android, web</dd></div>
-      </dl>
-    </header>
-
-    <div class="cs-cover">
-      <div class="thumb">
-            <img src="assets/Case%20study%20thumbnails/Nestabl_Thumbnail.png" alt="Nestabl home screen showing savings pools" width="1950" height="1320">
-          </div>
-    </div>
-
     <div class="cs-body">
       <nav class="toc" aria-label="On this page">
         <div class="toc-inner">
-          <p class="toc-label">On this page</p>
           <ol>
           <li><a href="#overview">Overview</a></li>
-          <li><a href="#problem">The problem</a></li>
-          <li><a href="#flows">Mapping the product</a></li>
-          <li><a href="#onboarding">Onboarding explorations</a></li>
-          <li><a href="#home">Home and pools</a></li>
-          <li><a href="#learnings">What I learned</a></li>
+          <li><a href="#brief">The brief</a></li>
+          <li><a href="#problem">Problem</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#insights">Insights</a></li>
+          <li><a href="#journey">Journey</a></li>
+          <li><a href="#wireframes">Wireframes</a></li>
+          <li><a href="#final">Final designs</a></li>
           </ol>
         </div>
       </nav>
-      <article class="cs-content" id="content">
+      <article class="cs-content u-case n-case" id="content">
+        <header class="u-intro">
+          <div class="thumb u-intro-thumb">
+            <img src="assets/Case%20study%20thumbnails/Nestabl_Thumbnail.png" alt="Nestabl home screen showing savings pools" width="1950" height="1320">
+          </div>
+          <h1 class="cs-title" data-reveal>Nestabl</h1>
+          <p class="cs-summary" data-reveal>Helping people reach big goals sooner through rotating savings.</p>
+          <dl class="cs-meta n-meta">
+            <div><dt>Team</dt><dd>Abhishek Shankhdhar, Client Partner</dd></div>
+            <div><dt>Timeline</dt><dd>Nov 2023 – Feb 2024</dd></div>
+            <div><dt>Role</dt><dd>Freelance UI/UX Designer</dd></div>
+          </dl>
+          <hr class="u-intro-rule">
+        </header>
+
         <section class="cs-section" id="overview" aria-labelledby="overview-h">
           <h2 id="overview-h" data-reveal>Overview</h2>
-          <p class="lead" data-reveal>Nestabl is a social fintech platform built around rotating savings, often called a ROSCA. A small group of people put money into a shared pool every month, and each month one member receives the whole pot. It is a tradition many communities already trust, and Nestabl brings it into an app.</p>
-          <p data-reveal>Nestabl was my first freelance project. I designed the mobile and web experience, working closely with the founding team as the product took shape.</p>
+          <p data-reveal>Nestabl is built on rotating savings, known as ROSCA (Rotating Savings and Credit Association), where all members of a group, called a pool, pay into a shared pot every month and each of them take turns receiving it. This helps each person reach their own goal sooner.</p>
+          <p data-reveal>I designed the product end to end, from understanding the requirement and conducting research to mapping the user journey, wireframing and designing the final screens. With no real users to test with, I grounded every decision in market research and what people were already saying about similar apps. The client signed off on the final designs.</p>
+          <div class="u-showcase u-screens n-hero">
+            <figure><img src="assets/nestabl/ui-onboarding.webp" alt="Onboarding screen reading Save Smarter, build a shared savings pot with your circle, one contribution at a time, with a Get Started button" width="552" height="1200" loading="lazy" decoding="async"></figure>
+            <figure><img src="assets/nestabl/ui-home.webp" alt="Home screen with the Genesis GV80 Fund goal at 44,360 dollars saved, total contributions, active pools and My Pools" width="552" height="1200" loading="lazy" decoding="async"></figure>
+          </div>
+        </section>
+
+        <section class="cs-section" id="brief" aria-labelledby="brief-h">
+          <h2 id="brief-h" data-reveal>Understanding what the client wanted</h2>
+          <p data-reveal>The client wanted a community app for rotating savings, for young people and adults who struggle to save alone, even with people they don’t know. The idea made sense, but I couldn’t see why anyone would trust a pool with strangers. So I studied how rotating savings works, compared other apps and read what their users were saying.</p>
+
+          <div class="n-split">
+            <figure class="u-showcase n-pool-fig">
+              <img class="n-paper" src="assets/nestabl/how-a-pool-works.webp" alt="Ten members each paying 100 dollars into a 1,000 dollar pot, which goes to one member this month" width="744" height="760" loading="lazy" decoding="async">
+            </figure>
+            <div class="n-split-text">
+              <h3 data-reveal>How a pool works</h3>
+              <p data-reveal>A pool is a group of people who each pay a fixed amount every month. Each month, one member receives the full pot, until everyone has had a turn.</p>
+              <h3 data-reveal>Sponsored pools</h3>
+              <p data-reveal>Brands can also create sponsored pools for their products. Members pay monthly, and each month one of them gets the product, sooner and without paying interest.</p>
+            </div>
+          </div>
+
+          <h3 data-reveal>What the client asked for</h3>
+          <ol class="n-reqs">
+            <li><span class="n-num">01</span><p>People should be able to form pools with their close ones but also not have to depend on someone familiar to be able to start saving up</p></li>
+            <li><span class="n-num">02</span><p>User friendly app designs that also look modern</p></li>
+            <li><span class="n-num">03</span><p>More community feel, not like a banking app</p></li>
+          </ol>
         </section>
 
         <section class="cs-section" id="problem" aria-labelledby="problem-h">
-          <h2 id="problem-h" data-reveal>The problem</h2>
-          <p data-reveal>Saving up for something big, like a car or a home deposit, can take years alone. Rotating savings make those goals reachable sooner, but running a pool informally depends on spreadsheets, group chats and a lot of trust.</p>
-          <ul class="cs-list">
-            <li>Joining a pool had to feel safe, with identity checks and bank linking that never felt intimidating</li>
-            <li>Members needed to always know how much they had put in, who gets paid next and when</li>
-            <li>The idea itself was new to many users, so the app had to explain it without a wall of text</li>
-          </ul>
+          <h2 id="problem-h" data-reveal>Framing the problem</h2>
+          <p data-reveal>The client came with a requirement, not a problem. Underneath all three asks sat one question the product had to answer before anything else.</p>
+          <blockquote class="pullquote" data-reveal>How might we get people to trust a pool of strangers with their money, and keep paying every month until everyone has had a turn?</blockquote>
+          <p data-reveal>A modern interface and a community feel would only matter once that trust was in place. So before designing a single screen, I wrote down the questions I needed answered.</p>
+          <ol class="n-questions">
+            <li><span>Why would anyone trust a pool with strangers?</span></li>
+            <li><span>Do people like using them or struggle with them?</span></li>
+            <li><span>How do people save together today?</span></li>
+          </ol>
         </section>
 
-        <section class="cs-section" id="flows" aria-labelledby="flows-h">
-          <h2 id="flows-h" data-reveal>Mapping the product</h2>
-          <p data-reveal>I started by scoping every journey a member goes through. The core user experience came to around 29 screens, from a first look at the concept to receiving a payout.</p>
-          <div class="stats">
-            <div class="stat"><b>29</b><span>screens in the core user journey</span></div>
-            <div class="stat"><b>3</b><span>core flows. Onboard, create a pool, contribute and get paid</span></div>
+        <section class="cs-section" id="research" aria-labelledby="research-h">
+          <h2 id="research-h" data-reveal>Competitors in the same domain</h2>
+          <p data-reveal>I compared six group savings apps on who they serve, how they build trust and where they fall short. Most only work if you already have a group, usually within one community.</p>
+          <figure class="u-showcase a-wide n-board">
+            <div class="a-scroll"><div class="a-stage n-board-stage" style="aspect-ratio:1100/770">
+              <img class="n-sticky" src="assets/nestabl/sticky-woveo.webp" alt="Woveo, Canada. For newcomers building a credit history. Trusted since you make groups with people you already know, plus credit reporting. No way to find a group if you don’t have one." style="left:1.818%;top:2.597%;width:30.909%" loading="lazy" decoding="async">
+              <img class="n-sticky" src="assets/nestabl/sticky-ajopro.webp" alt="AjoPro, Canada. For immigrant communities. Trusted since a rating from past payments decides your turn. Built around one community, not a wide audience." style="left:34.545%;top:1.558%;width:30.909%" loading="lazy" decoding="async">
+              <img class="n-sticky" src="assets/nestabl/sticky-moneyfellows.webp" alt="Moneyfellows, Egypt. For people who need money early. Matches strangers using credit data. Users complain about late payouts and rising fees." style="left:67.273%;top:2.597%;width:30.909%" loading="lazy" decoding="async">
+              <img class="n-sticky" src="assets/nestabl/sticky-joola.webp" alt="Joola, USA. For only friends and family. They build trust through automatic payments, so no one chases anyone. You need a group already, and every payout has a fee." style="left:1.818%;top:52.468%;width:30.909%" loading="lazy" decoding="async">
+              <img class="n-sticky" src="assets/nestabl/sticky-stepladder.webp" alt="StepLadder, UK. For renters saving for a first home. You can’t save for anything else other than for a home." style="left:33.273%;top:52.468%;width:30.909%" loading="lazy" decoding="async">
+              <img class="n-sticky" src="assets/nestabl/sticky-esusu.webp" alt="Esusu, USA. It started as a group savings app inspired by traditional savings circles. Now it reports rent payments to credit bureaus to build renters’ credit." style="left:68.364%;top:52.468%;width:30.909%" loading="lazy" decoding="async">
+              <img class="n-finding" src="assets/nestabl/finding-woveo.webp" alt="Finding. Woveo and Joola needed the user to already have a circle like friends and family." style="left:18.636%;top:40.260%;width:23.818%" loading="lazy" decoding="async">
+              <img class="n-finding" src="assets/nestabl/finding-moneyfellows.webp" alt="Finding. The only one matching strangers, but fees and late payouts break user trust." style="left:48.182%;top:33.117%;width:28.455%" loading="lazy" decoding="async">
+              <img class="n-finding" src="assets/nestabl/finding-esusu.webp" alt="Finding. Saving alone wasn’t enough to keep users." style="left:47.182%;top:77.143%;width:22.455%" loading="lazy" decoding="async">
+            </div></div>
+          </figure>
+        </section>
+
+        <section class="cs-section" id="insights" aria-labelledby="insights-h">
+          <h2 id="insights-h" data-reveal>What my research showed me</h2>
+          <p data-reveal>I read App Store and Play Store reviews of these apps, along with Reddit discussions, and looked at why people felt the way they did. Each frustration traces back to how people decide to trust something. Together, they showed me what Nestabl had to get right.</p>
+          <figure class="u-showcase a-wide n-flowfig">
+            <div class="n-flow">
+              <div class="n-col n-col-a">
+                <h4>Other apps</h4>
+                <ul>
+                  <li>Most apps need you to already have a group.</li>
+                  <li>The ones that match strangers lean on rules, not trust.</li>
+                  <li>Money alone doesn’t keep people saving. Clear goals and a sense of community do.</li>
+                </ul>
+              </div>
+              <svg class="n-arrow" viewBox="0 0 40 24" aria-hidden="true"><circle cx="4" cy="12" r="3"/><path d="M7 12H33"/><path d="M27 6L34 12L27 18"/></svg>
+              <div class="n-col n-col-b">
+                <h4>User struggles and reasons</h4>
+                <ul>
+                  <li><p>Not knowing when they’ll get paid.</p><p><b class="n-chip">Uncertainty aversion</b> people avoid choices when they can’t see the outcome</p></li>
+                  <li><p>Worrying about who’s in the pool and whether they’ll pay.</p><p><b class="n-chip">Social proof</b> people trust a group when they can see who’s in and that others are paying</p></li>
+                  <li><p>Many people loved how the app encourages them to keep saving.</p><p><b class="n-chip">Goal gradient effect</b> people push harder as they see themselves getting closer</p></li>
+                </ul>
+              </div>
+              <svg class="n-arrow" viewBox="0 0 40 24" aria-hidden="true"><circle cx="4" cy="12" r="3"/><path d="M7 12H33"/><path d="M27 6L34 12L27 18"/></svg>
+              <div class="n-col n-col-c">
+                <h4>Conclusion</h4>
+                <p>Saving alone takes discipline, and a fixed monthly pool helps people stick to it. People will do this with strangers if trust is built in, so Nestabl had to show every rule before anyone joins, verify every member, and keep each person’s goal in view.</p>
+              </div>
+            </div>
+          </figure>
+        </section>
+
+        <section class="cs-section" id="journey" aria-labelledby="journey-h">
+          <h2 id="journey-h" data-reveal>Mapping the journey</h2>
+          <p data-reveal>Each rule shows up as a step in the journey. People verify who they are before anything else, see every rule before joining, and if a pool doesn’t fill within 24 hours it dissolves, so no one’s money is left waiting.</p>
+          <figure class="u-showcase a-wide n-journey">
+            <div class="a-scroll n-journey-scroll"><img class="n-paper" src="assets/nestabl/user-journey.webp" alt="User journey from the splash screen through sign up, identity verification and Home, then creating a pool by choosing the type, setting the amount, members and start date, adding a thumbnail and previewing it, or joining one by browsing pools and seeing the amount, payout schedule and members. If everyone joins within 24 hours the pool starts, members pay in every month and receive the total on their turn until the pool is complete, otherwise it dissolves and no money moves." width="2605" height="1312" loading="lazy" decoding="async"></div>
+            <figcaption class="n-hint">Scroll sideways to follow the full journey</figcaption>
+          </figure>
+        </section>
+
+        <section class="cs-section" id="wireframes" aria-labelledby="wireframes-h">
+          <h2 id="wireframes-h" data-reveal>Sketching the key screens</h2>
+          <p data-reveal>I sketched the key screens of the journey, creating or joining a pool, the pool page, and where people track their progress and payments.</p>
+          <div class="u-showcase a-wide n-sketches">
+            <figure style="--w:130"><figcaption class="n-label">Home</figcaption><img src="assets/nestabl/wf-home.webp" alt="Home sketch with a progress card, two stat cards and My Pools" loading="lazy" decoding="async"></figure>
+            <figure style="--w:174"><figcaption class="n-label">Select pool type</figcaption><img src="assets/nestabl/wf-select-type.webp" alt="Bottom tray pop up over an overlay with private, public and sponsored pool options and Add members" loading="lazy" decoding="async"></figure>
+            <figure style="--w:121"><figcaption class="n-label">Create a pool</figcaption><img src="assets/nestabl/wf-create-form.webp" alt="Create pool form with private pool, number of members, pool name, about your pool and how much do you want to save" loading="lazy" decoding="async"></figure>
+            <figure style="--w:232"><figcaption class="n-label">Create a pool</figcaption><img src="assets/nestabl/wf-pool-page.webp" alt="Pool page with the thumbnail photo uploaded during pool creation and a pool schedule that shows whose turn it is" loading="lazy" decoding="async"></figure>
+            <figure style="--w:148"><figcaption class="n-label">View all pools</figcaption><img src="assets/nestabl/wf-view-pools.webp" alt="View all pools with search, joined pools, my pools, completed pools, sponsored pools and public pools" loading="lazy" decoding="async"></figure>
+            <figure style="--w:203"><figcaption class="n-label">Wallet</figcaption><img src="assets/nestabl/wf-wallet.webp" alt="Wallet with a summary of how much is saved from multiple pools, settings, transfer money and all transactions" loading="lazy" decoding="async"></figure>
           </div>
-          <ul class="cs-list">
-            <li>Splash and introductory screens that explain how rotating savings work</li>
-            <li>Sign up, login and password recovery</li>
-            <li>Identity verification and bank account linking</li>
-            <li>Home, with contributions and pools at a glance</li>
-            <li>Creating a pool, choosing members and chatting with the group</li>
-            <li>Sponsored pools, where a brand sets up a pool for a specific product</li>
-          </ul>
         </section>
 
-        <section class="cs-section" id="onboarding" aria-labelledby="onboarding-h">
-          <h2 id="onboarding-h" data-reveal>Onboarding explorations</h2>
-          <p data-reveal>Because the concept was unfamiliar, onboarding carried a lot of weight. I explored two directions for the team to compare.</p>
-          <div class="versions">
-            <div class="version"><span>Approach 1</span><div><h4>Real people, full screen</h4><p>Natural photography covering the whole screen, to make the idea of saving together feel human and familiar.</p></div></div>
-            <div class="version"><span>Approach 2</span><div><h4>Illustration and words</h4><p>Vector illustrations that represent the idea of the product, paired with UX writing that carries the brand voice, like “Together we build a strong nest”.</p></div></div>
+        <section class="cs-section" id="final" aria-labelledby="final-h">
+          <h2 id="final-h" data-reveal>Final UI designs</h2>
+
+          <div class="a-part" data-reveal><span class="a-part-num">01</span><span class="a-part-label">Starting a pool</span></div>
+          <h3 class="a-part-h" data-reveal>Creating a pool</h3>
+          <p data-reveal>Home lets you view your progress and pool contributions at all times. The user can choose whether to create a private or public pool, and before anything goes live, a preview shows the monthly contribution, the payout, the dates and how many members it needs.</p>
+          <div class="n-proto">
+            <figure class="u-showcase n-proto-video">
+              <video class="n-phone-video" src="assets/nestabl/nestabl-create-pool.mp4" poster="assets/nestabl/create-pool-poster.jpg" width="640" height="1392" autoplay loop muted playsinline preload="metadata" aria-label="Prototype of creating a pool. On Home the plus button is tapped, a tray opens and Private is selected, then the number of members, pool name, description, goal amount and start date are typed in one by one, and Continue opens a preview of the new pool."></video>
+            </figure>
+            <ol class="n-steps" data-cues="0,1.9,4.35,13.95">
+              <li><span class="n-num">01</span><div><b>Start from Home</b><p>Progress and pool contributions stay in view, and the plus button starts a new pool.</p></div></li>
+              <li><span class="n-num">02</span><div><b>Choose the type first</b><p>Private or public is picked before anything else, so the rules are set before anyone joins.</p></div></li>
+              <li><span class="n-num">03</span><div><b>Fill in the details</b><p>Members, name, description, goal amount and start date, with the pool type locked in.</p></div></li>
+              <li><span class="n-num">04</span><div><b>Preview before it goes live</b><p>The monthly contribution, payout, dates and members needed are all shown up front.</p></div></li>
+            </ol>
           </div>
-        </section>
 
-        <section class="cs-section" id="home" aria-labelledby="home-h">
-          <h2 id="home-h" data-reveal>Home and pools</h2>
-          <p data-reveal>The home screen brings together what members care about most, their total contributions, the pools they are part of and the progress of each one. I designed a personalised version for onboarded users that uses the brand’s mascots, illustrations and colours, so their experience feels different from someone just browsing.</p>
-          <p data-reveal>For the pools section I reworked the first fold of the pools page around clear pool categories, optimised the card for each category, and explored an alternative way of listing pools so people could compare them quickly.</p>
-        </section>
-
-        <section class="cs-section" id="learnings" aria-labelledby="learnings-h">
-          <h2 id="learnings-h" data-reveal>What I learned</h2>
-          <p data-reveal>Nestabl taught me to take the lead, to communicate my ideas with clarity and to present my work with confidence. As a first project it came with the mistakes you make the first time around, and sitting with them, asking what went wrong and fixing it, shaped how I work today.</p>
-          <p data-reveal>Those lessons in ownership and accountability are what eventually opened the door to my first design internship.</p>
+          <div class="a-part a-part-break" data-reveal><span class="a-part-num">02</span><span class="a-part-label">Inside a pool</span></div>
+          <h3 class="a-part-h" data-reveal>Saving together, every month</h3>
+          <p data-reveal>Inside a pool, the story behind it, the members and the full payout schedule are always one scroll away, so everyone knows when their turn comes. The wallet tracks every payment and payout, and pool chat keeps members engaged in conversations.</p>
+          <div class="u-showcase u-screens a-wide n-screens-5">
+            <figure><img src="assets/nestabl/ui-pool-chat.webp" alt="Pool chat for Saving for University with members cheering each other on" width="552" height="1200" loading="lazy" decoding="async"><figcaption>Pool chat</figcaption></figure>
+            <figure><img src="assets/nestabl/ui-pool-page.webp" alt="Pool page with a full screen photo, the pool story, start date and how much you receive" width="552" height="1200" loading="lazy" decoding="async"><figcaption>Pool page</figcaption></figure>
+            <figure><img src="assets/nestabl/ui-payout-schedule.webp" alt="Contributions and payout schedule showing the month you get paid and the months you pay, with sponsored pools below" width="552" height="1200" loading="lazy" decoding="async"><figcaption>Payout schedule</figcaption></figure>
+            <figure><img src="assets/nestabl/ui-choose-pay.webp" alt="Select card tray with a Mastercard set as default, a Visa card and a Pay button" width="552" height="1200" loading="lazy" decoding="async"><figcaption>Choose how to pay</figcaption></figure>
+            <figure><img src="assets/nestabl/ui-wallet.webp" alt="Wallet with a Nestabl card showing total savings, payment settings, transfer and pool transactions" width="552" height="1200" loading="lazy" decoding="async"><figcaption>Wallet</figcaption></figure>
+          </div>
         </section>
       </article>
     </div>
@@ -151,6 +242,21 @@
     <nav class="cs-next" aria-label="Next case study">
       <a href="uprio.html"><span><small>Next case study</small><strong>UPRIO</strong></span><span class="arrow" aria-hidden="true">&rarr;</span></a>
     </nav>
+
+    <script>
+      (function () {
+        var v = document.querySelector('.n-phone-video'), list = document.querySelector('.n-steps');
+        if (!v || !list) return;
+        var cues = list.getAttribute('data-cues').split(',').map(Number), items = list.querySelectorAll('li'), cur = -1;
+        list.classList.add('is-synced');
+        function tick() {
+          var t = v.currentTime, i = 0;
+          for (var k = 0; k < cues.length; k++) if (t >= cues[k]) i = k;
+          if (i !== cur) { cur = i; items.forEach(function (li, k) { li.classList.toggle('is-on', k === i); }); }
+        }
+        v.addEventListener('timeupdate', tick); tick();
+      })();
+    </script>
   </main>
 
   <footer class="site-footer">
