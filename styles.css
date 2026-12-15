@@ -1111,3 +1111,7 @@ html[data-theme="night"] .n-phone-video { filter: drop-shadow(0 0 0.6px rgba(255
 .n-steps.is-synced li.is-on { opacity: 1; }
 .n-steps li.is-on b { color: var(--n-teal); }
 @media (prefers-reduced-motion: reduce) { .n-steps.is-synced li { opacity: 1; } }
+.n-next { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 32px; }
+.n-next b { display: block; margin-top: 14px; font-weight: 500; font-size: 16px; color: var(--text); }
+.n-next li p { margin-top: 6px; color: var(--text-2); }
+@media (max-width: 760px) { .n-next { grid-template-columns: 1fr; } }
