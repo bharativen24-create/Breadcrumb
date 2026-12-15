@@ -541,8 +541,8 @@ html[data-theme="night"] .cs-back:hover, html[data-theme="night"] .cs-back:focus
 }
 .cs-next small { font-size: 13px; color: var(--text-3); display: block; margin-bottom: 6px; }
 .cs-next strong { font-family: var(--serif); font-size: clamp(28px, 4vw, 48px); font-weight: 400; line-height: 1.1; color: var(--headline); }
-.cs-next .arrow { font-size: clamp(24px, 3vw, 40px); transition: transform 400ms var(--ease-out); }
-.cs-next a:hover .arrow { transform: translateX(8px); }
+.cs-next .arrow { font-size: clamp(24px, 3vw, 40px); transition: transform 400ms var(--ease-out), color 200ms ease; }
+.cs-next a:hover .arrow, .cs-next a:focus-visible .arrow { transform: translateX(8px); color: var(--toc-purple); }
 
 @media (max-width: 900px) {
   .cs-body { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 24px; }
@@ -575,7 +575,7 @@ html[data-theme="night"] .cs-back:hover, html[data-theme="night"] .cs-back:focus
    are unchanged). Everything uses the site's own tokens, so day and night work.
    ========================================================================== */
 :root {
-  --surface-card: #E6EAEB;
+  --surface-card: #EFEFEF;
   --border-subtle: rgba(0, 0, 0, 0.06);
   --veil-blur: 6px;
 }
@@ -735,7 +735,7 @@ html[data-theme="night"] { --pin-bg: #59606A; --pin-ink: #F4F4F6; --pin-line: #6
    the text column to fit five notes a row without growing taller. */
 .u-board {
   margin-bottom: 32px; padding: 28px; border-radius: 0; border: 1px solid var(--border-subtle);
-  background: #F5F5F5 radial-gradient(circle, #C4C4C4 0.9px, transparent 1.25px) 5px 5px / 10px 10px;
+  background: #F5F5F5 radial-gradient(circle, #DADADA 0.9px, transparent 1.25px) 5px 5px / 10px 10px;
   display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px 14px; align-items: start;
 }
 @media (min-width: 1240px) {
@@ -817,7 +817,7 @@ html[data-theme="night"] .u-demo video { box-shadow: 0 18px 40px rgba(0, 0, 0, 0
 }
 @media (max-width: 760px) {
   .u-showcase { padding: 28px 16px; }
-  .u-audit-row, .u-awards, .u-persona-grid { grid-template-columns: minmax(0, 1fr); }
+  .u-audit-row, .u-persona-grid { grid-template-columns: minmax(0, 1fr); }
   .u-audit-row { gap: 20px; }
   .u-persona-head { grid-template-columns: 80px minmax(0, 1fr); gap: 16px; }
   .u-persona { padding: 18px; }
@@ -856,3 +856,27 @@ html[data-theme="night"] .u-demo video { box-shadow: 0 18px 40px rgba(0, 0, 0, 0
 .about-photo img { display: block; width: 100%; height: auto; border-radius: 0; }
 @media (max-width: 900px) { .about-grid { columns: 2; } }
 @media (max-width: 520px) { .about-grid { columns: 1; } }
+
+/* ---- UPRIO round 6: serif subheads, personas, outcome colours, award, nav cursor ---- */
+:root { --persona-bg: #FFFFFF; --up-bg: #DFF6E4; --up-ink: #085619; --award-bg: #EDD3FF; }
+html[data-theme="night"] { --persona-bg: #1B1B24; --up-bg: #12271A; --up-ink: #8BE0A2; --award-bg: #2C2140; }
+.u-case .cs-section h3:not(.u-persona h3) { font-family: var(--serif); font-weight: 400; letter-spacing: -0.01em; color: var(--headline); }
+.u-persona { background: var(--persona-bg); }
+.cs-section .u-persona-meta { color: var(--text); }
+.u-persona blockquote {
+  margin: 22px 0; padding: 0; border-left: 0;
+  font-family: var(--sans); font-size: 15px; line-height: 1.6; color: var(--text);
+}
+.u-persona blockquote::before {
+  content: "\201D"; display: block; height: 26px; margin-bottom: 4px;
+  font-family: var(--serif); font-weight: 700; font-size: 52px; line-height: 1; color: var(--toc-purple);
+}
+.u-metric { background: var(--up-bg); }
+.u-metric .u-up, .u-metric .u-arrow-inline { color: var(--up-ink); }
+.u-award {
+  margin-top: 16px; padding: 22px 20px; border: 1px solid var(--border-subtle); border-radius: 0;
+  background: var(--award-bg); transition: background-color var(--theme-t) ease;
+}
+.u-award .u-label { margin-bottom: 6px; color: var(--text-2); }
+.u-award b { display: block; font-family: var(--serif); font-weight: 400; font-size: 19px; line-height: 1.35; color: var(--headline); }
+.cursor.is-nav .cursor-dot { width: 13px; height: 13px; }

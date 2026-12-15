@@ -263,7 +263,7 @@
     var TEXT = 'p, h1, h2, h3, h4, li, dd, dt, blockquote, figcaption, small, strong';
     var setState = function (s) {
       if (s === state) return;
-      cursor.classList.remove('is-text', 'is-link', 'is-project');
+      cursor.classList.remove('is-text', 'is-link', 'is-project', 'is-nav');
       if (s) cursor.classList.add('is-' + s);
       state = s;
     };
@@ -366,6 +366,19 @@
       if (!(t instanceof Element)) return setState('');
       scheduleInk(t, e.clientX, e.clientY);
       if (t.closest('[data-cursor="project"]')) setState('project');
+      else if (t.closest('.toc a')) setState('nav');
+      else if (t.closest(CLICKABLE)) setState('link');
+      else if (t.closest(TEXT)) setState('text');
+      else setState('');
+    }, { passive: true });
+    var lastP = null;
+    window.addEventListener('pointermove', function (e) { lastP = [e.clientX, e.clientY]; }, { passive: true });
+    window.addEventListener('scroll', function () {
+      if (!lastP) return;
+      var t = document.elementFromPoint(lastP[0], lastP[1]);
+      if (!t) return;
+      if (t.closest('[data-cursor="project"]')) setState('project');
+      else if (t.closest('.toc a')) setState('nav');
       else if (t.closest(CLICKABLE)) setState('link');
       else if (t.closest(TEXT)) setState('text');
       else setState('');
