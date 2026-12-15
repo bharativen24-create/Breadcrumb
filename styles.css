@@ -1128,6 +1128,23 @@ html[data-theme="night"] .n-col { box-shadow: none; }
 .n-col-c p { padding: 0 22px 22px; }
 .n-flow { grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1.4fr) 40px minmax(0, 1fr); }
 .n-arrow { justify-self: center; }
-@media (min-width: 1240px) { .u-case .cs-section > .n-flowfig { width: calc(100% + 200px); max-width: none; margin-left: -60px; padding: 44px 36px; } }
-@media (min-width: 1400px) { .u-case .cs-section > .n-flowfig { width: calc(100% + 280px); margin-left: -80px; } }
 @media (max-width: 760px) { .n-flow { grid-template-columns: 1fr; } }
+
+/* journey fits its container whole; insights cards compact enough to sit inside the text column */
+.n-journey { padding: 24px; }
+.n-journey-scroll img { width: 100%; max-width: 100%; }
+.n-flowfig { padding: 28px 20px; }
+.n-flow { grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1.3fr) 26px minmax(0, 1fr); }
+.n-arrow { width: 22px; height: 16px; }
+.n-col { border-radius: 10px; }
+.n-col h4 { padding: 12px 14px 10px; font-size: 10px; letter-spacing: 0.07em; }
+.n-col li { padding: 10px 14px 11px; font-size: 12.5px; line-height: 1.45; }
+.n-col li p + p { margin-top: 6px; }
+.n-chip { font-size: 11.5px; padding: 0 7px 1px; margin-right: 3px; }
+.n-col-c p { padding: 0 14px 14px; font-size: 13px; line-height: 1.55; }
+@media (max-width: 760px) {
+  .n-flowfig { padding: 24px 16px; }
+  .n-col li { font-size: 14px; } .n-col-c p { font-size: 15px; } .n-col h4 { font-size: 11px; }
+  .n-arrow { width: 28px; height: 20px; }
+}
+.n-journey-scroll a { display: block; cursor: zoom-in; }
