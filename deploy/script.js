@@ -650,11 +650,28 @@
         list.scrollTo({ left: a.offsetLeft - list.offsetLeft - 20, behavior: reduceMotion ? 'auto' : 'smooth' });
       }
     };
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
-    }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
-    $$('.cs-section').forEach(function (s) { io.observe(s); });
-    setActive($$('.cs-section')[0] && $$('.cs-section')[0].id);
+    // The current section is the last one whose top has passed a line 35% down
+    // the viewport (the last section once the page bottom is reached). It is
+    // recomputed on every scroll frame, so a short section or a fast scroll can
+    // never be skipped; the IntersectionObserver also re-checks when sections
+    // move in or out of view (images loading, resizes).
+    var sections = $$('.cs-section').filter(function (s) { return map[s.id]; });
+    var current = null, queued = false;
+    var update = function () {
+      queued = false;
+      if (!sections.length) return;
+      var line = window.innerHeight * 0.35, pick = sections[0];
+      sections.forEach(function (s) { if (s.getBoundingClientRect().top <= line) pick = s; });
+      var doc = document.documentElement;
+      if (window.innerHeight + window.scrollY >= doc.scrollHeight - 2) pick = sections[sections.length - 1];
+      if (pick.id !== current) { current = pick.id; setActive(current); }
+    };
+    var queue = function () { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    var io = new IntersectionObserver(queue, { threshold: [0, 0.25, 0.5, 0.75, 1] });
+    sections.forEach(function (s) { io.observe(s); });
+    update();
   }
 
   /* ------------------------------------------------------------------------

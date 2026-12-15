@@ -575,7 +575,7 @@ html[data-theme="night"] .cs-back:hover, html[data-theme="night"] .cs-back:focus
    are unchanged). Everything uses the site's own tokens, so day and night work.
    ========================================================================== */
 :root {
-  --surface-card: #ECEBEA;
+  --surface-card: #E6EAEB;
   --border-subtle: rgba(0, 0, 0, 0.06);
   --veil-blur: 6px;
 }
@@ -623,9 +623,9 @@ body:has(.u-case) .cs-meta { grid-template-columns: 1.6fr 1fr 1fr; }
 body:has(.u-case) .toc ol { margin-top: -6px; }   /* first link lines up with the top of the hero thumbnail */
 .u-case { width: 100%; }
 .u-case > .cs-section + .cs-section { margin-top: 96px; }
-.u-case .cs-section h2 { margin-bottom: 20px; }
+.u-case .cs-section h2 { margin-bottom: 20px; font-size: 28px; line-height: 1.25; }
 .u-case .cs-section > * { width: 100%; max-width: 100%; margin-left: 0; margin-right: 0; }
-.u-case .cs-section h3 { margin: 56px 0 10px; }
+.u-case .cs-section h3 { margin: 56px 0 10px; font-size: 20px; line-height: 1.3; }
 .u-case .cs-section h3 + p { margin-top: 0; }
 /* body copy to any media or data block below it */
 .u-case .cs-section p + :is(.u-figure, .u-showcase, .u-table-wrap, .u-board, .u-principles, .u-metrics, .u-personas, .u-audit-grid, .u-awards) { margin-top: 32px; }
@@ -633,11 +633,9 @@ body:has(.u-case) .toc ol { margin-top: -6px; }   /* first link lines up with th
 .u-case .cs-section .pullquote { margin-top: 48px; margin-bottom: 0; }
 
 /* ---------- UPRIO top: back link, then thumbnail, title, subtitle and meta in the content column ---------- */
-.cs-hero.u-hero-bar { padding-bottom: 0; }
-.u-hero-bar .cs-back { margin-bottom: 0; }
-body:has(.u-case) .cs-body { padding-top: 32px; }
+body:has(.u-case) .cs-body { padding-top: clamp(128px, 14vw, 168px); }
 .u-intro .u-intro-thumb { width: 100%; }
-.u-intro .cs-title { margin-top: 48px; }
+.u-intro .cs-title { margin-top: 48px; font-size: 36px; line-height: 1.2; }
 .u-intro .cs-meta { margin-top: 40px; padding-top: 0; border-top: 0; }
 .u-intro-rule { height: 0; border: 0; border-top: 1px solid var(--border-subtle); margin: 40px 0 56px; }
 .u-intro + .cs-section { padding-top: 0; }
@@ -646,6 +644,15 @@ body:has(.u-case) .cs-body { padding-top: 32px; }
 @media (max-width: 760px) {
   body:has(.u-case) .cs-meta { grid-template-columns: 1fr 1fr; row-gap: 20px; }
   body:has(.u-case) .cs-meta > div:first-child { grid-column: 1 / -1; }
+}
+
+/* ---------- phone mockups keep their full screen: a hairline edge and soft shadow
+   separate the grey screen body from the frame behind it ---------- */
+.u-screens img, .u-anno-stage img {
+  filter: drop-shadow(0 0 0.6px rgba(0, 0, 0, 0.32)) drop-shadow(0 10px 22px rgba(20, 30, 40, 0.10));
+}
+html[data-theme="night"] .u-screens img, html[data-theme="night"] .u-anno-stage img {
+  filter: drop-shadow(0 0 0.6px rgba(255, 255, 255, 0.22)) drop-shadow(0 10px 22px rgba(0, 0, 0, 0.4));
 }
 
 /* ---------- showcase frame shared by mockups, screen rows and videos ---------- */
@@ -723,19 +730,24 @@ body:has(.u-case) .cs-body { padding-top: 32px; }
 .u-board img:nth-child(3n + 2) { transform: rotate(0.8deg); }
 .u-board img:nth-child(3n) { transform: rotate(-0.4deg); }
 
-/* ---------- personas: three cards side by side ---------- */
-.u-personas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+/* ---------- personas: one card each, following the case study PDF ---------- */
+.u-personas { display: grid; gap: 16px; }
 .u-persona {
-  padding: 20px 18px 22px; border-radius: 0; border: 1px solid var(--border-subtle); background: var(--surface-card);
+  padding: 24px; border-radius: 0; border: 1px solid var(--border-subtle); background: var(--surface-card);
   transition: background-color var(--theme-t) ease;
 }
-.u-persona > img { display: block; width: 96px; height: auto; margin-bottom: 14px; }
-.u-case .u-persona h3 { font-family: var(--serif); font-size: 22px; font-weight: 400; letter-spacing: 0; margin: 0 0 4px; color: var(--headline); }
-.cs-section .u-persona-meta { font-size: 12px; line-height: 1.4; color: var(--text-3); }
-.u-persona blockquote { margin: 12px 0 14px; font-family: var(--serif); font-size: 14px; line-height: 1.5; color: var(--text); }
-.u-persona dl { display: grid; gap: 10px; margin: 0; }
-.u-persona dt { font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); margin-bottom: 2px; }
-.u-persona dd { margin: 0; font-size: 13px; line-height: 1.5; color: var(--text-2); }
+.u-persona-head { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 20px; align-items: start; }
+.u-persona-head img { display: block; width: 100%; height: auto; }
+.u-case .u-persona h3 { font-family: var(--serif); font-size: 20px; font-weight: 400; letter-spacing: 0; margin: 4px 0 2px; color: var(--headline); }
+.cs-section .u-persona-meta { font-size: 13px; line-height: 1.4; color: var(--accent); }
+.cs-section .u-persona-bio { margin-top: 10px; font-size: 15px; line-height: 1.55; color: var(--text-2); }
+.u-persona blockquote {
+  margin: 20px 0; padding: 2px 0 2px 16px; border-left: 2px solid var(--text-3);
+  font-family: var(--serif); font-size: 15px; line-height: 1.6; color: var(--text);
+}
+.u-persona-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; margin: 0; }
+.u-persona dt { font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); margin-bottom: 4px; }
+.u-persona dd { margin: 0; font-size: 14px; line-height: 1.55; color: var(--text-2); }
 
 /* ---------- literature review: principle to feature ---------- */
 .u-principles { display: grid; padding: 0; }
@@ -783,17 +795,13 @@ html[data-theme="night"] .u-demo video { box-shadow: 0 18px 40px rgba(0, 0, 0, 0
 .u-arrow-inline { color: var(--accent); }
 .u-metric > span { display: block; margin-top: 10px; font-size: 14px; line-height: 1.45; color: var(--text-2); }
 
-/* ---------- reflection: two takeaways side by side ---------- */
-.u-takeaways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
-.u-case .u-takeaways h3 { margin: 0 0 8px; font-size: 18px; }
-.u-takeaways p { font-size: 16px; }
-
 @media (max-width: 760px) {
   .u-showcase { padding: 28px 16px; }
-  .u-audit-grid, .u-anno-row, .u-awards, .u-takeaways { grid-template-columns: minmax(0, 1fr); }
+  .u-audit-grid, .u-anno-row, .u-awards, .u-persona-grid { grid-template-columns: minmax(0, 1fr); }
+  .u-persona-head { grid-template-columns: 80px minmax(0, 1fr); gap: 16px; }
+  .u-persona { padding: 18px; }
   .u-anno-row .u-notes { margin-top: 18px; }
   .u-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .u-personas { grid-template-columns: minmax(0, 1fr); }
   .u-principles li { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .u-arrow { text-align: left; transform: rotate(90deg); width: 20px; }
   .u-screens { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -823,7 +831,7 @@ html[data-theme="night"] .u-demo video { box-shadow: 0 18px 40px rgba(0, 0, 0, 0
 .about-grid { columns: 3; column-gap: 16px; }
 .about-photo {
   break-inside: avoid; margin: 0 0 16px; padding: 10px;
-  background: #ECEBEA; border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 0;
+  background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: 0;
 }
 .about-photo img { display: block; width: 100%; height: auto; border-radius: 0; }
 @media (max-width: 900px) { .about-grid { columns: 2; } }
