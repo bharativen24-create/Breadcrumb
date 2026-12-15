@@ -645,6 +645,7 @@ body:has(.u-case) .toc ol { margin-top: -6px; }   /* first link lines up with th
 body:has(.u-case) .cs-body { padding-top: clamp(128px, 14vw, 168px); }
 .u-intro .u-intro-thumb { width: 100%; }
 .u-intro .cs-title { margin-top: 48px; font-size: 36px; line-height: 1.2; }
+.u-intro .cs-summary { max-width: 100%; text-wrap: balance; }
 .u-intro .cs-meta { margin-top: 40px; padding-top: 0; border-top: 0; }
 .u-intro-rule { height: 0; border: 0; border-top: 1px solid var(--border-subtle); margin: 40px 0 56px; }
 .u-intro + .cs-section { padding-top: 0; }
