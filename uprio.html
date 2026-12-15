@@ -120,44 +120,54 @@
         <section class="cs-section" id="problem" aria-labelledby="problem-h">
           <h2 id="problem-h" data-reveal>The problem</h2>
           <p data-reveal>I audited the core screens to see where students lost their way. Every level asked them to choose before it showed them where to begin. The old app behaved like a repository of study material with no guided order through it. With exams close, every choice about what to study next added to a student’s stress, so most left before revising much at all.</p>
-          <div class="u-audit-grid">
-            <figure class="u-anno">
-              <figcaption class="u-label">Subject screen</figcaption>
-              <div class="u-anno-stage">
-                <img src="assets/uprio/audit-subject-1.webp" alt="Old subject screen for Maths with four tabs, Exam portion, Revision classes, Mock paper and Past papers, above two textbook chapter lists" width="480" height="1251" loading="lazy" decoding="async">
-                <span class="u-pin" style="--y: 28.7%" aria-hidden="true"><b>1</b></span>
-                <span class="u-pin" style="--y: 46.1%" aria-hidden="true"><b>2</b></span>
-                <span class="u-pin" style="--y: 76.6%" aria-hidden="true"><b>3</b></span>
-                <span class="u-pin" style="--y: 89.1%" aria-hidden="true"><b>4</b></span>
+          <div class="u-audit">
+            <figure class="u-audit-row">
+              <div class="u-audit-shot">
+                <div class="u-anno-stage">
+                  <img src="assets/uprio/audit-subject-1.webp" alt="Old subject screen for Maths with four tabs, Exam portion, Revision classes, Mock paper and Past papers, above two textbook chapter lists" width="480" height="1251" loading="lazy" decoding="async">
+                  <span class="u-pin" style="--y: 28.7%" aria-hidden="true"><b>1</b></span>
+                  <span class="u-pin" style="--y: 46.1%" aria-hidden="true"><b>2</b></span>
+                  <span class="u-pin" style="--y: 76.6%" aria-hidden="true"><b>3</b></span>
+                  <span class="u-pin" style="--y: 89.1%" aria-hidden="true"><b>4</b></span>
+                </div>
               </div>
-              <ol class="u-notes">
+              <figcaption class="u-audit-notes">
+                <span class="u-label">Subject screen, Exam portion tab</span>
+                <ol class="u-notes">
                 <li>Four choices before a single chapter, and nothing says where to begin.</li>
                 <li>No sense of how much is left or how long a chapter will take.</li>
                 <li>Encouragement, but no next step to act on.</li>
                 <li>One subject, two textbook lists. Students have to piece their exam portion together themselves.</li>
-              </ol>
+                </ol>
+              </figcaption>
             </figure>
-            <figure class="u-anno">
-              <figcaption class="u-label">Mock paper</figcaption>
-              <div class="u-anno-stage">
-                <img src="assets/uprio/audit-subject-2.webp" alt="Old subject screen with the Mock paper tab open, offering a full midterm paper" width="480" height="1041" loading="lazy" decoding="async">
-                <span class="u-pin" style="--y: 35.2%" aria-hidden="true"><b>1</b></span>
+            <figure class="u-audit-row">
+              <div class="u-audit-shot">
+                <div class="u-anno-stage">
+                  <img src="assets/uprio/audit-subject-2.webp" alt="Old subject screen with the Mock paper tab open, offering a full midterm paper" width="480" height="1041" loading="lazy" decoding="async">
+                  <span class="u-pin" style="--y: 35.2%" aria-hidden="true"><b>1</b></span>
+                </div>
               </div>
-              <ol class="u-notes">
+              <figcaption class="u-audit-notes">
+                <span class="u-label">Subject screen, Mock paper tab</span>
+                <ol class="u-notes">
                 <li>Students can jump straight to a full paper before revising anything. There’s no order to follow.</li>
-              </ol>
+                </ol>
+              </figcaption>
             </figure>
-            <figure class="u-anno u-anno-wide">
-              <figcaption class="u-label">Chapter screen</figcaption>
-              <div class="u-anno-row">
+            <figure class="u-audit-row">
+              <div class="u-audit-shot">
                 <div class="u-anno-stage">
                   <img src="assets/uprio/audit-chapter.webp" alt="Old chapter screen for Playing with Numbers, showing the same four tabs again above a list of question types" width="480" height="1038" loading="lazy" decoding="async">
                   <span class="u-pin" style="--y: 42%" aria-hidden="true"><b>1</b></span>
                 </div>
-                <ol class="u-notes">
-                  <li>Inside the chapter, the same four choices appear again.</li>
-                </ol>
               </div>
+              <figcaption class="u-audit-notes">
+                <span class="u-label">Chapter screen</span>
+                <ol class="u-notes">
+                <li>Inside the chapter, the same four choices appear again.</li>
+                </ol>
+              </figcaption>
             </figure>
           </div>
           <blockquote class="pullquote" data-reveal>If I want this app to help a student more meaningfully, what else can I do?</blockquote>
@@ -167,15 +177,15 @@
           <h2 id="research-h" data-reveal>Understanding our users</h2>
           <p data-reveal>To understand what students genuinely struggled with, I assisted the research team in user interviews and focus group discussions. These showed me what a typical day looks like for a student, and what they find hardest to manage while preparing for exams.</p>
           <div class="u-board" role="list" aria-label="Interview and focus group notes">
-            <img role="listitem" src="assets/uprio/sticky-4.webp" alt="Kids from different schools attend after-school tuitions. So in many cases the chapters which those tuition classes teach, aren’t a part of every student’s exam portion." width="296" height="340" loading="lazy" decoding="async">
-            <img role="listitem" src="assets/uprio/sticky-9.webp" alt="The volume of exam portion and study material makes the prep feel all the more difficult, resulting in the fear of not being able to finish it in time." width="296" height="296" loading="lazy" decoding="async">
-            <img role="listitem" src="assets/uprio/sticky-2.webp" alt="Conscious of asking doubts in class, not wanting to look dumb." width="296" height="296" loading="lazy" decoding="async">
-            <img role="listitem" src="assets/uprio/sticky-1.webp" alt="After-school tuitions give students homework to complete too, so tuition homework + school homework leaves less time for self-study." width="296" height="314" loading="lazy" decoding="async">
-            <img role="listitem" src="assets/uprio/sticky-6.webp" alt="Re-reading each chapter to understand and also memorise it for exams. Not able to always produce it in paper on the exam day." width="296" height="296" loading="lazy" decoding="async">
-            <img role="listitem" src="assets/uprio/sticky-8.webp" alt="Sometimes school hours can run for longer than usual days, involving extra lectures where the school may try to cover the last chunk of the portion before exams." width="296" height="340" loading="lazy" decoding="async">
-            <img role="listitem" src="assets/uprio/sticky-7.webp" alt="Some students deal with inferiority complex, comparing themselves to their friends in terms of marks, achievements or intelligence." width="296" height="314" loading="lazy" decoding="async">
-            <img role="listitem" src="assets/uprio/sticky-3.webp" alt="Hobby classes like Karate, singing, dance, music, which have a schedule of their own, like once or twice a week." width="310" height="310" loading="lazy" decoding="async">
-            <img role="listitem" src="assets/uprio/sticky-5.webp" alt="Periodic tests in school that take up extra time at home to prepare for." width="296" height="296" loading="lazy" decoding="async">
+            <img role="listitem" src="assets/uprio/sticky-4.svg" alt="Kids from different schools attend after-school tuitions. So in many cases the chapters which those tuition classes teach, aren’t a part of every student’s exam portion." width="148" height="170" loading="lazy" decoding="async">
+            <img role="listitem" src="assets/uprio/sticky-9.svg" alt="The volume of exam portion and study material makes the prep feel all the more difficult, resulting in the fear of not being able to finish it in time." width="148" height="148" loading="lazy" decoding="async">
+            <img role="listitem" src="assets/uprio/sticky-2.svg" alt="Conscious of asking doubts in class, not wanting to look dumb." width="148" height="148" loading="lazy" decoding="async">
+            <img role="listitem" src="assets/uprio/sticky-1.svg" alt="After-school tuitions give students homework to complete too, so tuition homework + school homework leaves less time for self-study." width="148" height="157" loading="lazy" decoding="async">
+            <img role="listitem" src="assets/uprio/sticky-6.svg" alt="Re-reading each chapter to understand and also memorise it for exams. Not able to always produce it in paper on the exam day." width="148" height="148" loading="lazy" decoding="async">
+            <img role="listitem" src="assets/uprio/sticky-8.svg" alt="Sometimes school hours can run for longer than usual days, involving extra lectures where the school may try to cover the last chunk of the portion before exams." width="148" height="170" loading="lazy" decoding="async">
+            <img role="listitem" src="assets/uprio/sticky-7.svg" alt="Some students deal with inferiority complex, comparing themselves to their friends in terms of marks, achievements or intelligence." width="148" height="157" loading="lazy" decoding="async">
+            <img role="listitem" src="assets/uprio/sticky-3.svg" alt="Hobby classes like Karate, singing, dance, music, which have a schedule of their own, like once or twice a week." width="155" height="155" loading="lazy" decoding="async">
+            <img role="listitem" src="assets/uprio/sticky-5.svg" alt="Periodic tests in school that take up extra time at home to prepare for." width="148" height="148" loading="lazy" decoding="async">
           </div>
           <p data-reveal>Every student I spoke to was short on time to revise, but each saw exams differently depending on how ready they felt and how well they understood and retained a concept. I mapped these insights into three personas, validated by the research team.</p>
           <div class="u-personas">
