@@ -628,7 +628,7 @@ body.page-case::before, body.page-about::before {
 }
 
 /* ---------- UPRIO page: one vertical axis and one spacing rhythm ---------- */
-body:has(.u-case) .cs-meta { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+body:has(.u-case) .cs-meta { grid-template-columns: 2.1fr 1fr 1fr; }
 body:has(.u-case) .toc ol { margin-top: -6px; }   /* first link lines up with the top of the hero thumbnail */
 .u-case { width: 100%; }
 .u-case > .cs-section + .cs-section { margin-top: 96px; }
@@ -653,6 +653,7 @@ body:has(.u-case) .cs-body { padding-top: clamp(128px, 14vw, 168px); }
 .u-case #overview p + p { margin-top: 16px; }
 @media (max-width: 760px) {
   body:has(.u-case) .cs-meta { grid-template-columns: 1fr 1fr; row-gap: 20px; }
+  body:has(.u-case) .cs-meta > div:first-child { grid-column: 1 / -1; }
 }
 
 /* ---------- phone mockups keep their full screen: a hairline edge and soft shadow
