@@ -892,3 +892,116 @@ html[data-theme="night"] .u-screens .u-screen-video { filter: drop-shadow(0 0 0.
 
 /* meta lists: one name per line, like the reference */
 .u-intro .cs-meta dd + dd { margin-top: 2px; }
+
+/* ==========================================================================
+   Apollo Baby Steps: same case study template as UPRIO, with Apollo's own
+   coral, peach and indigo used only where the project's content calls for it
+   ========================================================================== */
+.a-case { --ap-coral: #EE3F00; --ap-line: #EE5A1F; --ap-indigo: #4863E4; }
+html[data-theme="night"] .a-case { --ap-indigo: #9CABF6; }
+
+/* meta: four columns, the live link reads as a link */
+.u-intro .cs-meta.a-meta { grid-template-columns: 1.45fr 1fr 1.25fr 1fr; }
+.a-live { color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; transition: color 160ms var(--ease-out); }
+.a-live:hover, .a-live:focus-visible { color: var(--toc-purple); }
+
+/* every phone mockup gets the same corner radius, whatever its source frame had */
+.a-case .a-phone { display: block; width: 100%; height: auto; border-radius: 7% / 3.15%; }
+.a-case .a-card { display: block; width: 100%; height: auto; border-radius: 4.8% / 4.6%;
+  filter: drop-shadow(0 0 0.6px rgba(0, 0, 0, 0.32)) drop-shadow(0 10px 22px rgba(20, 30, 40, 0.10)); }
+html[data-theme="night"] .a-case .a-card { filter: drop-shadow(0 0 0.6px rgba(255, 255, 255, 0.22)) drop-shadow(0 10px 22px rgba(0, 0, 0, 0.4)); }
+.a-stack { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+
+/* problem: the three needs, drawn the way the PDF composes them */
+.a-needs { position: relative; aspect-ratio: 879 / 407; margin-top: 40px; }
+.a-needs img { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: auto; }
+.a-needs .a-need-woman { z-index: 2; }
+@media (min-width: 1240px) { .u-case .cs-section > .a-needs, .u-case .cs-section > .a-wide { width: calc(100% + 120px); max-width: none; } }
+
+/* stages: screens, tags and dashed marks placed in the PDF's own coordinates */
+.a-stage { position: relative; width: 100%; container-type: inline-size; }
+.a-stage > * { position: absolute; }
+.a-shot { display: block; height: auto;
+  filter: drop-shadow(0 0 0.6px rgba(0, 0, 0, 0.32)) drop-shadow(0 8px 18px rgba(20, 30, 40, 0.10)); }
+html[data-theme="night"] .a-shot { filter: drop-shadow(0 0 0.6px rgba(255, 255, 255, 0.22)) drop-shadow(0 8px 18px rgba(0, 0, 0, 0.4)); }
+.a-tag-img { display: block; height: auto; z-index: 3; }
+.a-arc { left: 0; top: 0; width: 100%; height: 100%; overflow: visible; z-index: 2; pointer-events: none; }
+.a-arc path { fill: none; stroke: var(--ap-line); stroke-width: 1.3; stroke-dasharray: 4.2 3.2; }
+.a-arc rect { fill: var(--ap-line); }
+.a-dash { box-sizing: border-box; z-index: 2;
+  border: calc(100cqw / var(--W) * 1.1) dashed var(--ap-line); border-radius: calc(100cqw / var(--W) * 1.6); }
+
+/* observation tag built from the same parts as the supplied ones: cursor, peach pill, coral text */
+.a-tag { display: block; z-index: 3; font-size: calc(100cqw / var(--W)); aspect-ratio: auto; }
+.a-tag .a-cur { position: absolute; left: 1.6em; top: 2.4em; width: 9.2em; height: 8.7em; }
+.a-tag-dark .a-cur { fill: #3F3F3F; }
+.a-tag-light .a-cur { fill: #F6C79F; }
+.a-pill {
+  position: absolute; display: flex; flex-direction: column; justify-content: center; box-sizing: border-box;
+  font: 500 8.2em/1.24 var(--sans); color: var(--ap-coral); white-space: nowrap; letter-spacing: 0;
+  left: calc(10.18em / 8.2); top: calc(6em / 8.2); width: calc(var(--pw) * 1em / 8.2); height: calc(var(--ph) * 1em / 8.2);
+  padding-left: 1.1em; border-radius: calc(12em / 8.2); background: #FBEEE3;
+}
+
+/* the entry point tag sits on the first article mockup */
+.a-entry { position: relative; z-index: 2; container-type: inline-size; --W: 180; }
+.a-entry .a-tag { position: absolute; }
+
+/* research strip: five screens wide, scrolls sideways on small screens */
+.a-bench { padding: 36px 24px; }
+.a-scroll { overflow-x: auto; overflow-y: hidden; padding: 4px 4px 10px; margin: -4px -4px -10px; }
+.a-sources {
+  margin-top: 12px; font-family: var(--sans); font-size: 11px; line-height: 1.4; letter-spacing: 0.02em;
+  color: #6E6E73; text-align: center; transition: color var(--theme-t) ease;
+}
+html[data-theme="night"] .a-sources { color: #808086; }
+.u-case .cs-section .a-sources + h3, .u-case .cs-section .a-sources + * { margin-top: 32px; }
+.u-case .cs-section .a-sources + .a-menu-final { margin-top: 16px; }
+
+/* wireframes: each sketch on its own sheet of paper */
+.a-sketches { display: grid; gap: 40px; padding: 36px 32px; }
+.a-sketch { margin: 0; }
+.a-sketch img { display: block; width: 100%; height: auto; background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05), 0 10px 24px rgba(20, 30, 40, 0.08); }
+.a-sketch figcaption { margin-bottom: 12px; }
+.a-sk-label { font-family: var(--sans); font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ap-indigo); }
+.a-sk-split { display: grid; grid-template-columns: 49.5% 1fr; }
+.a-sk-pair { display: grid; grid-template-columns: 0.975fr 1.27fr; gap: 20px; align-items: start; }
+
+/* final designs */
+.a-quote { margin: 24px 0 0; font-family: var(--sans); font-size: 17px; line-height: 1.6; color: var(--text); }
+.a-quote::before {
+  content: "\201D"; display: block; height: 26px; margin-bottom: 4px;
+  font-family: var(--serif); font-weight: 700; font-size: 52px; line-height: 1; color: var(--ap-indigo);
+}
+.a-callout { font-family: var(--sans); font-size: 18px; line-height: 1.5; color: var(--ap-indigo); }
+.u-case .cs-section .u-showcase + .a-callout { margin-top: 24px; }
+.u-case .cs-section .a-quote + .u-showcase { margin-top: 32px; }
+.a-panel-label { display: block; margin-bottom: 24px; text-align: center; font-family: var(--sans); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); }
+.a-menu-bench { padding: 32px 24px 36px; }
+.a-menu-bench .a-stage { max-width: 470px; margin: 0 auto; }
+.a-menu-final { display: grid; grid-template-columns: minmax(0, 1fr) 30%; align-items: end; }
+.a-menu-screens { margin: 0; }
+.a-menu-screens .a-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 400px; margin: 0 auto; }
+.a-menu-woman { display: block; width: 100%; height: auto; margin-left: -6%; }
+.u-case .cs-section .pullquote + p, .u-case .cs-section h3 + .pullquote { margin-top: 0; }
+.u-case .cs-section h3 + .pullquote { margin-bottom: 20px; }
+
+@media (max-width: 760px) {
+  .u-intro .cs-meta.a-meta { grid-template-columns: 1fr 1fr; }
+  .a-needs { aspect-ratio: 440 / 750; }
+  .a-needs img { left: var(--mx); top: var(--my); width: var(--mw); }
+  .a-scroll .a-stage-bench { min-width: 640px; }
+  .a-sketches { padding: 24px 16px; gap: 28px; }
+  .a-sk-pair { grid-template-columns: 1fr; }
+  .a-menu-final { grid-template-columns: 1fr; }
+  .a-menu-woman { display: none; }
+  .a-menu-screens .a-pair { gap: 14px; }
+}
+.u-case .cs-section .pullquote + p { margin-top: 24px; }
+.a-menu-screens { display: block; margin: 0; }
+.a-menu-screens .a-pair img { display: block; width: 100%; height: auto; }
+.a-menu-woman { align-self: end; max-height: 520px; width: auto; max-width: 100%; margin-left: 0; justify-self: center; }
+.a-menu-screens .a-pair img { filter: drop-shadow(0 0 0.6px rgba(0, 0, 0, 0.32)) drop-shadow(0 10px 22px rgba(20, 30, 40, 0.10)); }
+html[data-theme="night"] .a-menu-screens .a-pair img { filter: drop-shadow(0 0 0.6px rgba(255, 255, 255, 0.22)) drop-shadow(0 10px 22px rgba(0, 0, 0, 0.4)); }
+.a-live { white-space: nowrap; }

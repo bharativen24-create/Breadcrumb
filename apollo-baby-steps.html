@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Apollo Baby Steps · Bharati Venkatesan</title>
-  <meta name="description" content="Apollo Baby Steps case study. Designing a calmer pregnancy and motherhood content experience.">
+  <meta name="description" content="Apollo Baby Steps case study. Reducing anxiety in women’s pregnancy journeys through a calmer article page, reliable pregnancy tools and a stage based menu.">
   <meta name="theme-color" content="#FAFAF9">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23E05A2B'/%3E%3Ctext x='16' y='21' font-family='Helvetica,Arial' font-size='13' font-weight='700' text-anchor='middle' fill='white'%3EBV%3C/text%3E%3C/svg%3E">
   <script>
@@ -60,89 +60,166 @@
         </button>
 
   <main id="main">
-    <header class="cs-hero">
-      <h1 class="cs-title" data-reveal>Apollo Baby Steps</h1>
-      <p class="cs-summary" data-reveal>Reducing anxiety in women’s pregnancy journeys through clearer, kinder content and a gentler path to the answers expecting mothers look for.</p>
-      <dl class="cs-meta">
-        <div><dt>Role</dt><dd>Experience Design Intern</dd></div>
-        <div><dt>Timeline</dt><dd>2024<br>Shipped</dd></div>
-        <div><dt>Focus</dt><dd>Information architecture, UI design, usability testing</dd></div>
-        <div><dt>Platform</dt><dd>Mobile and web</dd></div>
-      </dl>
-    </header>
-
-    <div class="cs-cover">
-      <div class="thumb">
-            <img src="assets/Case%20study%20thumbnails/Apollo%20baby%20steps%20thumbnail.png" alt="Apollo Baby Steps article on a phone and a laptop" width="1950" height="1320">
-          </div>
-    </div>
-
     <div class="cs-body">
       <nav class="toc" aria-label="On this page">
         <div class="toc-inner">
-          <p class="toc-label">On this page</p>
           <ol>
           <li><a href="#overview">Overview</a></li>
-          <li><a href="#challenge">The challenge</a></li>
-          <li><a href="#structure">Structuring the content</a></li>
-          <li><a href="#testing">Usability testing</a></li>
-          <li><a href="#design">Designing for reassurance</a></li>
-          <li><a href="#learnings">What I learned</a></li>
+          <li><a href="#problem">Problem</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#wireframes">Wireframes</a></li>
+          <li><a href="#final">Final designs</a></li>
           </ol>
         </div>
       </nav>
-      <article class="cs-content" id="content">
+      <article class="cs-content u-case a-case" id="content">
+        <header class="u-intro">
+          <div class="thumb u-intro-thumb">
+            <img src="assets/Case%20study%20thumbnails/Apollo%20baby%20steps%20thumbnail.png" alt="The Baby Steps article page on a phone and a laptop, How do babies breathe in the womb?" width="1950" height="1320">
+          </div>
+          <h1 class="cs-title" data-reveal>Apollo Baby Steps</h1>
+          <p class="cs-summary" data-reveal>Reducing anxiety in women’s pregnancy journeys.</p>
+          <dl class="cs-meta a-meta">
+            <div><dt>Team</dt><dd>Anushka Menon, Design Manager</dd></div>
+            <div><dt>Timeline</dt><dd>Sep – Dec 2024</dd></div>
+            <div><dt>Role</dt><dd>Experience Design Intern</dd></div>
+            <div><dt>Live website</dt><dd><a class="a-live" href="https://www.apollopharmacy.in/momverse/a/nutritional-supplement-drinks-for-pregnancy" target="_blank" rel="noopener">Apollo Momverse <span aria-hidden="true">↗</span></a></dd></div>
+          </dl>
+          <hr class="u-intro-rule">
+        </header>
+
         <section class="cs-section" id="overview" aria-labelledby="overview-h">
           <h2 id="overview-h" data-reveal>Overview</h2>
-          <p class="lead" data-reveal>Apollo Baby Steps is a pregnancy wellness and motherhood platform. Expecting mothers come to it with questions that often carry a lot of worry, from how a baby breathes in the womb to what each week of pregnancy should feel like.</p>
-          <p data-reveal>This was my first step into healthcare. As an experience design intern I designed for pregnancy wellness and motherhood, and it truly taught me compassion and kindness. It also gave me the chance to help other women through my work.</p>
+          <p data-reveal>Baby Steps (now Momverse) is a digital pregnancy companion by Apollo, one of Asia’s largest hospital chains. It gives women answers backed by doctors, tools and a community for every stage, so they don’t have to rely on random opinions and guesswork.</p>
+          <p data-reveal>I designed the reading experience for articles and the website menu, helped design the pregnancy tools, and documented user testing insights for these designs.</p>
         </section>
 
-        <section class="cs-section" id="challenge" aria-labelledby="challenge-h">
-          <h2 id="challenge-h" data-reveal>The challenge</h2>
-          <p data-reveal>Pregnancy is one of the most information hungry phases of life, and most of what women find online is either too clinical or too alarming. The goal was a content experience that answers questions clearly and calms rather than overwhelms.</p>
-          <ul class="cs-list">
-            <li>Help mothers find the right answer quickly, without wading through noise</li>
-            <li>Make long medical topics feel approachable and easy to scan</li>
-            <li>Bring new users in gently, with an onboarding journey that personalises what they see</li>
-          </ul>
-        </section>
-
-        <section class="cs-section" id="structure" aria-labelledby="structure-h">
-          <h2 id="structure-h" data-reveal>Structuring the content</h2>
-          <p data-reveal>Much of my work went into how content was organised and connected. We shaped the experience around a few key surfaces that work together.</p>
-          <div class="versions">
-            <div class="version"><span>Homepage</span><div><h4>A calm front door</h4><p>Surfacing what matters most for where a mother is in her journey, instead of everything at once.</p></div></div>
-            <div class="version"><span>Categories</span><div><h4>Clear paths in</h4><p>Category pages that group topics the way mothers actually think about them.</p></div></div>
-            <div class="version"><span>Pillar and cluster</span><div><h4>Depth without overwhelm</h4><p>Long pillar articles linked to focused cluster pieces, so a reader can go deeper only when she wants to.</p></div></div>
-            <div class="version"><span>Onboarding</span><div><h4>A personal start</h4><p>A short journey that understands where a user is in her pregnancy and tailors the homepage around it.</p></div></div>
+        <section class="cs-section" id="problem" aria-labelledby="problem-h">
+          <h2 id="problem-h" data-reveal>Understanding the problem</h2>
+          <blockquote class="pullquote" data-reveal>It’s not the cravings that overwhelm. It’s the endless Google searches.</blockquote>
+          <p data-reveal>With multiple opinions from elders and peers, the information overload can easily overwhelm a woman in her pregnancy. They seek answers to their questions online or reassurance which often turns into a quiet spiral of anxiety. Insights from the team’s primary research showed us three needs that kept coming up, which shaped my design process.</p>
+          <div class="a-needs" role="group" aria-label="Three needs that kept coming up in research">
+            <img class="a-need" src="assets/apollo/need-informational.webp" alt="Informational need. Answers to questions from certified doctors." style="--x:56.428%;--y:0.000%;--w:25.028%;--mx:25.000%;--my:0.000%;--mw:50.000%" loading="lazy" decoding="async">
+            <img class="a-need" src="assets/apollo/need-emotional.webp" alt="Emotional need. To feel less alone and less afraid." style="--x:24.061%;--y:11.548%;--w:29.579%;--mx:40.909%;--my:31.467%;--mw:59.091%" loading="lazy" decoding="async">
+            <img class="a-need" src="assets/apollo/need-reassurance.webp" alt="Reassurance. To know she is doing the right things." style="--x:78.840%;--y:39.619%;--w:21.160%;--mx:48.636%;--my:73.067%;--mw:44.545%" loading="lazy" decoding="async">
+            <img class="a-need-woman" src="assets/apollo/needs-woman.webp" alt="" aria-hidden="true" style="--x:0.000%;--y:11.794%;--w:40.842%;--mx:-5.909%;--my:35.733%;--mw:68.182%" loading="lazy" decoding="async">
           </div>
         </section>
 
-        <section class="cs-section" id="testing" aria-labelledby="testing-h">
-          <h2 id="testing-h" data-reveal>Usability testing</h2>
-          <p data-reveal>We validated the designs with moderated usability sessions. Each session followed a protocol I helped put together, moving from free exploration to focused tasks.</p>
-          <ul class="cs-list">
-            <li>An ice breaker and a few questions about how participants look for pregnancy information today</li>
-            <li>Free exploration of the homepage, to hear first impressions in their own words</li>
-            <li>Finding answers through category pages</li>
-            <li>Going through onboarding and landing on a personalised homepage</li>
-            <li>Reading and moving between pillar and cluster content</li>
-            <li>A short debrief after every session to capture what we heard while it was fresh</li>
-          </ul>
-          <p data-reveal>Watching mothers navigate the product showed us where language felt clinical, where paths were unclear, and where a little reassurance went a long way. Those notes fed straight back into the next round of designs.</p>
+        <section class="cs-section" id="research" aria-labelledby="research-h">
+          <h2 id="research-h" data-reveal>Secondary research</h2>
+          <h3 data-reveal>The article page</h3>
+          <blockquote class="pullquote" data-reveal>“When a woman lands on an article page already anxious, what should it do for her?”</blockquote>
+          <p data-reveal>This was a question I asked myself which shaped my design approach. I began my research with benchmarking article pages and book-reading apps.</p>
+          <figure class="u-figure u-showcase a-bench a-wide">
+            <div class="a-scroll">
+              <div class="a-stage a-stage-bench" style="--W:733;aspect-ratio:733 / 268">
+                <img class="a-shot" src="assets/apollo/bench-medium.webp" alt="A Medium article on a phone in dark mode, “How To Wake Up at 5 A.M. Every Day”" style="left:0.409%;top:1.306%;width:15.143%" loading="lazy" decoding="async">
+                <img class="a-shot" src="assets/apollo/bench-headway-summary.webp" alt="Headway book summary screen for Raise Your Game, with Read and Listen buttons" style="left:21.658%;top:1.306%;width:13.643%" loading="lazy" decoding="async">
+                <img class="a-shot" src="assets/apollo/bench-headway-reader.webp" alt="Headway reading view with an index icon and a compact sticky player at the bottom" style="left:41.473%;top:0.933%;width:13.643%" loading="lazy" decoding="async">
+                <img class="a-shot" src="assets/apollo/bench-headway-contents.webp" alt="Headway contents list of key points, with the current chapter highlighted" style="left:60.880%;top:1.866%;width:13.643%" loading="lazy" decoding="async">
+                <img class="a-shot" src="assets/apollo/bench-blinkist.webp" alt="Blinkist personalised recommendation card for The Richest Man in Babylon, with save and more actions" style="left:82.265%;top:1.306%;width:13.643%" loading="lazy" decoding="async">
+                <svg class="a-arc" viewBox="55 250 733 268" preserveAspectRatio="none" aria-hidden="true"><path d="M441 270.2 C 455 262.2, 484 261.6, 497.5 269.6" /><rect x="496.6" y="268" width="4" height="4" transform="rotate(20 498.6 270)" /></svg>
+                <img class="a-tag-img" src="assets/apollo/tag-duration.svg" alt="" style="left:7.947%;top:32.463%;width:11.869%">
+                <img class="a-tag-img" src="assets/apollo/tag-floating-console.svg" alt="" style="left:3.956%;top:84.515%;width:15.280%">
+                <img class="a-tag-img" src="assets/apollo/tag-clean-summary.svg" alt="" style="left:31.241%;top:62.034%;width:12.278%">
+                <img class="a-tag-img" src="assets/apollo/tag-listen.svg" alt="" style="left:29.775%;top:78.265%;width:12.278%">
+                <img class="a-tag-img" src="assets/apollo/tag-index.svg" alt="" style="left:52.660%;top:10.261%;width:7.776%">
+                <img class="a-tag-img" src="assets/apollo/tag-compact-sticky.svg" alt="" style="left:49.625%;top:80.410%;width:11.733%">
+                <img class="a-tag-img" src="assets/apollo/tag-contents.svg" alt="" style="left:73.636%;top:26.306%;width:8.731%">
+                <img class="a-tag-img" src="assets/apollo/tag-save.svg" alt="" style="left:84.823%;top:72.201%;width:14.734%">
+              </div>
+            </div>
+            <figcaption class="u-visually-hidden">What I noted from the benchmarks. duration + date of article. floating console, only while scrolling. Clean summary. Option to listen. Index. compact sticky. Contents of article. Save + more actions.</figcaption>
+          </figure>
+          <p class="a-sources">Sources : Mobbin, Google</p>
         </section>
 
-        <section class="cs-section" id="design" aria-labelledby="design-h">
-          <h2 id="design-h" data-reveal>Designing for reassurance</h2>
-          <blockquote class="pullquote" data-reveal>When the topic is your baby, every word on the screen carries weight.</blockquote>
-          <p data-reveal>Visually, we leaned into a warm, soft palette and generous spacing so dense topics feel lighter. Headlines are written as the questions mothers actually ask, imagery is gentle and human, and every article makes it easy to see what comes next.</p>
+        <section class="cs-section" id="wireframes" aria-labelledby="wireframes-h">
+          <h2 id="wireframes-h" data-reveal>Wireframes</h2>
+          <h3 data-reveal>Sketching the article page</h3>
+          <p data-reveal>I sketched different ways to structure the article page, then weighed each option with the team to lock the one that worked best for an anxious reader.</p>
+          <div class="u-showcase a-sketches">
+            <figure class="a-sketch">
+              <figcaption><span class="a-sk-label">Image heading, subtext and socials</span></figcaption>
+              <img src="assets/apollo/wireframe-heading.webp" alt="Two hand drawn article page wireframes, exploring the heading with category, a bleeding image, socials, date, reading duration and author" width="1257" height="702" loading="lazy" decoding="async">
+            </figure>
+            <figure class="a-sketch">
+              <figcaption class="a-sk-split"><span class="a-sk-label">Bottom console</span><span class="a-sk-label">Switch between article sections</span></figcaption>
+              <img src="assets/apollo/wireframe-console.webp" alt="Hand drawn wireframes of a fixed bottom console with save, comments and share, and a sticky bar to switch between article sections midway through the article" width="1077" height="816" loading="lazy" decoding="async">
+            </figure>
+            <figure class="a-sketch">
+              <figcaption><span class="a-sk-label">Listen to the article</span></figcaption>
+              <div class="a-sk-pair">
+                <img src="assets/apollo/wireframe-listen-a.webp" alt="Hand drawn wireframe with a pill shaped audio player for highlighting audio" width="554" height="568" loading="lazy" decoding="async">
+                <img src="assets/apollo/wireframe-listen-b.webp" alt="Hand drawn wireframe with a quick summary, table of contents and a compact listen to this article row" width="1010" height="795" loading="lazy" decoding="async">
+              </div>
+            </figure>
+          </div>
         </section>
 
-        <section class="cs-section" id="learnings" aria-labelledby="learnings-h">
-          <h2 id="learnings-h" data-reveal>What I learned</h2>
-          <p data-reveal>Designing for expecting mothers taught me that tone is a design decision. The same information can calm someone down or make them anxious depending on how it is structured and worded.</p>
-          <p data-reveal>It was also where I first learned to run research with real users and let what they showed me change my mind. That habit has stayed with me on every project since.</p>
+        <section class="cs-section" id="final" aria-labelledby="final-h">
+          <h2 id="final-h" data-reveal>Final UI designs</h2>
+
+          <h3 data-reveal>The article page</h3>
+          <p data-reveal>User testing showed that many women loved “At a glance”.</p>
+          <blockquote class="a-quote" data-reveal>I really like the snapshot of all the topics of an article and the ‘At a Glance’ at the top of the page which acted as a TLDR. It makes me more curious to read the entire article while also giving me a summary if I am in a hurry.</blockquote>
+          <div class="u-showcase u-screens a-screens">
+            <figure class="a-entry"><img class="a-phone" src="assets/apollo/article-entry.webp" alt="Quick reads across stages, with a card for How do babies breathe in the womb and a Find out more link" loading="lazy" decoding="async">
+              <span class="a-tag a-tag-dark" style="left:61.111%;top:64.742%;width:51.767%;--pw:83.0;--ph:32.0"><svg class="a-cur" viewBox="1.6 2.4 9.2 8.7" aria-hidden="true"><path d="M2.35916 2.67441C2.64045 2.53192 2.90007 2.5088 3.2029 2.59937C3.44035 2.67039 3.67887 2.74073 3.91645 2.81141L5.757 3.35923L8.56842 4.1952L9.4688 4.46227C9.79029 4.55772 10.1495 4.61897 10.3725 4.88727C10.5295 5.07538 10.6056 5.31806 10.584 5.56212C10.5282 6.14191 10.084 6.30505 9.62149 6.50084L8.76213 6.86415C8.36573 7.03164 8.04187 7.13822 7.70784 7.41516C7.26088 7.8106 7.18088 8.25066 7.04483 8.79559L6.79088 9.81203C6.74301 10.003 6.68892 10.27 6.59845 10.4381C6.5239 10.5758 6.41423 10.6914 6.28055 10.773C6.07141 10.9018 5.8189 10.9401 5.581 10.879C5.115 10.7641 5.00654 10.4437 4.81777 10.0558C4.68332 9.78144 4.55051 9.50628 4.41937 9.23035L3.19812 6.70147L2.31894 4.88028C2.20353 4.64179 1.94938 4.15615 1.87275 3.92882C1.80576 3.73415 1.79663 3.52424 1.84644 3.32449C1.92063 3.02524 2.10097 2.82911 2.35916 2.67441Z"/></svg><span class="a-pill">entry point for<br>the article page</span></span>
+            </figure>
+            <figure><img class="a-phone" src="assets/apollo/article-top.webp" alt="Top of the article page with the category, title, summary, hero image, date, reading time and author" loading="lazy" decoding="async"></figure>
+            <figure><img class="a-phone" src="assets/apollo/article-glance.webp" alt="At a glance cards, the In this article list of sections and a Listen to this article player" loading="lazy" decoding="async"></figure>
+            <figure><img class="a-phone" src="assets/apollo/article-section.webp" alt="Reading the article, with a sticky bar showing the current section, Fetal lung development" loading="lazy" decoding="async"></figure>
+          </div>
+
+          <h3 data-reveal>The tools</h3>
+          <p data-reveal>Women trust Apollo, so its tools had to feel just as reliable. I worked with the team on three of them. The ovulation calculator shows the fertile window, the due date calculator estimates when the baby could arrive, and the baby name generator adds a lighter moment to an often anxious journey.</p>
+          <div class="u-showcase u-screens u-screens-3 a-screens">
+            <figure><img class="a-phone" src="assets/apollo/tool-due-date.webp" alt="Due date calculator with the first day of the last period and the average cycle length" loading="lazy" decoding="async"></figure>
+            <figure><img class="a-phone" src="assets/apollo/tool-due-date-details.webp" alt="How due dates are calculated, counting forward from the last period or from ovulation, with a doctor’s note" loading="lazy" decoding="async"></figure>
+            <figure><img class="a-phone" src="assets/apollo/tool-ovulation.webp" alt="Ovulation calculator to find the ovulation dates, with signs of ovulation below" loading="lazy" decoding="async"></figure>
+          </div>
+          <div class="u-showcase u-screens u-screens-3 a-screens">
+            <figure><img class="a-phone" src="assets/apollo/tool-name-search.webp" alt="Baby name generator, searching by gender, first letter, meaning and region of origin" loading="lazy" decoding="async"></figure>
+            <figure><img class="a-phone" src="assets/apollo/tool-name-result.webp" alt="The name Arianna, its pronunciation, meaning and origin, and a chart of its popularity" loading="lazy" decoding="async"></figure>
+            <figure class="a-stack">
+              <img class="a-card" src="assets/apollo/tool-doctor-quote.webp" alt="Quote by Dr Srinivas Kodali. Parenting begins the moment you make any conscious effort to care for your own health in preparation for enhancing your child’s conception." loading="lazy" decoding="async">
+              <img class="a-card" src="assets/apollo/tool-name-popularity.webp" alt="Popularity of Arianna, a line chart from 1880 to 2024 with 1946 ranked number 542" loading="lazy" decoding="async">
+            </figure>
+          </div>
+          <p class="a-callout" data-reveal>Users especially loved the baby name generator.</p>
+
+          <h3 data-reveal>The menu</h3>
+          <p data-reveal>The journey to become a mom is usually a learn and adapt as a you go sort of a process especially for new moms. For this, I designed the menu of the Baby Steps module to have categories based on a woman’s pregnancy stage which would help her quickly look up something.</p>
+          <figure class="u-showcase a-menu-bench">
+            <figcaption class="a-panel-label">Noting details from benchmarks</figcaption>
+            <div class="a-stage a-stage-menu" style="--W:310;aspect-ratio:310 / 376">
+              <img class="a-shot" src="assets/apollo/menu-ref-1.webp" alt="The Wire’s dark menu listing Topics, Voices and Navigate sections" style="left:2.339%;top:1.928%;width:25.806%" loading="lazy" decoding="async">
+              <img class="a-shot" src="assets/apollo/menu-ref-2.webp" alt="Pulse airport app with services and facilities shown as icon grids" style="left:31.935%;top:2.394%;width:25.806%" loading="lazy" decoding="async">
+              <img class="a-shot" src="assets/apollo/menu-ref-3.webp" alt="DStudio menu with an expanded Services accordion" style="left:61.048%;top:1.795%;width:25.806%" loading="lazy" decoding="async">
+              <img class="a-shot" src="assets/apollo/menu-ref-4.webp" alt="H&M menu with Women, Men, Kids and Home tabs and a Clothing link" style="left:2.258%;top:50.199%;width:25.161%" loading="lazy" decoding="async">
+              <img class="a-shot" src="assets/apollo/menu-ref-5.webp" alt="H&M clothing sub category page listing every type of clothing" style="left:30.323%;top:50.399%;width:25.161%" loading="lazy" decoding="async">
+              <img class="a-shot" src="assets/apollo/menu-ref-6.webp" alt="Fashion app categories with thumbnails beside each category" style="left:58.710%;top:51.263%;width:25.806%" loading="lazy" decoding="async">
+              <span class="a-dash" style="left:62.823%;top:11.503%;width:22.984%;height:2.726%" aria-hidden="true"></span>
+              <span class="a-dash" style="left:2.452%;top:63.271%;width:6.871%;height:2.606%" aria-hidden="true"></span>
+              <span class="a-dash" style="left:58.258%;top:71.569%;width:6.968%;height:4.734%" aria-hidden="true"></span>
+              <span class="a-tag a-tag-light" style="left:68.065%;top:14.947%;width:29.413%;--pw:81.0;--ph:51.8"><svg class="a-cur" viewBox="1.6 2.4 9.2 8.7" aria-hidden="true"><path d="M2.35916 2.67441C2.64045 2.53192 2.90007 2.5088 3.2029 2.59937C3.44035 2.67039 3.67887 2.74073 3.91645 2.81141L5.757 3.35923L8.56842 4.1952L9.4688 4.46227C9.79029 4.55772 10.1495 4.61897 10.3725 4.88727C10.5295 5.07538 10.6056 5.31806 10.584 5.56212C10.5282 6.14191 10.084 6.30505 9.62149 6.50084L8.76213 6.86415C8.36573 7.03164 8.04187 7.13822 7.70784 7.41516C7.26088 7.8106 7.18088 8.25066 7.04483 8.79559L6.79088 9.81203C6.74301 10.003 6.68892 10.27 6.59845 10.4381C6.5239 10.5758 6.41423 10.6914 6.28055 10.773C6.07141 10.9018 5.8189 10.9401 5.581 10.879C5.115 10.7641 5.00654 10.4437 4.81777 10.0558C4.68332 9.78144 4.55051 9.50628 4.41937 9.23035L3.19812 6.70147L2.31894 4.88028C2.20353 4.64179 1.94938 4.15615 1.87275 3.92882C1.80576 3.73415 1.79663 3.52424 1.84644 3.32449C1.92063 3.02524 2.10097 2.82911 2.35916 2.67441Z"/></svg><span class="a-pill">Sub categories<br>visible upon<br>expanding<br>accordion</span></span>
+              <span class="a-tag a-tag-dark" style="left:10.161%;top:68.670%;width:29.477%;--pw:81.2;--ph:51.8"><svg class="a-cur" viewBox="1.6 2.4 9.2 8.7" aria-hidden="true"><path d="M2.35916 2.67441C2.64045 2.53192 2.90007 2.5088 3.2029 2.59937C3.44035 2.67039 3.67887 2.74073 3.91645 2.81141L5.757 3.35923L8.56842 4.1952L9.4688 4.46227C9.79029 4.55772 10.1495 4.61897 10.3725 4.88727C10.5295 5.07538 10.6056 5.31806 10.584 5.56212C10.5282 6.14191 10.084 6.30505 9.62149 6.50084L8.76213 6.86415C8.36573 7.03164 8.04187 7.13822 7.70784 7.41516C7.26088 7.8106 7.18088 8.25066 7.04483 8.79559L6.79088 9.81203C6.74301 10.003 6.68892 10.27 6.59845 10.4381C6.5239 10.5758 6.41423 10.6914 6.28055 10.773C6.07141 10.9018 5.8189 10.9401 5.581 10.879C5.115 10.7641 5.00654 10.4437 4.81777 10.0558C4.68332 9.78144 4.55051 9.50628 4.41937 9.23035L3.19812 6.70147L2.31894 4.88028C2.20353 4.64179 1.94938 4.15615 1.87275 3.92882C1.80576 3.73415 1.79663 3.52424 1.84644 3.32449C1.92063 3.02524 2.10097 2.82911 2.35916 2.67441Z"/></svg><span class="a-pill">Sub categories<br>show up at an<br>additional click<br>(inside page)</span></span>
+              <span class="a-tag a-tag-dark" style="left:64.258%;top:76.011%;width:33.929%;--pw:95.0;--ph:41.8"><svg class="a-cur" viewBox="1.6 2.4 9.2 8.7" aria-hidden="true"><path d="M2.35916 2.67441C2.64045 2.53192 2.90007 2.5088 3.2029 2.59937C3.44035 2.67039 3.67887 2.74073 3.91645 2.81141L5.757 3.35923L8.56842 4.1952L9.4688 4.46227C9.79029 4.55772 10.1495 4.61897 10.3725 4.88727C10.5295 5.07538 10.6056 5.31806 10.584 5.56212C10.5282 6.14191 10.084 6.30505 9.62149 6.50084L8.76213 6.86415C8.36573 7.03164 8.04187 7.13822 7.70784 7.41516C7.26088 7.8106 7.18088 8.25066 7.04483 8.79559L6.79088 9.81203C6.74301 10.003 6.68892 10.27 6.59845 10.4381C6.5239 10.5758 6.41423 10.6914 6.28055 10.773C6.07141 10.9018 5.8189 10.9401 5.581 10.879C5.115 10.7641 5.00654 10.4437 4.81777 10.0558C4.68332 9.78144 4.55051 9.50628 4.41937 9.23035L3.19812 6.70147L2.31894 4.88028C2.20353 4.64179 1.94938 4.15615 1.87275 3.92882C1.80576 3.73415 1.79663 3.52424 1.84644 3.32449C1.92063 3.02524 2.10097 2.82911 2.35916 2.67441Z"/></svg><span class="a-pill">Thumbnails make<br>it easy to identify<br>a category.</span></span>
+            </div>
+          </figure>
+          <p class="a-sources">Sources : Mobbin, Google</p>
+          <div class="a-menu-final">
+            <figure class="u-showcase a-menu-screens">
+              <figcaption class="a-panel-label">Final menu UI</figcaption>
+              <div class="a-pair">
+                <img class="a-phone" src="assets/apollo/menu-preconception.webp" alt="Baby Steps menu with pregnancy stages on the left and Preconception open, showing Ovulation, Fertility, Preparing yourself, Financial planning and Medical ways to conceive" loading="lazy" decoding="async">
+                <img class="a-phone" src="assets/apollo/menu-all-tools.webp" alt="Baby Steps menu with All tools open, showing the baby name generator, budget breakdown, AI baby face generator and care essentials" loading="lazy" decoding="async">
+              </div>
+            </figure>
+            <img class="a-menu-woman" src="assets/apollo/menu-woman.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          </div>
         </section>
       </article>
     </div>
@@ -159,7 +236,6 @@
         <a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
         <a href="https://www.linkedin.com/in/bharativenkatesan/" target="_blank" rel="noopener">Linkedin</a>
         <button type="button" class="copy-email" data-email="bharati.ven24@gmail.com" data-sfx="click"><span class="ce-label">Email</span></button>
-        <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
       </nav>
     </div>
   </footer>
