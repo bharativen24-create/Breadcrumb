@@ -913,7 +913,8 @@ html[data-theme="night"] .a-case .a-card { filter: drop-shadow(0 0 0.6px rgba(25
 .a-stack { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
 
 /* problem: the three needs, drawn the way the PDF composes them */
-.a-needs { position: relative; aspect-ratio: 879 / 407; margin-top: 40px; }
+.a-needs { position: relative; aspect-ratio: 2 / 1; margin-top: 40px; }
+.u-case #research h3 + .pullquote { padding: 0; border-left: 0; font-size: 18px; line-height: 1.5; letter-spacing: -0.01em; }
 .a-needs img { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: auto; }
 .a-needs .a-need-woman { z-index: 2; }
 @media (min-width: 1240px) { .u-case .cs-section > .a-needs, .u-case .cs-section > .a-wide { width: calc(100% + 120px); max-width: none; } }
@@ -1005,3 +1006,10 @@ html[data-theme="night"] .a-sources { color: #808086; }
 .a-menu-screens .a-pair img { filter: drop-shadow(0 0 0.6px rgba(0, 0, 0, 0.32)) drop-shadow(0 10px 22px rgba(20, 30, 40, 0.10)); }
 html[data-theme="night"] .a-menu-screens .a-pair img { filter: drop-shadow(0 0 0.6px rgba(255, 255, 255, 0.22)) drop-shadow(0 10px 22px rgba(0, 0, 0, 0.4)); }
 .a-live { white-space: nowrap; }
+/* Final designs split into parts */
+.u-case .cs-section .a-part { display: flex; align-items: baseline; gap: 12px; margin: 48px 0 0; font-family: var(--sans); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ap-indigo); }
+.u-case .cs-section .a-part-break { margin-top: 96px; padding-top: 40px; border-top: 1px solid var(--border-subtle); }
+.a-part-num { display: inline-block; margin-right: 12px; font-family: var(--serif); font-size: 15px; letter-spacing: 0; text-transform: none; }
+.u-case .cs-section h3.a-part-h { margin-top: 10px; font-size: 26px; }
+.u-case .cs-section .a-bridge { margin-top: 0; }
+.u-case .cs-section .a-bridge + p { margin-top: 12px; }
