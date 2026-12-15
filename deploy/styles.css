@@ -879,4 +879,12 @@ html[data-theme="night"] { --persona-bg: #1B1B24; --up-bg: #12271A; --up-ink: #8
 }
 .u-award .u-label { margin-bottom: 6px; color: var(--text-2); }
 .u-award b { display: block; font-family: var(--serif); font-weight: 400; font-size: 19px; line-height: 1.35; color: var(--headline); }
-.cursor.is-nav .cursor-dot { width: 13px; height: 13px; }
+.cursor.is-nav .cursor-dot { width: 8px; height: 8px; }
+
+/* quiz battle recording sits in the screen row at the same size as the static mockups */
+.u-screens .u-screen-video {
+  display: block; width: 100%; height: auto; aspect-ratio: 552 / 1196; background: #010101;
+  border-radius: 8.5% / 3.9%; outline: 1.5px solid #E3E3E3; outline-offset: -1.5px;
+  filter: drop-shadow(0 0 0.6px rgba(0, 0, 0, 0.32)) drop-shadow(0 10px 22px rgba(20, 30, 40, 0.10));
+}
+html[data-theme="night"] .u-screens .u-screen-video { filter: drop-shadow(0 0 0.6px rgba(255, 255, 255, 0.22)) drop-shadow(0 10px 22px rgba(0, 0, 0, 0.4)); }
