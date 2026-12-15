@@ -17,7 +17,7 @@ OUT = os.path.join(ROOT, 'deploy')
 PAGES = ['index.html', 'about.html', 'uprio.html', 'apollo-baby-steps.html', 'nestabl.html']
 SITE_FILES = PAGES + ['styles.css', 'script.js']
 
-REF = re.compile(r'''(?:src|href)\s*=\s*["']([^"']+)["']|url\(\s*["']?([^"')]+)["']?\s*\)''')
+REF = re.compile(r'''(?:src|href|poster)\s*=\s*["']([^"']+)["']|url\(\s*["']?([^"')]+)["']?\s*\)''')
 
 
 def read(name):
