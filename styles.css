@@ -1148,3 +1148,8 @@ html[data-theme="night"] .n-col { box-shadow: none; }
   .n-arrow { width: 28px; height: 20px; }
 }
 .n-journey-scroll a { display: block; cursor: zoom-in; }
+
+/* footer links hover in the same purple as the rest of the navigation */
+html .footer-links a:hover, html .footer-links a:focus-visible,
+html .footer-links .copy-email:hover, html .footer-links .copy-email:focus-visible,
+html .footer-links .copy-email.is-copied { color: var(--toc-purple); }
