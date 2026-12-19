@@ -307,6 +307,8 @@ html[data-theme="night"] .lamp-day, html[data-theme="night"] .girl-day { opacity
 .thumb { position: relative; aspect-ratio: 1950 / 1320; overflow: hidden; }
 .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease-out); }
 .project-link:hover .thumb img { transform: scale(1.02); }
+.thumb video { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease-out); }
+.project-link:hover .thumb video { transform: scale(1.02); }
 
 .project-text { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
 .project-copy { display: grid; }
@@ -1152,4 +1154,8 @@ html[data-theme="night"] .n-col { box-shadow: none; }
 /* footer links hover in the same purple as the rest of the navigation */
 html .footer-links a:hover, html .footer-links a:focus-visible,
 html .footer-links .copy-email:hover, html .footer-links .copy-email:focus-visible,
-html .footer-links .copy-email.is-copied { color: var(--toc-purple); }
+html .footer-links .copy-email.is-copied,
+html .site-nav a:hover, html .site-nav a:focus-visible { color: var(--cursor); }
+
+/* footer links sit 20px after the note, clear of the floating theme toggle */
+.footer-inner { justify-content: flex-start; column-gap: 20px; }

@@ -421,6 +421,9 @@
     return gsap.from(inner, Object.assign({ yPercent: 100, duration: 0.95, ease: 'expo.out' }, opts));
   }
 
+  // motion thumbnails hold on their first frame for people who prefer less motion
+  if (reduceMotion) $$('.thumb video').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
+
   function initReveals() {
     if (!hasGSAP || !window.ScrollTrigger || reduceMotion) return;
 
