@@ -1,0 +1,142 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1300px;height:880px;overflow:hidden;background:#111313}
+#st{position:relative;width:1300px;height:880px;overflow:hidden;background:#111313}
+#grey{position:absolute;inset:0;opacity:0}
+.a{position:absolute;display:block;transform-origin:50% 50%}
+#hc{position:absolute;left:0;top:0;width:1300px;height:880px}
+#flip{position:absolute;left:448px;top:166px;width:404px;height:548px}
+#flipIn{position:absolute;inset:0}
+#flipIn img{position:absolute;inset:0}
+#nextC{position:absolute;width:404px;height:548px;border-radius:12px;overflow:hidden}
+#nextC .g{position:absolute;inset:0;background:#B5B5B5}
+#nextC img{position:absolute;inset:0}
+#zoom{position:absolute;overflow:hidden}
+#zoom img{position:absolute;left:0;top:0;width:100%}
+</style></head><body><div id="st">
+<div id="grey"></div>
+<div id="cam" style="position:absolute;inset:0">
+<img class="a" id="phone" src="../components/phone_final.png" style="left:426px;top:94px">
+<canvas id="hc" width="1300" height="880"></canvas>
+<div id="nextC"><img src="../components/diff_front.png"><div class="g"></div></div>
+<img class="a" id="ans" src="../components/diff_answer.png" style="left:448px;top:102px">
+<div id="flip"><div id="flipIn"><img id="ef" src="../components/energy_front.png"><img id="eb" src="../components/energy_back.png"></div></div>
+<img class="a" id="mic" src="../components/mic.png" style="left:600px;top:684px">
+<img class="a" id="recDot" src="../components/rec.png" style="left:560px;top:680px">
+<img class="a" id="pill" src="../components/pill.png" style="left:490px;top:680px">
+<img class="a" id="mcq" src="../components/mcq.png" style="left:450px;top:126px">
+<img class="a" id="mcqSel" src="../components/mcq_sel.png" style="left:450px;top:126px">
+<img class="a" id="chkOff" src="../components/check_off.png" style="left:440px;top:700px">
+<img class="a" id="chkOn" src="../components/check_on.png" style="left:440px;top:700px">
+<div id="zoom"><img id="zSmall" src="../components/incorrect.png"><img id="zBig" src="../components/incorrect_big.png"></div>
+</div>
+</div>
+<script>
+const $=i=>document.getElementById(i);
+const DUR=17.6;
+const C=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), k=(t,a,b)=>C((t-a)/(b-a)), L=(a,b,x)=>a+(b-a)*x;
+const io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;           // cubic in-out
+const sine=x=>-(Math.cos(Math.PI*x)-1)/2;                     // gentlest in-out
+const out=x=>1-Math.pow(1-x,3), out4=x=>1-Math.pow(1-x,4), inq=x=>x*x;
+const sty=(el,o,tf)=>{el.style.opacity=o;if(tf!==undefined)el.style.transform=tf;el.style.visibility=o<=0.001?'hidden':'visible'};
+const HF=[];for(let i=0;i<75;i++){const im=new Image();im.src='../hands-frames/h'+String(i).padStart(3,'0')+'.webp';HF.push(im);}
+const hc=$('hc').getContext('2d');
+let lastFrame=-2;
+function renderInner(t){
+  t=((t%DUR)+DUR)%DUR;
+  // ---- background: black to grey through a soft radial dissolve, and back
+  const grey=$('grey');
+  const g1=sine(k(t,11.7,12.8)), g2=sine(k(t,16.85,17.6));
+  if(t>=16.85){grey.style.opacity=1-g2;grey.style.background='#E4E4E4'}
+  else if(g1<=0){grey.style.opacity=0}
+  else if(g1>=1){grey.style.opacity=1;grey.style.background='#E4E4E4'}
+  else{const r=g1*1800;grey.style.opacity=1;
+    grey.style.background=`radial-gradient(circle at 50% 45%, rgba(228,228,228,1) ${Math.max(0,r-900)}px, rgba(228,228,228,${(0.6*g1).toFixed(3)}) ${r}px)`;}
+  // ---- 1. the whole phone rises in, rests, then glides up and out of the top
+  const pin=out4(k(t,0,1.1)), pout=io(k(t,1.6,2.6));
+  sty($('phone'),1,`translateY(${(1-pin)*840 - pout*1100}px)`);
+  // ---- 2. hands and orbit, taken from the preview video and keyed onto black
+  const hs=1.85, hfps=36;                 // 60 fps source played at 0.6x
+  let fi=Math.floor((t-hs)*hfps); fi=Math.min(74,fi);
+  const hout=sine(k(t,4.05,4.75));
+  const cv=$('hc');
+  if(t<hs||t>4.8){cv.style.visibility='hidden'}
+  else{cv.style.visibility='visible';
+    if(fi!==lastFrame){hc.clearRect(0,0,1300,880);if(fi>=0)hc.drawImage(HF[fi],0,0);lastFrame=fi;}
+    cv.style.opacity=1-hout; cv.style.transform=`translateY(${-28*hout}px) scale(${1-0.03*hout})`;}
+  // ---- 3. the deck rises from below, Energy on top
+  const din=out4(k(t,4.35,5.3));
+  const deckY=(1-din)*780;
+  const fl=sine(k(t,5.85,6.6));            // flip
+  const pre=sine(k(t,6.95,7.3));           // card lifts before the swipe
+  const sw=k(t,7.3,8.0), swE=inq(sw)*0.55+inq(sw)*sw*0.45;
+  const flip=$('flip'), fin=$('flipIn');
+  flip.style.visibility=(t>4.3&&t<8.05)?'visible':'hidden';
+  flip.style.transform=`translate(${-1080*swE - 18*pre}px,${deckY + 70*swE}px) rotate(${-4*pre - 16*swE}deg)`;
+  fin.style.transform=`scale(${1+0.045*Math.sin(Math.PI*fl)}) scaleX(${Math.max(0.015,Math.abs(Math.cos(Math.PI*fl)))})`;
+  $('ef').style.opacity=fl<0.5?1:0; $('eb').style.opacity=fl<0.5?0:1;
+  // next card: hidden behind, peeks out, then comes forward as Define Diffusion
+  const peek=sine(k(t,7.0,7.45)), fwd=io(k(t,7.55,8.4));
+  const nc=$('nextC');
+  nc.style.visibility=(t>6.98&&t<10.9)?'visible':'hidden';
+  nc.style.left=(448+50*peek*(1-fwd))+'px'; nc.style.top=L(166,106,fwd)+'px';
+  nc.querySelector('.g').style.opacity=1-fwd;
+  // mic, tap, recording with a soft pulse
+  const mIn=out(k(t,8.3,8.8));
+  const tap=1-0.1*Math.sin(Math.PI*k(t,9.0,9.3));
+  const recK=sine(k(t,9.15,9.5));
+  sty($('mic'),mIn*(1-recK),`translateY(${14*(1-mIn)}px) scale(${L(0.9,1,mIn)*tap})`);
+  const pulse=1+0.055*Math.sin((t-9.3)*Math.PI*2/1.0)*k(t,9.3,9.6);
+  const recOut=sine(k(t,10.45,10.8));
+  sty($('recDot'),recK*(1-recOut),`scale(${pulse})`);
+  // answer, then the Yay line
+  const ak=sine(k(t,10.45,10.95));
+  const mv=io(k(t,11.85,12.6));
+  sty($('ans'),t<12.62?ak:0,`translate(${2*mv}px,${4*(1-ak)+24*mv}px)`);
+  const pk=out(k(t,10.9,11.35))*(1-sine(k(t,11.55,11.9)));
+  sty($('pill'),pk,`translateY(${10*(1-pk)}px)`);
+  // ---- 4. the card dissolves into the MCQ while the background melts to grey
+  const qk=sine(k(t,11.95,12.55));
+  const bl=(2.5*Math.sin(Math.PI*qk)).toFixed(2)+'px';
+  $('ans').style.filter=`blur(${bl})`; $('mcq').style.filter=t<12.6?`blur(${bl})`:'none';
+  const sel=sine(k(t,13.35,13.75));
+  const press=1-0.012*Math.sin(Math.PI*k(t,13.2,13.6));
+  const toInc=sine(k(t,14.35,14.9));
+  sty($('mcq'),qk*(1-sel),`translate(${-2*(1-mv)}px,${-24*(1-mv)}px) scale(${press})`);
+  sty($('mcqSel'),sel*(1-toInc),`scale(${press})`);
+  sty($('chkOff'),sine(k(t,12.35,12.8))*(1-sel));
+  const cp=1-0.035*Math.sin(Math.PI*k(t,14.0,14.3));
+  sty($('chkOn'),sel*(1-sine(k(t,14.25,14.6))),`scale(${cp})`);
+  // ---- 5. feedback card glides forward to the big size
+  const zk=io(k(t,15.2,16.2));
+  const A={x:450,y:168,w:400},B={x:345,y:111,w:610};
+  const z=$('zoom'),w=L(A.w,B.w,zk);
+  const zx=L(A.x,B.x,zk), zy=L(A.y,B.y,zk)+(t>16.85?sine(k(t,16.85,17.5))*760:0);
+  z.style.left=zx+'px';z.style.top=zy+'px';z.style.width=w+'px';z.style.height=(880-zy+40)+'px';
+  z.style.opacity=toInc*(1-sine(k(t,17.1,17.5)));z.style.visibility=toInc>0?'visible':'hidden';
+  $('zSmall').style.opacity=1-k(t,15.22,15.45);
+  $('zBig').style.opacity=k(t,15.2,15.42);
+}
+
+// ---- pacing: transitions run quicker, the beats worth seeing linger a little
+// [start, end, speed, zoom amplitude, origin y]
+const HOLDS=[[1.1,1.6,0.8,0.03,440],[2.6,4.05,1.0,0,440],[5.3,5.85,0.7,0.035,440],[6.6,6.95,0.6,0.035,440],
+  [8.8,9.0,1.0,0,420],[9.5,10.45,1.1,0.03,400],[11.35,11.55,0.45,0.035,420],[12.8,13.2,0.8,0.03,420],
+  [13.75,14.0,0.8,0,420],[14.9,15.2,0.9,0,440],[16.2,16.85,0.55,0.03,420]];
+const FAST=1.3;
+function speedAt(x){for(const h of HOLDS){if(x>=h[0]&&x<h[1])return h[2]}return FAST}
+const TAB=[];let acc=0;const STEP=0.001;
+for(let x=0;x<=DUR+1e-9;x+=STEP){TAB.push([acc,x]);acc+=STEP/speedAt(x);}
+const OUT=acc;   // length of the finished loop in seconds
+function warp(T){T=((T%OUT)+OUT)%OUT;let lo=0,hi=TAB.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(TAB[m][0]<=T)lo=m;else hi=m}return TAB[lo][1]}
+function render(T){
+  const t=warp(T);renderInner(t);
+  let z=1,oy=440;
+  for(const h of HOLDS){if(h[3]&&t>=h[0]&&t<h[1]){const p=(t-h[0])/(h[1]-h[0]);z=1+h[3]*Math.pow(Math.sin(Math.PI*p),2);oy=h[4];}}
+  const cam=$('cam');cam.style.transformOrigin=`650px ${oy}px`;cam.style.transform=`scale(${z})`;
+}
+window.OUT=()=>OUT;
+window.render=render;
+window.ready=Promise.all([...document.images,...HF].map(i=>i.decode()));
+render(0);
+</script></body></html>

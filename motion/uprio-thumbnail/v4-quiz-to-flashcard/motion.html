@@ -1,0 +1,69 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1300px;height:880px;overflow:hidden;background:#E4E4E4}
+#st{position:relative;width:1300px;height:880px;overflow:hidden;background:#E4E4E4}
+#black{position:absolute;inset:0;background:#111313;opacity:0}
+.a{position:absolute;display:block;transform-origin:50% 50%}
+#zoom{position:absolute;overflow:hidden}
+#zoom img{position:absolute;left:0;top:0;width:100%}
+</style></head><body><div id="st">
+<div id="black"></div>
+<img class="a" id="next" src="../components/diff_front.png" style="left:448px;top:166px">
+<img class="a" id="energy" src="../components/energy_front.png" style="left:448px;top:166px">
+<img class="a" id="mcq" src="../components/mcq.png" style="left:450px;top:126px">
+<img class="a" id="mcqSel" src="../components/mcq_sel.png" style="left:450px;top:126px">
+<img class="a" id="chkOff" src="../components/check_off.png" style="left:440px;top:700px">
+<img class="a" id="chkOn" src="../components/check_on.png" style="left:440px;top:700px">
+<div id="zoom"><img id="zSmall" src="../components/incorrect.png"><img id="zBig" src="../components/incorrect_big.png"></div>
+</div>
+<script>
+const $=i=>document.getElementById(i);
+const DUR=7.0;
+const C=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), k=(t,a,b)=>C((t-a)/(b-a)), L=(a,b,x)=>a+(b-a)*x;
+const io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const sine=x=>-(Math.cos(Math.PI*x)-1)/2;
+const out=x=>1-Math.pow(1-x,3), inq=x=>x*x*x;
+const sty=(el,o,tf)=>{el.style.opacity=o;if(tf!==undefined)el.style.transform=tf;el.style.visibility=o<=0.001?'hidden':'visible'};
+function render(t){
+  t=((t%DUR)+DUR)%DUR;
+  $('mcqSel').style.zIndex=2; $('zoom').style.zIndex=3; $('next').style.zIndex=4; $('energy').style.zIndex=5;
+  $('mcq').style.zIndex=t>6?6:2; $('chkOff').style.zIndex=7; $('chkOn').style.zIndex=7;
+  // background: grey for the quiz, black for the flashcards
+  const toBlack=sine(k(t,3.95,4.55)), toGrey=sine(k(t,6.3,6.95));
+  $('black').style.opacity=toBlack*(1-toGrey);
+  // ---- MCQ: pick an option, check
+  const sel=sine(k(t,0.65,0.85));
+  const toInc=sine(k(t,1.35,1.65));
+  const back=sine(k(t,6.35,6.95));          // loop: flashcard dissolves back into the quiz
+  const mv0=toInc;                           // quiz card slides to where the feedback card sits
+  sty($('mcq'),(t<1?1-sel:back),'none');
+  sty($('mcqSel'),(t<6&&toInc<1)?sel:0,`translateY(${42*mv0}px)`);
+  sty($('chkOff'),(t<1?1-sel:back));
+  sty($('chkOn'),sel*(1-sine(k(t,1.25,1.45)))*(t<6?1:0));
+  // ---- feedback card: zoom in, read, zoom back out
+  const zin=io(k(t,1.95,2.55)), zout=io(k(t,3.25,3.85));
+  const zk=zin*(1-zout);
+  const A={x:450,y:168,w:400},B={x:345,y:111,w:610};
+  const z=$('zoom'),w=L(A.w,B.w,zk),zx=L(A.x,B.x,zk),zy=L(A.y,B.y,zk)+(t<1.7?-42*(1-toInc):0);
+  z.style.left=zx+'px';z.style.top=zy+'px';z.style.width=w+'px';z.style.height=(880-zy+40)+'px';
+  const fOut=sine(k(t,3.95,4.4));
+  const blur=(2.2*Math.sin(Math.PI*k(t,3.95,4.4))).toFixed(2)+'px';
+  const eDone=k(t,4.0,4.45)>=1;
+  z.style.opacity=toInc;z.style.visibility=(toInc>0&&!eDone&&t<4.5)?'visible':'hidden';z.style.filter=`blur(${blur})`;
+  const big=k(t,1.97,2.12)*(1-k(t,3.7,3.85));
+  $('zSmall').style.opacity=1-big; $('zBig').style.opacity=big;
+  // ---- flashcard: Energy appears, gets swiped left, Diffusion is right underneath
+  const eIn=sine(k(t,4.0,4.45));
+  const lift=out(k(t,5.05,5.2))*(1-k(t,5.2,5.3));
+  const sw=inq(k(t,5.18,5.45));
+  sty($('energy'),eIn*(t<5.5?1:0),`translate(${-1000*sw}px,${-40*sw}px) rotate(${-13*sw}deg) scale(${1+0.025*lift})`);
+  $('energy').style.filter=`blur(${blur})`;
+  const nIn=out(k(t,5.2,5.55));
+  const nOut=sine(k(t,6.35,6.9));
+  const mcqBack=back>=1;
+  sty($('next'),(t>5.15&&!mcqBack)?1:0,`translateY(${-40*back}px) scale(${L(0.96,1,nIn)})`);
+}
+window.render=render;
+window.ready=Promise.all([...document.images].map(i=>i.decode()));
+render(0);
+</script></body></html>
