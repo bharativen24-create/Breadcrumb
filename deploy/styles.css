@@ -1159,3 +1159,13 @@ html .site-nav a:hover, html .site-nav a:focus-visible { color: var(--cursor); }
 
 /* footer links sit 20px after the note, clear of the floating theme toggle */
 .footer-inner { justify-content: flex-start; column-gap: 20px; }
+
+/* logo mark in the header, in place of the BV monogram (28 x 28) */
+.monogram { display: block; width: 28px; height: 28px; line-height: 0; }
+.logo-mark {
+  display: block; width: 28px; height: 28px; background-color: #404C53;
+  -webkit-mask: url("assets/logo-mark.png") center / contain no-repeat;
+          mask: url("assets/logo-mark.png") center / contain no-repeat;
+  transition: background-color var(--theme-t) ease;
+}
+html[data-theme="night"] .logo-mark { background-color: #E0E0E0; }
