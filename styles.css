@@ -1169,3 +1169,6 @@ html .site-nav a:hover, html .site-nav a:focus-visible { color: var(--cursor); }
   transition: background-color var(--theme-t) ease;
 }
 html[data-theme="night"] .logo-mark { background-color: #E0E0E0; }
+
+/* night moon sits a little lower so it clears the header logo */
+.sky-night .sky-moon { transform: translateY(36px); }
