@@ -1,7 +1,6 @@
 """Build deploy/: only the files the live site needs.
 
-Fills the About photo grid from assets/about/ (build_about.py), copies the
-seven site files, then every asset they actually reference
+Copies the seven site files, then every asset they actually reference
 (HTML src/href, CSS url(), and the collage images script.js builds at
 runtime). Anything else (source PNGs, sticker raws, README, this script)
 stays out. Run from the project root:  python3 build_deploy.py
@@ -47,8 +46,6 @@ def collage_images(js):
 
 
 def main():
-    import build_about
-    build_about.main()
     refs = set()
     for name in SITE_FILES:
         refs |= local_refs(read(name))

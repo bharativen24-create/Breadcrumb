@@ -595,7 +595,7 @@ html:not([data-theme="night"]) body::after {
 }
 
 /* the page you are on, in the top navigation */
-.site-nav a[aria-current="page"] { color: var(--accent); }
+.site-nav a[aria-current="page"] { color: var(--cursor); }
 
 /* case study sidebar: purple on hover and for the current section, which also
    gets a 3px purple dot on its left so the state never relies on colour alone.
@@ -844,21 +844,6 @@ html[data-theme="night"] .u-demo video { box-shadow: 0 18px 40px rgba(0, 0, 0, 0
 }
 .about-bio p { font-size: 18px; line-height: 1.7; color: var(--text-2); }
 .about-bio p + p { margin-top: 22px; }
-.about-bio .about-close { margin-top: 40px; color: var(--text); }
-.about-email {
-  font: inherit; color: var(--text); text-decoration: underline; text-decoration-color: var(--accent);
-  text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color 200ms ease;
-}
-.about-email:hover, .about-email:focus-visible, .about-email.is-copied { color: var(--accent); }
-.about-photos { max-width: 960px; margin: clamp(72px, 10vw, 120px) auto 0; }
-.about-grid { columns: 3; column-gap: 16px; }
-.about-photo {
-  break-inside: avoid; margin: 0 0 16px; padding: 10px;
-  background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: 0;
-}
-.about-photo img { display: block; width: 100%; height: auto; border-radius: 0; }
-@media (max-width: 900px) { .about-grid { columns: 2; } }
-@media (max-width: 520px) { .about-grid { columns: 1; } }
 
 /* ---- UPRIO round 6: serif subheads, personas, outcome colours, award, nav cursor ---- */
 :root { --persona-bg: #FFFFFF; --up-bg: #DFF6E4; --up-ink: #085619; --award-bg: #EDD3FF; }
@@ -1172,3 +1157,31 @@ html[data-theme="night"] .logo-mark { background-color: #E0E0E0; }
 
 /* night moon sits a little lower so it clears the header logo */
 .sky-night .sky-moon { transform: translateY(36px); }
+
+/* About collage: two rows on desktop, captions follow the cursor on hover */
+.about-collage {
+  max-width: 1100px; margin: clamp(72px, 10vw, 120px) auto 0;
+  display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: 340px 400px; gap: 12px;
+}
+.ac { margin: 0; overflow: hidden; background: var(--surface-card); }
+.ac img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease-out); }
+.ac[data-cursor]:hover img { transform: scale(1.02); }
+.ac-volunteers { grid-column: span 7; }
+.ac-stage { grid-column: span 5; }
+.ac-stage img { object-position: 0% 50%; }
+.ac-portrait, .ac-run, .ac-singing, .ac-conference { grid-column: span 3; }
+.ac-portrait img { object-position: 40% 30%; }
+.ac-run img { object-position: 50% 50%; }
+@media (max-width: 900px) {
+  .about-collage { grid-template-columns: repeat(2, 1fr); grid-template-rows: none; }
+  .ac-volunteers, .ac-stage { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
+  .ac-portrait, .ac-run, .ac-singing, .ac-conference { grid-column: span 1; aspect-ratio: 3 / 5; }
+}
+/* long cursor captions flip to the left of the pointer near the right edge */
+.cursor.is-flip .cursor-label { left: auto; right: 12px; }
+.cursor.is-caption .cursor-label {
+  padding: 7px 11px; border-radius: 999px; left: 14px;
+  background: color-mix(in srgb, var(--bg, #FAFAF9) 88%, transparent); color: var(--cursor);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.cursor.is-caption.is-flip .cursor-label { left: auto; right: 14px; }

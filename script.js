@@ -261,6 +261,15 @@
     var state = '';
     var CLICKABLE = 'a, button, [role="switch"], label, input, select, textarea, summary, .tile';
     var TEXT = 'p, h1, h2, h3, h4, li, dd, dt, blockquote, figcaption, small, strong';
+    // project cursor caption: "View project" unless the element names its own
+    var labelEl = $('.cursor-label', cursor), labelText = labelEl ? labelEl.textContent : '';
+    var setLabel = function (el, x) {
+      if (!labelEl) return;
+      var txt = el.getAttribute('data-cursor-label') || 'View project';
+      if (txt !== labelText) { labelEl.textContent = txt; labelText = txt; }
+      cursor.classList.toggle('is-caption', el.hasAttribute('data-cursor-label'));
+      cursor.classList.toggle('is-flip', x + 12 + labelEl.offsetWidth > window.innerWidth - 16);
+    };
     var setState = function (s) {
       if (s === state) return;
       cursor.classList.remove('is-text', 'is-link', 'is-project', 'is-nav');
@@ -365,7 +374,8 @@
       var t = e.target;
       if (!(t instanceof Element)) return setState('');
       scheduleInk(t, e.clientX, e.clientY);
-      if (t.closest('[data-cursor="project"]')) setState('project');
+      var proj = t.closest('[data-cursor="project"]');
+      if (proj) { setLabel(proj, e.clientX); setState('project'); }
       else if (t.closest('.toc a')) setState('nav');
       else if (t.closest(CLICKABLE)) setState('link');
       else if (t.closest(TEXT)) setState('text');
@@ -377,7 +387,8 @@
       if (!lastP) return;
       var t = document.elementFromPoint(lastP[0], lastP[1]);
       if (!t) return;
-      if (t.closest('[data-cursor="project"]')) setState('project');
+      var proj = t.closest('[data-cursor="project"]');
+      if (proj) { setLabel(proj, lastP[0]); setState('project'); }
       else if (t.closest('.toc a')) setState('nav');
       else if (t.closest(CLICKABLE)) setState('link');
       else if (t.closest(TEXT)) setState('text');
